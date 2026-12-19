@@ -28,6 +28,8 @@ export const ICONS = [
   'layers',
 ] as const
 
+export type IconName = (typeof ICONS)[number]
+
 export const iconField: Field = {
   name: 'icon',
   type: 'select',

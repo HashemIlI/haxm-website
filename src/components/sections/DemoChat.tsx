@@ -13,7 +13,7 @@ type Props = {
   placeholder: string
   fallback: string
   knowledge: Knowledge[]
-  labels: { send: string; typing: string; source: string }
+  labels: { send: string; typing: string; source: string; input: string; log: string }
 }
 
 /** Light Arabic normalisation so "الاسترجاع" matches "استرجاع", "أ/إ/آ" match "ا", etc. */
@@ -49,10 +49,17 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
+  const timer = useRef<number | undefined>(undefined)
 
+  // Keep the newest message in view (without animation for visitors who turn off motion).
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' })
+    const list = listRef.current
+    if (!list) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollTo({ top: list.scrollHeight, behavior: reduce ? 'auto' : 'smooth' })
   }, [messages, typing])
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const ask = (text: string) => {
     const question = text.trim()
@@ -64,19 +71,20 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
       .map((k) => ({ k, s: score(question, k) }))
       .sort((a, b) => b.s - a.s)[0]
     const reply: Message = best && best.s > 0 ? { role: 'bot', text: best.k.answer, source: best.k.source } : { role: 'bot', text: fallback }
-    window.setTimeout(() => {
+    timer.current = window.setTimeout(() => {
       setMessages((m) => [...m, reply])
       setTyping(false)
     }, 700)
   }
 
   return (
-    <div className="chat" aria-live="polite">
+    <div className="chat">
       <div className="chat__header">
         <img src="/haxm-mark-on-dark.svg" alt="" width={20} height={20} />
         <span>{companyName}</span>
       </div>
-      <div className="chat__messages" ref={listRef}>
+      {/* Only the conversation is a live region, so new answers are read out but chips and the input are not. */}
+      <div className="chat__messages" ref={listRef} role="log" aria-live="polite" aria-label={labels.log}>
         {messages.map((m, i) => (
           <div key={i} className={`chat__msg chat__msg--${m.role}`}>
             <p>{m.text}</p>
@@ -91,8 +99,8 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
       </div>
       {knowledge.length ? (
         <div className="chat__chips">
-          {knowledge.slice(0, 4).map((k) => (
-            <button key={k.question} type="button" className="chip" onClick={() => ask(k.question)} disabled={typing}>
+          {knowledge.slice(0, 4).map((k, i) => (
+            <button key={`${i}-${k.question}`} type="button" className="chip" onClick={() => ask(k.question)} disabled={typing}>
               {k.question}
             </button>
           ))}
@@ -105,7 +113,7 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
           ask(input)
         }}
       >
-        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={placeholder} aria-label={placeholder} maxLength={300} />
+        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={placeholder} aria-label={placeholder || labels.input} maxLength={300} />
         <button type="submit" className="btn btn--primary btn--icon" aria-label={labels.send} disabled={typing || !input.trim()}>
           <Send size={18} className="flip-rtl" aria-hidden="true" />
         </button>

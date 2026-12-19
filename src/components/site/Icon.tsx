@@ -27,8 +27,10 @@ import {
 } from 'lucide-react'
 import React from 'react'
 
-/** Keep in sync with src/fields/icon.ts */
-const map: Record<string, LucideIcon> = {
+import type { IconName } from '@/fields/icon'
+
+/** Every icon offered in the dashboard (src/fields/icon.ts); TypeScript flags a missing one. */
+const map: Record<IconName, LucideIcon> = {
   bot: Bot,
   workflow: Workflow,
   chart: BarChart3,
@@ -56,6 +58,6 @@ const map: Record<string, LucideIcon> = {
 }
 
 export const Icon = ({ name, size = 22 }: { name?: string | null; size?: number }) => {
-  const Cmp = map[name ?? ''] ?? Sparkles
+  const Cmp = (name && name in map ? map[name as IconName] : undefined) ?? Sparkles
   return <Cmp size={size} strokeWidth={1.5} aria-hidden="true" />
 }

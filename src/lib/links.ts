@@ -1,16 +1,47 @@
-import type { Locale } from './i18n'
+import { defaultLocale, type Locale, locales } from './i18n'
 
-export const isExternal = (href: string) => /^(https?:)?\/\//.test(href) || href.startsWith('mailto:') || href.startsWith('tel:')
+const SCHEME = /^([a-z][a-z0-9+.-]*):/i
+const UNSAFE_SCHEMES = new Set(['javascript', 'data', 'vbscript'])
+const LOCALE_PREFIX = new RegExp(`^/(${locales.join('|')})(?=[/?#]|$)`)
 
-/** '#services' -> '/ar#services', '/about' -> '/ar/about', external links unchanged. */
+/** Links that leave the site: other websites, mailto:, tel:, wa.me… */
+export const isExternal = (href: string) => href.startsWith('//') || SCHEME.test(href)
+
+/** Only web pages open in a new tab; mailto:/tel: links hand over to an app instead. */
+export const isWebUrl = (href: string) => /^(https?:)?\/\//i.test(href)
+
+/**
+ * Turns a link typed in the dashboard into a URL for the current language:
+ *   '#services' -> '/ar#services', '/about' -> '/ar/about', 'about' -> '/ar/about'.
+ * Links that already name a language ('/en/about', '/ar#contact') and external links are kept.
+ */
 export const localizeHref = (href: string | null | undefined, locale: Locale): string => {
-  if (!href) return `/${locale}`
-  if (isExternal(href)) return href
-  if (href.startsWith('#')) return `/${locale}${href}`
-  if (href === '/') return `/${locale}`
-  if (href.startsWith(`/${locale}/`) || href === `/${locale}`) return href
-  return `/${locale}${href.startsWith('/') ? href : `/${href}`}`
+  const value = href?.trim()
+  if (!value) return `/${locale}`
+
+  const scheme = SCHEME.exec(value)?.[1]?.toLowerCase()
+  if (scheme && UNSAFE_SCHEMES.has(scheme)) return `/${locale}`
+  if (isExternal(value)) return value
+
+  if (value.startsWith('#') || value.startsWith('?')) return `/${locale}${value}`
+  const path = value.startsWith('/') ? value : `/${value}`
+  if (LOCALE_PREFIX.test(path)) return path
+  // '/', '/#contact', '/?ref=x' -> the homepage of this language
+  if (path === '/' || path.startsWith('/#') || path.startsWith('/?')) return `/${locale}${path.slice(1)}`
+  return `/${locale}${path}`
 }
+
+/** A route param as one URL path segment, whether Next.js passed it decoded or still encoded. */
+const segment = (value: string) => {
+  try {
+    return encodeURIComponent(decodeURIComponent(value))
+  } catch {
+    return encodeURIComponent(value)
+  }
+}
+
+/** The same path in the default language, for URLs that name no language: ('about') -> '/ar/about'. */
+export const withDefaultLocale = (...segments: string[]) => `/${defaultLocale}/${segments.map(segment).join('/')}`
 
 export const whatsappHref = (number?: string | null, message?: string | null) => {
   const digits = (number ?? '').replace(/\D/g, '')

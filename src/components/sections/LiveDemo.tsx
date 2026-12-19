@@ -24,7 +24,7 @@ export const LiveDemo = ({ block, locale }: { block: LiveDemoBlock; locale: Loca
           answer: k.answer,
           source: k.source ?? '',
         }))}
-        labels={{ send: ui[locale].send, typing: ui[locale].typing, source: ui[locale].source }}
+        labels={{ send: ui[locale].send, typing: ui[locale].typing, source: ui[locale].source, input: ui[locale].chatInput, log: ui[locale].chatLog }}
       />
     </div>
   </section>

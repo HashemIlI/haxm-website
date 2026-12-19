@@ -8,6 +8,7 @@ import { SectionHead, sectionId } from './SectionHead'
 
 export const FAQ = async ({ block, locale }: { block: FAQBlock; locale: Locale }) => {
   const faqs = await getList('faqs', locale, block.limit ?? 0)
+  if (!faqs.length) return null
   return (
     <section id={sectionId(block.anchorId)} className="section">
       <div className="container container--narrow">

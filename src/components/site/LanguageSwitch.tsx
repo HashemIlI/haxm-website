@@ -10,9 +10,11 @@ export const LanguageSwitch = ({ locale }: { locale: Locale }) => {
   const pathname = usePathname() || `/${locale}`
   const next = otherLocale(locale)
   const rest = pathname.replace(/^\/(ar|en)(?=\/|$)/, '')
+  // The accessible name keeps the visible word ("English") and adds what the link does.
   return (
-    <Link href={`/${next}${rest}`} hrefLang={next} lang={next} className="lang-switch" aria-label={ui[locale].switchLanguage}>
-      {localeNames[next]}
+    <Link href={`/${next}${rest}`} hrefLang={next} className="lang-switch">
+      <span className="sr-only">{ui[locale].switchLanguage}: </span>
+      <span lang={next}>{localeNames[next]}</span>
     </Link>
   )
 }

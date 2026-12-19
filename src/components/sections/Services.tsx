@@ -10,6 +10,7 @@ import { SectionHead, sectionId } from './SectionHead'
 
 export const Services = async ({ block, locale }: { block: ServicesBlock; locale: Locale }) => {
   const services = await getList('services', locale, block.limit ?? 0)
+  if (!services.length) return null
   return (
     <section id={sectionId(block.anchorId)} className="section section--alt">
       <div className="container">
