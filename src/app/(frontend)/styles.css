@@ -2,13 +2,16 @@
 :root {
   --graphite: #101316;
   --graphite-2: #1b2026;
-  --graphite-3: #242b33;
   --cloud: #eceff2;
   --mint: #2fd3a1;
   --mint-dark: #0e9f72;
   --muted: #8a939e;
   --line: rgba(236, 239, 242, 0.09);
   --line-strong: rgba(236, 239, 242, 0.16);
+  --surface-raised: rgba(236, 239, 242, 0.07); /* Cloud over Graphite: chat bubbles, step numbers */
+  --mint-ring: rgba(47, 211, 161, 0.24);
+  /* The one colour outside the brand palette: form errors must not look like Mint. */
+  --error: #f2777a;
 
   --radius: 14px;
   --radius-sm: 10px;
@@ -150,9 +153,19 @@ p {
 .skip-link:focus {
   top: 12px;
 }
-.flip-rtl:dir(rtl),
 [dir='rtl'] .flip-rtl {
   transform: scaleX(-1);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Buttons */
@@ -172,6 +185,7 @@ p {
     background 0.2s,
     color 0.2s,
     border-color 0.2s,
+    box-shadow 0.2s,
     transform 0.2s;
   white-space: nowrap;
 }
@@ -180,8 +194,8 @@ p {
   color: var(--graphite);
 }
 .btn--primary:hover {
-  background: #4fe0b4;
   color: var(--graphite);
+  box-shadow: 0 0 0 4px var(--mint-ring);
   transform: translateY(-1px);
 }
 .btn--ghost {
@@ -579,12 +593,9 @@ p {
 }
 .bento__wide .card__media {
   flex: 1;
+  align-self: center;
   margin: 20px;
   margin-inline-start: 0;
-}
-.bento__wide .card__media img {
-  height: 100%;
-  aspect-ratio: auto;
 }
 @media (max-width: 900px) {
   .bento {
@@ -700,7 +711,7 @@ p {
 .step__num {
   font-size: 2rem;
   font-weight: 600;
-  color: var(--graphite-3);
+  color: var(--surface-raised);
   -webkit-text-stroke: 1px var(--line-strong);
   font-variant-numeric: tabular-nums;
 }
@@ -808,7 +819,7 @@ p {
 }
 .chat__msg--bot {
   align-self: flex-start;
-  background: var(--graphite-3);
+  background: var(--surface-raised);
   border-start-start-radius: 4px;
 }
 .chat__msg--user {
@@ -985,10 +996,10 @@ p {
 }
 .field input[aria-invalid='true'],
 .field textarea[aria-invalid='true'] {
-  border-color: #f2777a;
+  border-color: var(--error);
 }
 .field__error {
-  color: #f2777a;
+  color: var(--error);
   font-size: 0.85rem;
 }
 .form .btn {
@@ -1027,6 +1038,15 @@ p {
   padding-inline-start: 1.4em;
 }
 
+/* 404 */
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -1061,6 +1081,7 @@ p {
   padding: 0;
   margin: 0;
   display: grid;
+  align-content: start;
   gap: 10px;
   color: var(--muted);
 }
@@ -1072,11 +1093,10 @@ p {
 .site-footer__contact a {
   color: var(--mint);
 }
-.social {
-  display: flex !important;
+.site-footer .social {
+  display: flex;
   flex-wrap: wrap;
-  gap: 14px !important;
-  text-transform: capitalize;
+  gap: 14px;
 }
 .site-footer__bottom {
   border-top: 1px solid var(--line);
