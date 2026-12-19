@@ -17,9 +17,11 @@ export const CountUp = ({ value }: { value: string }) => {
       ([entry]) => {
         if (!entry?.isIntersecting) return
         observer.disconnect()
-        const start = performance.now()
+        let start: number | null = null
         const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / 1100)
+          // The first frame sets the start, so the count never runs backwards.
+          if (start === null) start = now
+          const p = Math.min(1, Math.max(0, (now - start) / 1100))
           const eased = 1 - Math.pow(1 - p, 3)
           setShown(String(Math.round(target * eased)))
           if (p < 1) frame = requestAnimationFrame(tick)

@@ -1077,7 +1077,7 @@ p {
   inset-inline-start: -8px;
 }
 .float-card--2 {
-  bottom: 0;
+  bottom: -44px;
   inset-inline-end: -8px;
   animation-delay: -3.5s;
 }
@@ -1115,11 +1115,8 @@ p {
   .console {
     padding-inline: 0;
   }
-  .float-card--1 {
-    inset-inline-start: 4px;
-  }
-  .float-card--2 {
-    inset-inline-end: 4px;
+  .float-card {
+    display: none;
   }
 }
 
@@ -1137,7 +1134,7 @@ p {
   margin: 0;
   font-size: 0.85rem;
   color: var(--muted);
-  max-width: 15ch;
+  max-width: 22ch;
   line-height: 1.5;
 }
 .marquee {
@@ -2606,8 +2603,10 @@ p {
   color: var(--muted);
 }
 .site-footer__mark {
-  margin-top: clamp(56px, 8vw, 96px);
-  opacity: 0.06;
+  margin-top: clamp(40px, 6vw, 72px);
+  max-height: clamp(90px, 16vw, 220px);
+  overflow: hidden;
+  opacity: 0.05;
   pointer-events: none;
   user-select: none;
 }
