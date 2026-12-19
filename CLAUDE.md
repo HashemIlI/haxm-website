@@ -12,6 +12,7 @@ Read `README.md` (the brand kit guide) before touching anything visual. It is th
 - **Database:** chosen by `DATABASE_URL`.
   - `file:./haxm.db` → SQLite (local dev, no account needed).
   - `postgresql://…` → Postgres (production, e.g. Neon). Same code, see `src/payload.config.ts`.
+  - Postgres tables change only through the migrations in `src/migrations` (`push: false`): run `pnpm migrate` before pointing `pnpm dev` at a Postgres database. SQLite updates its tables by itself in dev; if an older local `haxm.db` then fails with "no such column", delete it and run `pnpm seed` again.
 - Plain CSS with custom properties and logical properties (`src/app/(frontend)/styles.css`). No Tailwind.
 - Icons: `lucide-react`, thin stroke, one colour. The list lives in `src/fields/icon.ts`; `src/components/site/Icon.tsx` maps every name, and the typecheck fails if one is missing.
 
@@ -41,13 +42,13 @@ Other scripts: `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm generate:types
 | Mint Dark | `#0E9F72` | Mint on light backgrounds (never plain Mint on light) |
 | Muted | `#8A939E` | Secondary text |
 
-The only colour outside this palette is `--error` (`#F2777A`), for form errors, which must not look like Mint. Other tints are the palette colours with transparency (`--line`, `--surface-raised`, `--mint-ring`).
+The only colour outside this palette is `--error` (`#F2777A`), for form errors, which must not look like Mint. Other shades are palette colours with transparency or a `color-mix()` of two palette colours (`--line`, `--surface-2`, `--ring`): never a new hex value, black or white.
 
-- **Dark-first.** The site has no light theme.
+- **Dark-first.** There is no site-wide light theme, but a section can be dark, light (Cloud) or mint (see Design system). On Cloud and Mint, text is Graphite; on Cloud, Mint Dark is only for shapes and icons (as text it is 2.9:1, too faint). There the main button is Graphite and highlighted words get a Mint Dark marker instead of mint letters.
 - **Fonts:** Readex Pro for body (Arabic and English), Reem Kufi for Arabic headings. Loaded with `next/font/google` in `src/app/(frontend)/[locale]/layout.tsx`.
-- **Logos:** use the kit SVGs in `public/` as they are. Never recolour, stretch or add effects.
+- **Logos:** use the kit SVGs in `public/` as they are. Never recolour, stretch or add effects, and don't fade, crop, rotate or tile the logo or app icon as a background or watermark (the footer ends with the tagline as a sign-off instead).
   - English pages: `/haxm-logo-en-on-dark.svg`; Arabic pages: `/haxm-logo-ar-on-dark.svg`.
-  - Animated logo (hero only): `/haxm-logo-animated-en-on-dark.svg`, `/brand/haxm-logo-animated-ar-on-dark.svg`. They respect `prefers-reduced-motion`.
+  - Animated logo (hero only): `/haxm-logo-animated-en-on-dark.svg`, `/brand/haxm-logo-animated-ar-on-dark.svg`; on a light or mint hero, `/brand/haxm-logo-animated-{en,ar}-on-light.svg`. They respect `prefers-reduced-motion`.
   - Minimum sizes: wordmark 96 px wide, mark 16 px. EN logo is 65×10 units, AR logo 38.9×14, so the AR logo needs ≥ 35 px height to reach 96 px. Header uses 24 px (EN) and 36 px (AR).
   - Clear space around the logo = height of the X (`--logo-clear` in CSS).
 - Favicons, manifest and OG image come from `website-public/` (copied into `public/`).
@@ -65,11 +66,13 @@ The only colour outside this palette is `--error` (`#F2777A`), for form errors, 
 
 Every text field is `localized` (Arabic + English, switch language at the top of the admin).
 
+The dashboard itself is in Arabic and English too. Field names come from the dictionary in `src/fields/adminLabels.ts` (a Payload plugin, by field name) unless a field sets its own `label`. Write every `admin.description` as `{ en, ar }`, and give each new interface text a name in `uiLabels` (`src/globals/SiteSettings.ts`; the typecheck asks for it). Don't add a field the site doesn't use.
+
 - **Globals**
   - `homepage` → `sections` (blocks, drag to reorder, "Hide this section" and a background choice per block) + SEO.
     Blocks (`src/blocks/index.ts`, `homepageBlocks`): hero, logoStrip, problem, stats, services, liveDemo, howWeWork, sectors, useCases, whyUs, trust, featureGrid, imageText, testimonials, richText, faq, cta, contact. The same list is available on every page (`pages.sections`).
   - `site-settings` → names, tagline, optional logo override, announcement bar, nav links, header button, email, WhatsApp number/message, floating WhatsApp switch, location, social links, footer text, footer link columns, bottom links, default SEO, and **Interface texts** (`uiTexts`: every fixed string in `src/lib/i18n.ts`, empty = default; read through `getUi(locale)`).
-- **Design system (second design, Dec 2026)**: every section is wrapped in `<Section>` (`src/components/sections/Section.tsx`) with a theme: `dark`, `light` or `accent`. "Automatic" (`theme: 'auto'`) alternates dark and light down the page (`resolveThemes` in `RenderSections.tsx`); hero is dark, cta is mint, logoStrip/stats follow the section before. Styles only use the palette variables set by `.theme-*` in `styles.css`. Titles support `[square brackets]` to colour words mint (`Highlight`). Scroll reveals use CSS `animation-timeline: view()` (class `reveal`), so no script; everything respects `prefers-reduced-motion`.
+- **Design system (second design, Dec 2026)**: every section is wrapped in `<Section>` (`src/components/sections/Section.tsx`) with a theme: `dark`, `light` or `accent`. "Automatic" (`theme: 'auto'`) alternates dark and light down the page (`resolveThemes` in `RenderSections.tsx`); hero is dark, cta is mint, logoStrip/stats follow the section before. Styles only use the palette variables set by `.theme-*` in `styles.css`. Titles support `[square brackets]` to highlight words (`Highlight`: mint letters on dark, a Mint Dark marker on light). Scroll reveals use CSS `animation-timeline: view()` (class `reveal`), so no script; everything respects `prefers-reduced-motion`.
 - **Content upgrades**: `src/seed/upgrade.ts` runs on every Vercel build after the seed. While `site-settings.contentVersion` < `CONTENT_VERSION` (`src/seed/v2.ts`) it adds new sections once and fills only empty fields, changes a seeded title only if it is still unchanged, and redraws images flagged `isPlaceholder`. Never make it overwrite editor content. Bump `CONTENT_VERSION` and extend it for future content changes.
 - **Collections**: `services`, `sectors`, `use-cases`, `faqs` (each with `order` + `published`), `pages` (About, Privacy… at `/ar/<slug>`), `media` (localized alt text, `isPlaceholder` flag, `card`/`wide` sizes), `leads` (contact form submissions; admin-only access), `users`.
 - Section blocks for services/sectors/use cases/FAQs pull the published items from their collection, sorted by `order` (`limit: 0` = all).
@@ -104,7 +107,7 @@ On Vercel the `vercel-build` script runs instead of `build` (`scripts/vercel-bui
 1. Database: Vercel project > Storage > Create Database > Neon (Free), connected to the project. It sets `DATABASE_URL`.
 2. Images: a Vercel Blob store connected to the project sets `BLOB_READ_WRITE_TOKEN`; uploads then go to Blob (`@payloadcms/storage-vercel-blob`). Without the token they stay in `./media` (local dev).
 3. Env vars: `PAYLOAD_SECRET` (long random string) is optional on Postgres: without it the secret is derived from `DATABASE_URL` (changing the DB password then signs admins out). `NEXT_PUBLIC_SERVER_URL` once the real domain is known.
-4. Schema changes: after editing collections/globals/blocks, run `DATABASE_URL=postgresql://u:p@localhost/x BLOB_READ_WRITE_TOKEN=vercel_blob_rw_x_y pnpm migrate:create <name>` (works offline; the dummy Blob token makes the migration include the Blob storage column) and commit `src/migrations`.
+4. Schema changes: after editing collections/globals/blocks, run `DATABASE_URL=postgresql://u:p@localhost/x BLOB_READ_WRITE_TOKEN=vercel_blob_rw_x_y pnpm migrate:create <name>` (works offline; the dummy Blob token makes the migration include the Blob storage column) and commit `src/migrations`. The token also adds `_objectKey` to `src/payload-types.ts`: run `pnpm generate:types` again without it afterwards.
 5. Fill Site settings: email, WhatsApp number, social links. Replace placeholder images. Review the privacy policy draft.
 
 ## Don'ts
