@@ -4,6 +4,7 @@ import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { LinkFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
+import { createHash } from 'crypto'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -29,9 +30,18 @@ const databaseURL = process.env.DATABASE_URL || 'file:./haxm.db'
 const isPostgres = /^postgres(ql)?:\/\//.test(databaseURL)
 
 // The secret signs admin logins. In production it must be set, and not left at the .env.example value.
-const secret = process.env.PAYLOAD_SECRET
-if (process.env.NODE_ENV === 'production' && (!secret || secret === 'change-me-to-a-long-random-string')) {
-  throw new Error('PAYLOAD_SECRET is missing or still the .env.example value. Set it to a long random string (openssl rand -hex 32).')
+// Fallback: on a hosted Postgres (e.g. the Neon integration on Vercel), when PAYLOAD_SECRET is not set,
+// derive it from DATABASE_URL, which already holds the database password and is never public.
+// Trade-off: changing the database password changes the secret, which signs everyone out of /admin.
+// Setting PAYLOAD_SECRET later replaces the fallback (and also signs everyone out once).
+const derivedSecret = isPostgres ? createHash('sha256').update(`haxm-payload-secret:${databaseURL}`).digest('hex') : undefined
+const explicitSecret = process.env.PAYLOAD_SECRET
+if (explicitSecret === 'change-me-to-a-long-random-string' && process.env.NODE_ENV === 'production') {
+  throw new Error('PAYLOAD_SECRET is still the .env.example value. Set it to a long random string (openssl rand -hex 32), or remove it.')
+}
+const secret = explicitSecret || derivedSecret
+if (process.env.NODE_ENV === 'production' && !secret) {
+  throw new Error('PAYLOAD_SECRET is missing. Set it to a long random string (openssl rand -hex 32), or use a Postgres DATABASE_URL.')
 }
 
 export default buildConfig({

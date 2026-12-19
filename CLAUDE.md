@@ -101,7 +101,7 @@ On Vercel the `vercel-build` script runs instead of `build` (`scripts/vercel-bui
 
 1. Database: Vercel project > Storage > Create Database > Neon (Free), connected to the project. It sets `DATABASE_URL`.
 2. Images: a Vercel Blob store connected to the project sets `BLOB_READ_WRITE_TOKEN`; uploads then go to Blob (`@payloadcms/storage-vercel-blob`). Without the token they stay in `./media` (local dev).
-3. Env vars: `PAYLOAD_SECRET` (long random string). `NEXT_PUBLIC_SERVER_URL` once the real domain is known.
+3. Env vars: `PAYLOAD_SECRET` (long random string) is optional on Postgres: without it the secret is derived from `DATABASE_URL` (changing the DB password then signs admins out). `NEXT_PUBLIC_SERVER_URL` once the real domain is known.
 4. Schema changes: after editing collections/globals/blocks, run `DATABASE_URL=postgresql://u:p@localhost/x pnpm migrate:create <name>` (works offline) and commit `src/migrations`.
 5. Fill Site settings: email, WhatsApp number, social links. Replace placeholder images. Review the privacy policy draft.
 
