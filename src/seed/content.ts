@@ -61,7 +61,7 @@ export const content = async (image: ImageFn) => {
         'We bring data scattered across many files and systems into one clear report that updates itself.',
       ),
       outcome: t('قرارات مبنية على أرقام محدّثة.', 'Decisions based on up-to-date numbers.'),
-      proof: t('مبني على خبرة Manhal', 'Built on our work on Manhal'),
+      proof: t('مبني على خبرتنا في لوحات البيانات والتقارير', 'Built on our work on dashboards and reporting'),
       icon: 'chart',
       image: img.dashboard,
       order: 3,
