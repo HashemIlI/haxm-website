@@ -1,43 +1,199 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Field } from 'payload'
 
 import { anyone } from '../access'
-import { orderField, publishedField } from '../fields/sectionHeader'
 import { iconField } from '../fields/icon'
+import { highlightHelp, orderField, publishedField } from '../fields/sectionHeader'
+import { formatSlug, validateSlugPresent } from '../fields/validate'
+
+/** A list on the service page whose rows have a title and a short text. */
+const titledList = (name: string, maxRows: number, description: { en: string; ar: string }, titleLabel?: { en: string; ar: string }): Field => ({
+  name,
+  type: 'array',
+  maxRows,
+  admin: { description, initCollapsed: true },
+  fields: [
+    { name: 'title', type: 'text', localized: true, required: true, ...(titleLabel ? { label: titleLabel } : {}) },
+    { name: 'description', type: 'textarea', localized: true },
+  ],
+})
 
 export const Services: CollectionConfig = {
   slug: 'services',
   labels: { singular: { en: 'Service', ar: 'خدمة' }, plural: { en: 'Services', ar: 'الخدمات' } },
-  admin: { useAsTitle: 'title', group: { en: 'Content', ar: 'المحتوى' }, defaultColumns: ['title', 'order', 'published'] },
+  admin: {
+    useAsTitle: 'title',
+    group: { en: 'Content', ar: 'المحتوى' },
+    defaultColumns: ['title', 'slug', 'order', 'published'],
+    description: {
+      en: 'Each service has a card (on the homepage and the services page) and its own page, e.g. /ar/services/document-automation.',
+      ar: 'لكل خدمة بطاقة (في الصفحة الرئيسية وصفحة الخدمات) وصفحة خاصة بها، مثل \u200E/ar/services/document-automation\u200F.',
+    },
+  },
   access: { read: anyone },
   defaultSort: 'order',
   fields: [
-    { name: 'title', type: 'text', localized: true, required: true },
     {
-      name: 'summary',
-      type: 'textarea',
-      localized: true,
-      required: true,
-      admin: { description: { en: 'One sentence: what it does.', ar: 'جملة واحدة: ماذا تفعل الخدمة.' } },
+      type: 'tabs',
+      tabs: [
+        {
+          label: { en: 'Card', ar: 'البطاقة' },
+          description: {
+            en: 'What the service card shows on the homepage and the services page.',
+            ar: 'ما تعرضه بطاقة الخدمة في الصفحة الرئيسية وصفحة الخدمات.',
+          },
+          fields: [
+            { name: 'title', type: 'text', localized: true, required: true },
+            {
+              name: 'summary',
+              type: 'textarea',
+              localized: true,
+              required: true,
+              admin: { description: { en: 'One or two sentences: what it does.', ar: 'جملة أو جملتان: ماذا تفعل الخدمة.' } },
+            },
+            {
+              name: 'outcome',
+              type: 'text',
+              localized: true,
+              admin: {
+                description: {
+                  en: 'The result for the client. Also shown as a large line on the service page.',
+                  ar: 'النتيجة التي يحصل عليها العميل. تظهر أيضًا بخط كبير في صفحة الخدمة.',
+                },
+              },
+            },
+            {
+              name: 'proof',
+              type: 'text',
+              localized: true,
+              admin: {
+                description: {
+                  en: 'Only if true: a project that shows you have built this, e.g. "Built on our work on SupportFlow AI".',
+                  ar: 'فقط إن كان صحيحًا: مشروع يثبت أنك نفذت هذا، مثل: مبني على خبرة SupportFlow AI.',
+                },
+              },
+            },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              label: { en: 'Main picture', ar: 'الصورة الرئيسية' },
+              admin: {
+                description: {
+                  en: 'On the card and at the top of the service page. A wide picture (16:10) without people or text works best.',
+                  ar: 'تظهر في البطاقة وأعلى صفحة الخدمة. الأفضل صورة عريضة (16:10) بدون أشخاص أو كتابة.',
+                },
+              },
+            },
+          ],
+        },
+        {
+          label: { en: 'Service page', ar: 'صفحة الخدمة' },
+          description: {
+            en: 'The page that opens when a visitor clicks the service. Empty parts are left out of the page.',
+            ar: 'الصفحة التي تفتح عندما يضغط الزائر على الخدمة. الأجزاء الفارغة لا تظهر.',
+          },
+          fields: [
+            {
+              name: 'headline',
+              type: 'text',
+              localized: true,
+              admin: {
+                description: {
+                  en: `Big title at the top of the page. Empty uses the service name. ${highlightHelp.en}`,
+                  ar: `العنوان الكبير أعلى الصفحة. إذا تُرك فارغًا يُستخدم اسم الخدمة. ${highlightHelp.ar}`,
+                },
+              },
+            },
+            {
+              name: 'intro',
+              type: 'textarea',
+              localized: true,
+              admin: { description: { en: 'The paragraph under the title.', ar: 'الفقرة تحت العنوان.' } },
+            },
+            {
+              name: 'highlights',
+              type: 'array',
+              maxRows: 5,
+              admin: {
+                description: { en: 'Short tags floating around the main picture, e.g. "Saudi dialect".', ar: 'وسوم قصيرة تطفو حول الصورة الرئيسية، مثل: اللهجة السعودية.' },
+              },
+              fields: [{ name: 'text', type: 'text', localized: true, required: true }],
+            },
+            titledList('deliverables', 6, { en: 'What the client receives, one item per row.', ar: 'ما يحصل عليه العميل، عنصر في كل صف.' }),
+            titledList('steps', 6, { en: 'How you deliver it, in order.', ar: 'كيف تنفذ الخدمة، بالترتيب.' }),
+            titledList(
+              'examples',
+              6,
+              { en: 'Where it helps: a sector or situation, and what the service does there.', ar: 'أين تفيد: قطاع أو حالة، وماذا تفعل الخدمة فيها.' },
+              { en: 'Sector or situation', ar: 'القطاع أو الحالة' },
+            ),
+            {
+              name: 'gallery',
+              type: 'array',
+              maxRows: 4,
+              admin: {
+                initCollapsed: true,
+                description: {
+                  en: 'The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. Abstract pictures, or real screenshots with sample data.',
+                  ar: 'الصورة الأولى تظهر بعد «ماذا تحصل عليه»، والباقي بعد الأمثلة، والصورة المنفردة بعرض الصفحة كاملًا. صور فنية، أو لقطات شاشة حقيقية ببيانات تجريبية.',
+                },
+              },
+              fields: [
+                { name: 'image', type: 'upload', relationTo: 'media', required: true },
+                { name: 'caption', type: 'text', localized: true },
+              ],
+            },
+            {
+              name: 'faqs',
+              type: 'array',
+              maxRows: 8,
+              admin: { initCollapsed: true, description: { en: 'Questions clients ask about this service.', ar: 'أسئلة يسألها العملاء عن هذه الخدمة.' } },
+              fields: [
+                { name: 'question', type: 'text', localized: true, required: true },
+                { name: 'answer', type: 'textarea', localized: true, required: true },
+              ],
+            },
+          ],
+        },
+        {
+          label: { en: 'Search engines', ar: 'محركات البحث' },
+          fields: [
+            {
+              name: 'seo',
+              type: 'group',
+              admin: {
+                description: {
+                  en: 'Empty fields use the service name and summary.',
+                  ar: 'الحقول الفارغة تستخدم اسم الخدمة وملخصها.',
+                },
+              },
+              fields: [
+                { name: 'metaTitle', type: 'text', localized: true },
+                { name: 'metaDescription', type: 'textarea', localized: true },
+                { name: 'ogImage', type: 'upload', relationTo: 'media' },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
-      name: 'outcome',
+      // Not required in the database: services saved before service pages existed get theirs from the content upgrade.
+      name: 'slug',
       type: 'text',
-      localized: true,
-      admin: { description: { en: 'The result for the client.', ar: 'النتيجة التي يحصل عليها العميل.' } },
-    },
-    {
-      name: 'proof',
-      type: 'text',
-      localized: true,
+      unique: true,
+      index: true,
+      validate: validateSlugPresent,
+      hooks: { beforeValidate: [formatSlug] },
       admin: {
+        position: 'sidebar',
         description: {
-          en: 'A project that shows you have built this, e.g. "Built on our work on SupportFlow AI".',
-          ar: 'مشروع يثبت أنك نفذت هذا، مثل: مبني على خبرة SupportFlow AI.',
+          en: 'The address of the service page: English, lowercase, dashes. e.g. document-automation opens at /ar/services/document-automation.',
+          ar: 'عنوان صفحة الخدمة: بالإنجليزية وحروف صغيرة وشرطات. مثلًا document-automation تفتح على \u200E/ar/services/document-automation\u200F.',
         },
       },
     },
     iconField,
-    { name: 'image', type: 'upload', relationTo: 'media' },
     {
       name: 'size',
       type: 'select',
@@ -49,8 +205,8 @@ export const Services: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: {
-          en: 'For the Cards layout of the Services section: a wide card takes the full row.',
-          ar: 'لطريقة عرض «بطاقات» في قسم الخدمات: البطاقة العريضة تأخذ الصف كاملًا.',
+          en: 'In the card layouts of the Services section, a wide card takes more room. Use it for one or two main services.',
+          ar: 'في طرق عرض البطاقات بقسم الخدمات، تأخذ البطاقة العريضة مساحة أكبر. استخدمها لخدمة أو خدمتين أساسيتين.',
         },
       },
     },

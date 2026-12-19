@@ -26,7 +26,17 @@ export const MediaImage = ({ media: value, size, className, sizes = '(max-width:
   return (
     <span className={`media ${className ?? ''}`}>
       <Image src={src} alt={media.alt ?? ''} width={width} height={height} sizes={sizes} preload={preload} unoptimized={isSvg} />
-      {media.isPlaceholder && placeholderLabel ? <span className="media__badge">{placeholderLabel}</span> : null}
+      {media.isPlaceholder && placeholderLabel ? (
+        // The code matches the picture's prompt in the list of image prompts.
+        <span className="media__badge">
+          {placeholderLabel}
+          {media.slot ? (
+            <bdi className="media__slot" dir="ltr">
+              {media.slot}
+            </bdi>
+          ) : null}
+        </span>
+      ) : null}
     </span>
   )
 }

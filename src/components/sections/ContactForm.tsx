@@ -9,7 +9,8 @@ export type ContactLabels = Record<LeadField | 'submit' | 'sending' | 'success' 
 
 const initial: LeadState = { status: 'idle' }
 
-export const ContactForm = ({ locale, labels }: { locale: Locale; labels: ContactLabels }) => {
+/** `service` fills the service field in advance, e.g. on a service's own page. */
+export const ContactForm = ({ locale, labels, service }: { locale: Locale; labels: ContactLabels; service?: string }) => {
   const [state, action, pending] = useActionState(submitLead, initial)
   const uid = useId()
   const formRef = useRef<HTMLFormElement>(null)
@@ -88,7 +89,7 @@ export const ContactForm = ({ locale, labels }: { locale: Locale; labels: Contac
       </div>
       <label className="field">
         <span>{labels.service}</span>
-        <input name="service" maxLength={160} defaultValue={value('service')} />
+        <input name="service" maxLength={160} defaultValue={state.values ? value('service') : (service ?? '')} />
       </label>
       <label className="field">
         <span>{labels.message} *</span>

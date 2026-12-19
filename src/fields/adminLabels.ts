@@ -110,6 +110,14 @@ const fieldLabels: Record<string, AdminText> = {
   isPlaceholder: { en: 'Placeholder image', ar: 'صورة مؤقتة' },
   locale: { en: 'Language', ar: 'اللغة' },
   notes: { en: 'Notes', ar: 'ملاحظات' },
+  slot: { en: 'Picture code', ar: 'رمز الصورة' },
+  deliverables: { en: 'What you get', ar: 'ماذا تحصل عليه' },
+  examples: { en: 'Examples by sector', ar: 'أمثلة حسب القطاع' },
+  gallery: { en: 'More pictures', ar: 'صور إضافية' },
+  caption: { en: 'Caption', ar: 'التعليق' },
+  faqs: { en: 'Questions', ar: 'الأسئلة' },
+  art: { en: 'Abstract picture', ar: 'الصورة الفنية' },
+  orbitTags: { en: 'Floating tags', ar: 'الوسوم العائمة' },
 
   // Site settings
   siteName: { en: 'Site name', ar: 'اسم الموقع' },
@@ -156,6 +164,11 @@ const rowLabels: Record<string, RowLabels> = {
   bottomLinks: linkRows,
   socialLinks: rows({ en: 'Account', ar: 'حساب' }, { en: 'Accounts', ar: 'الحسابات' }),
   footerColumns: rows({ en: 'Column', ar: 'عمود' }, { en: 'Columns', ar: 'الأعمدة' }),
+  deliverables: rows({ en: 'Item', ar: 'عنصر' }, { en: 'What you get', ar: 'ماذا تحصل عليه' }),
+  examples: rows({ en: 'Example', ar: 'مثال' }, { en: 'Examples', ar: 'الأمثلة' }),
+  gallery: rows({ en: 'Picture', ar: 'صورة' }, { en: 'Pictures', ar: 'الصور' }),
+  faqs: rows({ en: 'Question', ar: 'سؤال' }, { en: 'Questions', ar: 'الأسئلة' }),
+  orbitTags: rows({ en: 'Tag', ar: 'وسم' }, { en: 'Tags', ar: 'الوسوم' }),
 }
 
 type Editable = Record<string, unknown> & { name?: string; type?: string }

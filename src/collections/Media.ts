@@ -1,12 +1,30 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { anyone } from '../access'
+
+/**
+ * Uploading a new file into a temporary picture replaces it: the picture is no longer a
+ * placeholder, so the badge goes and the content upgrade never redraws it. Only the seed
+ * and the upgrade, which draw the placeholders themselves, keep the box ticked.
+ */
+const realFileReplacesPlaceholder: CollectionBeforeChangeHook = ({ data, operation, req }) => {
+  if (operation === 'update' && req.file && !req.context?.placeholder) return { ...data, isPlaceholder: false }
+  return data
+}
 
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: { en: 'Picture', ar: 'صورة' }, plural: { en: 'Pictures', ar: 'الصور' } },
-  admin: { group: { en: 'Content', ar: 'المحتوى' }, defaultColumns: ['filename', 'alt', 'isPlaceholder'] },
+  admin: {
+    group: { en: 'Content', ar: 'المحتوى' },
+    defaultColumns: ['filename', 'slot', 'alt', 'isPlaceholder'],
+    description: {
+      en: 'To replace a temporary picture, open it, upload the new file in its place and save: every section that uses it shows the new one.',
+      ar: 'لاستبدال صورة مؤقتة: افتحها، وارفع الملف الجديد مكانها، ثم احفظ. ستظهر الصورة الجديدة في كل الأقسام التي تستخدمها.',
+    },
+  },
   access: { read: anyone },
+  hooks: { beforeChange: [realFileReplacesPlaceholder] },
   fields: [
     {
       name: 'alt',
@@ -15,8 +33,8 @@ export const Media: CollectionConfig = {
       localized: true,
       admin: {
         description: {
-          en: 'Describe the image for screen readers, in both languages.',
-          ar: 'صف الصورة لقارئات الشاشة، باللغتين.',
+          en: 'Describe the image for screen readers, in both languages. When you replace a temporary picture, rewrite this for the new one.',
+          ar: 'صف الصورة لقارئات الشاشة، باللغتين. عندما تستبدل صورة مؤقتة، اكتب هذا الوصف من جديد للصورة الجديدة.',
         },
       },
     },
@@ -27,8 +45,20 @@ export const Media: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: {
-          en: 'Ticked for the temporary images. Replace them with real ones.',
-          ar: 'محددة للصور المؤقتة. استبدلها بصور حقيقية.',
+          en: 'Ticked for the temporary images. It is unticked by itself when you upload a new file here.',
+          ar: 'محددة للصور المؤقتة، وتُلغى وحدها عندما ترفع ملفًا جديدًا مكانها.',
+        },
+      },
+    },
+    {
+      name: 'slot',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: {
+          en: 'The code shown on the temporary picture’s badge on the site, and next to its prompt in the list of image prompts.',
+          ar: 'الرمز الظاهر على شارة الصورة المؤقتة في الموقع، وبجانب وصفها في قائمة أوصاف الصور.',
         },
       },
     },

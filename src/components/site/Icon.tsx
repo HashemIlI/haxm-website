@@ -1,13 +1,16 @@
 import {
+  AudioLines,
   BarChart3,
   Bot,
   Brain,
   Building2,
   Database,
   Droplets,
+  FileText,
   Gauge,
   GraduationCap,
   Handshake,
+  Headset,
   HeartPulse,
   Landmark,
   Languages,
@@ -16,12 +19,14 @@ import {
   type LucideIcon,
   MessageSquare,
   Rocket,
+  ScanEye,
   Search,
   Server,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Target,
+  TrendingUp,
   Truck,
   Workflow,
 } from 'lucide-react'
@@ -55,6 +60,11 @@ const map: Record<IconName, LucideIcon> = {
   handshake: Handshake,
   target: Target,
   layers: Layers,
+  headset: Headset,
+  'file-text': FileText,
+  trending: TrendingUp,
+  audio: AudioLines,
+  'scan-eye': ScanEye,
 }
 
 export const Icon = ({ name, size = 22 }: { name?: string | null; size?: number }) => {

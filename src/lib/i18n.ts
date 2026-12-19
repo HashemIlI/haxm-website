@@ -56,6 +56,19 @@ const ar = {
   pagesColumn: 'الشركة',
   outcome: 'النتيجة',
   sources: 'ملفات الشركة',
+  allServices: 'كل الخدمات',
+  servicesTitle: 'الخدمات',
+  serviceLabel: 'الخدمة',
+  deliverables: 'ماذا تحصل عليه',
+  howItWorks: 'كيف ننفذها',
+  examples: 'أمثلة حسب القطاع',
+  serviceQuestions: 'أسئلة عن هذه الخدمة',
+  relatedServices: 'خدمات قد تهمك',
+  home: 'الرئيسية',
+  breadcrumb: 'مسار التنقل',
+  serviceCtaTitle: 'هل تناسب هذه الخدمة [شركتك]؟',
+  serviceCtaText: 'احكِ لنا عن عملك، ونقترح عليك في استشارة مجانية من أين تبدأ.',
+  requestService: 'اطلب هذه الخدمة',
 }
 
 type UiStrings = Record<keyof typeof ar, string>
@@ -102,6 +115,19 @@ const en: UiStrings = {
   pagesColumn: 'Company',
   outcome: 'Outcome',
   sources: 'Company files',
+  allServices: 'All services',
+  servicesTitle: 'Services',
+  serviceLabel: 'Service',
+  deliverables: 'What you get',
+  howItWorks: 'How we deliver it',
+  examples: 'Examples by sector',
+  serviceQuestions: 'Questions about this service',
+  relatedServices: 'Related services',
+  home: 'Home',
+  breadcrumb: 'Breadcrumb',
+  serviceCtaTitle: 'Is this service right for [your company]?',
+  serviceCtaText: 'Tell us about your work, and in a free consultation we’ll suggest where to start.',
+  requestService: 'Request this service',
 }
 
 /** The interface texts for a page: the dashboard's text where one is set, otherwise the default above. */

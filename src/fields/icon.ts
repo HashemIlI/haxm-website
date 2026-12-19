@@ -26,6 +26,11 @@ export const ICONS = [
   'handshake',
   'target',
   'layers',
+  'headset',
+  'file-text',
+  'trending',
+  'audio',
+  'scan-eye',
 ] as const
 
 export type IconName = (typeof ICONS)[number]
@@ -56,6 +61,11 @@ const iconNames: Record<IconName, { en: string; ar: string }> = {
   handshake: { en: 'Handshake', ar: 'مصافحة' },
   target: { en: 'Target', ar: 'هدف' },
   layers: { en: 'Layers', ar: 'طبقات' },
+  headset: { en: 'Customer service', ar: 'خدمة العملاء' },
+  'file-text': { en: 'Document', ar: 'مستند' },
+  trending: { en: 'Forecast', ar: 'توقعات' },
+  audio: { en: 'Voice', ar: 'صوت' },
+  'scan-eye': { en: 'Vision', ar: 'رؤية' },
 }
 
 export const iconField: Field = {

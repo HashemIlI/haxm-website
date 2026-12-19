@@ -3,9 +3,9 @@
  * and clearly marked placeholder images.
  *
  *   pnpm seed         -> only into an empty site (no homepage sections, services,
- *                        sectors, use cases, FAQs or about/privacy pages yet)
+ *                        sectors, use cases, FAQs or about/privacy/services pages yet)
  *   pnpm seed:force   -> deletes ALL services, sectors, use cases and FAQs, the
- *                        about/privacy pages and the placeholder images, seeds them
+ *                        about/privacy/services pages and the placeholder images, seeds them
  *                        again and rewrites the homepage and site settings text.
  *                        Email, WhatsApp number and social links are kept.
  *
@@ -14,15 +14,12 @@
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
 
-import { pick, withIds } from './bilingual'
-import { content, type Bi } from './content'
-import { placeholderPNG } from './placeholders'
+import { createBilingual, pick, withIds } from './bilingual'
+import { content } from './content'
+import { createPlaceholder, type PlaceholderSpec } from './media'
 
-const createBilingual = async (payload: Payload, collection: 'services' | 'sectors' | 'use-cases' | 'faqs' | 'pages', data: unknown) => {
-  const ar = await payload.create({ collection, locale: 'ar', data: pick(data, 'ar') as never, depth: 0 })
-  await payload.update({ collection, id: ar.id, locale: 'en', data: withIds(ar, pick(data, 'en')) as never, depth: 0 })
-  return ar.id
-}
+/** The pages the seed creates (and `seed:force` deletes again). */
+const seededPages = ['about', 'privacy', 'services']
 
 const updateGlobalBilingual = async (payload: Payload, slug: 'homepage' | 'site-settings', data: unknown) => {
   await payload.updateGlobal({ slug, locale: 'ar', data: pick(data, 'ar') as never, depth: 0 })
@@ -39,38 +36,27 @@ const run = async () => {
     const home = await payload.findGlobal({ slug: 'homepage', depth: 0 })
     const counts = await Promise.all([
       ...(['services', 'sectors', 'use-cases', 'faqs'] as const).map((collection) => payload.count({ collection })),
-      payload.count({ collection: 'pages', where: { slug: { in: ['about', 'privacy'] } } }),
+      payload.count({ collection: 'pages', where: { slug: { in: seededPages } } }),
     ])
     if (home.sections?.length || counts.some((c) => c.totalDocs > 0)) {
       payload.logger.info(
-        'The site already has content, so nothing was seeded. `pnpm seed:force` deletes all services, sectors, use cases and FAQs, the about/privacy pages and the placeholder images, then seeds again.',
+        'The site already has content, so nothing was seeded. `pnpm seed:force` deletes all services, sectors, use cases and FAQs, the about/privacy/services pages and the placeholder images, then seeds again.',
       )
       process.exit(0)
     }
   }
 
   if (force) {
-    payload.logger.info('Deleting all services, sectors, use cases and FAQs, the about/privacy pages and the placeholder images…')
+    payload.logger.info('Deleting all services, sectors, use cases and FAQs, the about/privacy/services pages and the placeholder images…')
     for (const collection of ['services', 'sectors', 'use-cases', 'faqs'] as const) {
       await payload.delete({ collection, where: { id: { exists: true } } })
     }
-    await payload.delete({ collection: 'pages', where: { slug: { in: ['about', 'privacy'] } } })
+    await payload.delete({ collection: 'pages', where: { slug: { in: seededPages } } })
     await payload.delete({ collection: 'media', where: { isPlaceholder: { equals: true } } })
   }
 
   let variant = 0
-  const image = async (label: string, alt: Bi, size?: { width: number; height: number }) => {
-    const data = await placeholderPNG(label, { ...size, variant: variant++ })
-    const name = `placeholder-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`
-    const doc = await payload.create({
-      collection: 'media',
-      locale: 'ar',
-      data: { alt: alt.ar, isPlaceholder: true },
-      file: { data, mimetype: 'image/png', name, size: data.length },
-    })
-    await payload.update({ collection: 'media', id: doc.id, locale: 'en', data: { alt: alt.en } })
-    return doc.id
-  }
+  const image = (spec: PlaceholderSpec) => createPlaceholder(payload, spec, variant++)
 
   const c = await content(image)
 

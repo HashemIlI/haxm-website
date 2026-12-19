@@ -31,6 +31,8 @@ type Props = {
   t: UiStrings
   settings: SiteSetting
   whatsapp: string | null
+  /** The background of whatever sits above the first section, so "Automatic" starts on the other one. */
+  after?: Theme
 }
 
 /** Sections that sit on the same background as the one before them. */
@@ -45,8 +47,8 @@ const UNNUMBERED = new Set<Block['blockType']>(['hero', 'logoStrip', 'stats', 'c
  * title sit on Graphite, so the first automatic section is the lighter band.
  * A background chosen in the dashboard always wins.
  */
-const resolveThemes = (blocks: Block[]): Theme[] => {
-  let previous: Theme = 'dark'
+const resolveThemes = (blocks: Block[], after: Theme = 'dark'): Theme[] => {
+  let previous: Theme = after
   return blocks.map((b, i) => {
     let theme: Theme
     if (b.theme && b.theme !== 'auto') theme = b.theme
@@ -59,9 +61,9 @@ const resolveThemes = (blocks: Block[]): Theme[] => {
 }
 
 /** Renders sections in the order set in the dashboard, skipping hidden ones. */
-export const RenderSections = ({ sections, locale, t, settings, whatsapp }: Props) => {
+export const RenderSections = ({ sections, locale, t, settings, whatsapp, after }: Props) => {
   const visible = sections.filter((b) => !b.hidden)
-  const themes = resolveThemes(visible)
+  const themes = resolveThemes(visible, after)
   let counter = 0
   return (
     <>

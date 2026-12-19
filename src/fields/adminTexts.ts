@@ -26,11 +26,14 @@ export const adminTexts = {
   pagesHint: { en: 'About, privacy policy and any other page.', ar: 'من نحن وسياسة الخصوصية وأي صفحة أخرى.' },
   content: { en: 'Services, sectors and FAQs', ar: 'الخدمات والقطاعات والأسئلة' },
   contentHint: {
-    en: 'The items the homepage sections list: services, sectors, use cases and questions.',
-    ar: 'العناصر التي تعرضها أقسام الصفحة الرئيسية: الخدمات والقطاعات وحالات الاستخدام والأسئلة.',
+    en: 'Services (each with its own page), sectors, use cases and questions.',
+    ar: 'الخدمات (لكل خدمة صفحة خاصة بها) والقطاعات وحالات الاستخدام والأسئلة.',
   },
   media: { en: 'Pictures', ar: 'الصور' },
-  mediaHint: { en: 'Upload photos and replace the temporary pictures.', ar: 'ارفع الصور واستبدل الصور المؤقتة.' },
+  mediaHint: {
+    en: 'Upload photos and replace the temporary pictures. Each one has a code, shown on its badge on the site.',
+    ar: 'ارفع الصور واستبدل الصور المؤقتة. لكل صورة مؤقتة رمز يظهر على شارتها في الموقع.',
+  },
   placeholdersLeft: { en: 'temporary pictures to replace', ar: 'صورة مؤقتة تنتظر الاستبدال' },
   leads: { en: 'Client messages', ar: 'رسائل العملاء' },
   leadsHint: { en: 'What visitors send through the contact form.', ar: 'ما يرسله الزوار من نموذج التواصل.' },

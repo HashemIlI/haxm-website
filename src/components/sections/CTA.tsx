@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { Button } from '@/components/site/Button'
+import { MediaImage } from '@/components/site/MediaImage'
 import { WhatsAppIcon } from '@/components/site/WhatsAppButton'
 import type { CTABlock } from '@/payload-types'
 
@@ -9,8 +10,9 @@ import { Highlight, Section } from './Section'
 import type { SectionContext } from './types'
 
 export const CTA = ({ block, locale, t, theme, whatsapp }: { block: CTABlock; whatsapp: string | null } & SectionContext) => (
-  <Section anchor={block.anchorId} theme={theme} className="cta">
+  <Section anchor={block.anchorId} theme={theme} className={`cta${block.image && typeof block.image === 'object' ? ' cta--image' : ''}`}>
     <div className="cta__bg" aria-hidden="true">
+      {block.image ? <MediaImage media={block.image} size="wide" className="cta__img" sizes="100vw" placeholderLabel={t.placeholderBadge} /> : null}
       <FlowLines />
     </div>
     <div className="container cta__inner">

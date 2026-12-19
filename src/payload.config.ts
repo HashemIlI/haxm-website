@@ -65,11 +65,13 @@ export default buildConfig({
     // The site beside the form while editing; it refreshes on every save (LivePreviewRefresh on the site).
     livePreview: {
       globals: ['homepage', 'site-settings'],
-      collections: ['pages'],
+      collections: ['pages', 'services'],
       openByDefault: true,
       url: ({ data, locale, collectionConfig }) => {
         const code = locale?.code === 'en' ? 'en' : 'ar'
-        if (collectionConfig?.slug === 'pages') return typeof data?.slug === 'string' && data.slug ? `/${code}/${data.slug}` : null
+        const slug = typeof data?.slug === 'string' && data.slug ? data.slug : null
+        if (collectionConfig?.slug === 'pages') return slug ? `/${code}/${slug}` : null
+        if (collectionConfig?.slug === 'services') return slug ? `/${code}/services/${slug}` : null
         return `/${code}`
       },
       breakpoints: [

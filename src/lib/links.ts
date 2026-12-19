@@ -43,6 +43,10 @@ const segment = (value: string) => {
 /** The same path in the default language, for URLs that name no language: ('about') -> '/ar/about'. */
 export const withDefaultLocale = (...segments: string[]) => `/${defaultLocale}/${segments.map(segment).join('/')}`
 
+/** The services page, and the page of one service (no page until the service has an address). */
+export const servicesPath = '/services'
+export const servicePath = (slug?: string | null) => (slug ? `${servicesPath}/${encodeURIComponent(slug)}` : null)
+
 export const whatsappHref = (number?: string | null, message?: string | null) => {
   const digits = (number ?? '').replace(/\D/g, '')
   if (!digits) return null

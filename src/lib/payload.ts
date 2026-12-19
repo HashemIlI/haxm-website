@@ -44,6 +44,19 @@ export const getPage = cache(async (slug: string, locale: Locale) => {
   return res.docs[0] ?? null
 })
 
+/** A published service by the address of its page. */
+export const getService = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'services',
+    locale,
+    depth: 1,
+    limit: 1,
+    where: { and: [{ slug: { equals: slug } }, { published: { not_equals: false } }] },
+  })
+  return res.docs[0] ?? null
+})
+
 export const getFooterPages = cache(async (locale: Locale) => {
   const payload = await getPayloadClient()
   const res = await payload.find({

@@ -9,8 +9,9 @@ export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
 /**
  * 2: second design (new sections, assistant window, footer columns).
  * 3: a temporary people photo behind the hero's assistant window, where the hero has no picture yet.
+ * 4: service pages: ten services, the services page, the floating-services hero, picture codes (src/seed/v4.ts).
  */
-export const CONTENT_VERSION = 3
+export const CONTENT_VERSION = 4
 
 /** Version 3: the temporary photo of people at work behind the hero's assistant window. */
 export const heroPhoto = {

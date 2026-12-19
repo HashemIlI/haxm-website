@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { locales } from '@/lib/i18n'
+import { servicePath, servicesPath } from '@/lib/links'
 import { getPayloadClient } from '@/lib/payload'
 import { siteUrl } from '@/lib/seo'
 
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl()
   const payload = await getPayloadClient()
-  const [home, pages] = await Promise.all([
+  const [home, pages, services] = await Promise.all([
     payload.findGlobal({ slug: 'homepage', depth: 0 }),
     payload.find({
       collection: 'pages',
@@ -18,6 +19,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       pagination: false,
       limit: 0,
       where: { published: { not_equals: false } },
+      select: { slug: true, updatedAt: true },
+    }),
+    payload.find({
+      collection: 'services',
+      depth: 0,
+      pagination: false,
+      limit: 0,
+      where: { and: [{ published: { not_equals: false } }, { slug: { exists: true } }] },
       select: { slug: true, updatedAt: true },
     }),
   ])
@@ -30,5 +39,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${base}/${l}${path}`])) },
     }))
 
-  return [...entries('', home.updatedAt), ...pages.docs.flatMap((p) => entries(`/${p.slug}`, p.updatedAt))]
+  // The page with the address "services" holds the texts of the services page, listed once below.
+  const servicesPage = pages.docs.find((p) => p.slug === 'services')
+  return [
+    ...entries('', home.updatedAt),
+    ...entries(servicesPath, servicesPage?.updatedAt),
+    ...services.docs.flatMap((s) => {
+      const path = servicePath(s.slug)
+      return path ? entries(path, s.updatedAt) : []
+    }),
+    ...pages.docs.filter((p) => p.slug !== 'services').flatMap((p) => entries(`/${p.slug}`, p.updatedAt)),
+  ]
 }

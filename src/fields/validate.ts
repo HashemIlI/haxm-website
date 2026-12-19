@@ -69,6 +69,12 @@ export const validateSlug: TextFieldSingleValidation = (value, args) => {
   if (base !== true) return base
   return (
     (typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) ||
-    say(args.req, 'Use English letters, numbers and dashes, e.g. about or privacy.', 'استخدم حروفًا إنجليزية وأرقامًا وشرطات، مثل about أو privacy.')
+    say(args.req, 'Use English letters, numbers and dashes, e.g. about-us.', 'استخدم حروفًا إنجليزية وأرقامًا وشرطات، مثل about-us.')
   )
 }
+
+/** For a slug the database lets be empty (added to a collection that already had items), but every save must set. */
+export const validateSlugPresent: TextFieldSingleValidation = (value, args) =>
+  typeof value === 'string' && value.trim()
+    ? validateSlug(value, args)
+    : say(args.req, 'Write the page address, e.g. document-automation.', 'اكتب عنوان الصفحة، مثل document-automation.')

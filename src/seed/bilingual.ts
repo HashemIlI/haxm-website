@@ -1,3 +1,5 @@
+import type { Payload } from 'payload'
+
 import type { Bi } from './v2'
 
 export type Locale = 'ar' | 'en'
@@ -31,4 +33,11 @@ export const withIds = (saved: unknown, next: unknown): unknown => {
     return out
   }
   return next
+}
+
+/** Creates a document from bilingual seed data: the Arabic version first, then the English one on the same rows. */
+export const createBilingual = async (payload: Payload, collection: 'services' | 'sectors' | 'use-cases' | 'faqs' | 'pages', data: unknown) => {
+  const ar = await payload.create({ collection, locale: 'ar', data: pick(data, 'ar') as never, depth: 0 })
+  await payload.update({ collection, id: ar.id, locale: 'en', data: withIds(ar, pick(data, 'en')) as never, depth: 0 })
+  return ar.id
 }

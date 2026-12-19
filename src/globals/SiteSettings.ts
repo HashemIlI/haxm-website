@@ -62,6 +62,19 @@ const uiLabels: Record<keyof UiStrings, AdminText> = {
   pagesColumn: { en: 'Footer: pages column title', ar: 'التذييل: عنوان عمود الصفحات' },
   outcome: { en: 'Services: outcome heading', ar: 'الخدمات: عنوان النتيجة' },
   sources: { en: 'Demo: company files heading', ar: 'الديمو: عنوان ملفات الشركة' },
+  allServices: { en: 'Services: link to all services', ar: 'الخدمات: رابط كل الخدمات' },
+  servicesTitle: { en: 'Services page: title when no page is set, and in the breadcrumb', ar: 'صفحة الخدمات: العنوان إن لم تُنشأ لها صفحة، وفي مسار التنقل' },
+  serviceLabel: { en: 'Service page: small label before the number', ar: 'صفحة الخدمة: النص الصغير قبل الرقم' },
+  deliverables: { en: 'Service page: "What you get" heading', ar: 'صفحة الخدمة: عنوان «ماذا تحصل عليه»' },
+  howItWorks: { en: 'Service page: steps heading', ar: 'صفحة الخدمة: عنوان الخطوات' },
+  examples: { en: 'Service page: examples heading', ar: 'صفحة الخدمة: عنوان الأمثلة' },
+  serviceQuestions: { en: 'Service page: questions heading', ar: 'صفحة الخدمة: عنوان الأسئلة' },
+  relatedServices: { en: 'Service page: other services heading', ar: 'صفحة الخدمة: عنوان الخدمات الأخرى' },
+  home: { en: 'Breadcrumb: homepage link', ar: 'مسار التنقل: رابط الرئيسية' },
+  breadcrumb: { en: 'Breadcrumb name (screen readers)', ar: 'اسم مسار التنقل (قارئ الشاشة)' },
+  serviceCtaTitle: { en: 'Service page: title beside the form ([brackets] highlight)', ar: 'صفحة الخدمة: العنوان بجانب النموذج ([الأقواس] للإبراز)' },
+  serviceCtaText: { en: 'Service page: text beside the form', ar: 'صفحة الخدمة: النص بجانب النموذج' },
+  requestService: { en: 'Service page: main button', ar: 'صفحة الخدمة: الزر الرئيسي' },
 }
 
 /** Every fixed interface text on the site, editable here. Empty fields use the default shown in grey. */

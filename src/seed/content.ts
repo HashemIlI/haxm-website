@@ -4,6 +4,7 @@
  * Rule from the brand plan: no invented clients, logos, numbers or testimonials.
  */
 import { doc, h, p, ul } from './lexical'
+import type { PlaceholderSpec } from './media'
 import {
   type Bi,
   CONTENT_VERSION,
@@ -18,85 +19,55 @@ import {
   t,
   titleUpdates,
 } from './v2'
+import {
+  ctaArt,
+  existingSlots,
+  footerServicesColumn,
+  footerText,
+  heroArt,
+  heroSubheadline,
+  metaDescription,
+  navServices,
+  orbitTags,
+  peopleSection,
+  services4,
+  servicesPage,
+  servicesPageArt,
+  serviceData,
+  servicesSection,
+  statsServicesItem,
+  whyUsRealProjects,
+} from './v4'
 
 export type { Bi }
 
 /** The second-design title for a section, with its coloured words. */
 const titled = (blockType: string, fallback: Bi) => titleUpdates.find((u) => u.blockType === blockType)?.to ?? fallback
 
-type ImageFn = (label: string, alt: Bi, size?: { width: number; height: number }) => Promise<number>
+type ImageFn = (spec: PlaceholderSpec) => Promise<number>
 
 export const content = async (image: ImageFn) => {
+  const [t1, t2, t3, t4, t5, t6] = existingSlots.sectors
+  const [u1, u2, u3] = existingSlots.useCases
   const img = {
-    rag: await image('AI assistant screenshot', t('لقطة شاشة لمساعد ذكي يجيب من ملفات الشركة', 'Screenshot of an AI assistant answering from company files')),
-    automation: await image('Automation workflow', t('مخطط سير عمل آلي', 'Automated workflow diagram')),
-    dashboard: await image('Dashboard screenshot', t('لوحة بيانات تشغيلية ببيانات تجريبية', 'Operations dashboard with sample data')),
-    models: await image('Custom AI model', t('نموذج ذكاء اصطناعي مخصص للصوت والصورة', 'Custom AI model for audio and vision')),
-    retail: await image('Retail and e-commerce', t('قطاع التجزئة والتجارة الإلكترونية', 'Retail and e-commerce sector')),
-    utilities: await image('Utilities and water', t('قطاع المرافق والمياه', 'Utilities and water sector')),
-    health: await image('Healthcare', t('قطاع الرعاية الصحية', 'Healthcare sector')),
-    education: await image('Education and training', t('قطاع التعليم والتدريب', 'Education and training sector')),
-    logistics: await image('Logistics', t('قطاع النقل والخدمات اللوجستية', 'Logistics sector')),
-    services: await image('Professional services', t('قطاع الخدمات المهنية', 'Professional services sector')),
-    ucSupport: await image('Support assistant', t('مساعد خدمة العملاء أثناء العمل', 'Customer support assistant in use')),
-    ucOps: await image('Unified operations report', t('تقرير تشغيلي موحد', 'Unified operations report')),
-    ucCalls: await image('Call review', t('مراجعة المكالمات الصوتية', 'Call review')),
-    founder: await image('Founder photo', t('صورة المؤسس', 'Founder photo'), { width: 1000, height: 1200 }),
-    heroPhoto: await image(heroPhoto.label, heroPhoto.alt, heroPhoto.size),
+    heroArt: await image(heroArt),
+    retail: await image({ label: 'Retail and e-commerce', alt: t('قطاع التجزئة والتجارة الإلكترونية', 'Retail and e-commerce sector'), slot: t1 }),
+    utilities: await image({ label: 'Utilities and water', alt: t('قطاع المرافق والمياه', 'Utilities and water sector'), slot: t2 }),
+    health: await image({ label: 'Healthcare', alt: t('قطاع الرعاية الصحية', 'Healthcare sector'), slot: t3 }),
+    education: await image({ label: 'Education and training', alt: t('قطاع التعليم والتدريب', 'Education and training sector'), slot: t4 }),
+    logistics: await image({ label: 'Logistics', alt: t('قطاع النقل والخدمات اللوجستية', 'Logistics sector'), slot: t5 }),
+    services: await image({ label: 'Professional services', alt: t('قطاع الخدمات المهنية', 'Professional services sector'), slot: t6 }),
+    ucSupport: await image({ label: 'Support assistant', alt: t('مساعد خدمة العملاء أثناء العمل', 'Customer support assistant in use'), slot: u1 }),
+    ucOps: await image({ label: 'Unified operations report', alt: t('تقرير تشغيلي موحد', 'Unified operations report'), slot: u2 }),
+    ucCalls: await image({ label: 'Call review', alt: t('مراجعة المكالمات الصوتية', 'Call review'), slot: u3 }),
+    founder: await image({ label: 'Founder photo', alt: t('صورة المؤسس', 'Founder photo'), size: { width: 1000, height: 1200 }, slot: existingSlots.founder }),
+    heroPhoto: await image({ ...heroPhoto, slot: existingSlots.heroPhoto }),
+    servicesPage: await image(servicesPageArt),
+    cta: await image(ctaArt),
   }
 
-  const services = [
-    {
-      title: t('مساعدات ذكية من ملفات شركتك', 'AI assistants that answer from your files'),
-      summary: t(
-        'مساعد يجيب عملاءك وموظفيك بالعربية والإنجليزية من سياساتك وأدلتك وملفاتك، ويذكر مصدر كل إجابة.',
-        'An assistant that answers customers and staff in Arabic and English from your policies, manuals and files, and cites the source of every answer.',
-      ),
-      outcome: t('ردود أسرع وأدق، وضغط أقل على فريق الدعم.', 'Faster, more accurate answers and less load on your support team.'),
-      proof: t('مبني على خبرة SupportFlow AI', 'Built on our work on SupportFlow AI'),
-      icon: 'bot',
-      image: img.rag,
-      size: 'wide',
-      order: 1,
-    },
-    {
-      title: t('أتمتة العمل المتكرر', 'Workflow automation'),
-      summary: t(
-        'نربط أدواتك ببعضها ونحوّل المهام اليدوية المتكررة إلى سير عمل يعمل وحده.',
-        'We connect your tools and turn repetitive manual tasks into workflows that run on their own.',
-      ),
-      outcome: t('وقت فريقك يذهب للعمل المهم.', 'Your team’s time goes to the work that matters.'),
-      proof: t('مبني على خبرة AI Support Brain', 'Built on our work on AI Support Brain'),
-      icon: 'workflow',
-      image: img.automation,
-      order: 2,
-    },
-    {
-      title: t('لوحات بيانات وتقارير موحدة', 'Data and dashboards'),
-      summary: t(
-        'نجمع بياناتك المتفرقة في ملفات وأنظمة كثيرة في تقرير واحد واضح يتحدّث تلقائيًا.',
-        'We bring data scattered across many files and systems into one clear report that updates itself.',
-      ),
-      outcome: t('قرارات مبنية على أرقام محدّثة.', 'Decisions based on up-to-date numbers.'),
-      proof: t('مبني على خبرتنا في لوحات البيانات والتقارير', 'Built on our work on dashboards and reporting'),
-      icon: 'chart',
-      image: img.dashboard,
-      order: 3,
-    },
-    {
-      title: t('نماذج ذكاء اصطناعي مخصصة', 'Custom AI models'),
-      summary: t(
-        'نماذج مدرّبة على بياناتك لتحليل الصوت والصورة والتنبؤ، تُبنى لمشكلة محددة عندك.',
-        'Models trained on your data for audio, vision and forecasting, built for one specific problem.',
-      ),
-      outcome: t('حل مصمم لحالتك، لا أداة عامة.', 'A solution shaped to your case, not a generic tool.'),
-      proof: t('مبني على خبرة InterviewIQ وArabic Audio Intelligence', 'Built on our work on InterviewIQ and Arabic Audio Intelligence'),
-      icon: 'brain',
-      image: img.models,
-      size: 'wide',
-      order: 4,
-    },
-  ]
+  const services = []
+  for (const s of services4) services.push(await serviceData(s, image))
 
   const sectors = [
     { name: t('التجزئة والتجارة الإلكترونية', 'Retail and e-commerce'), description: t('مساعد للرد على العملاء، وتقارير مبيعات ومخزون موحدة.', 'Customer assistants and unified sales and stock reports.'), icon: 'shopping', image: img.retail, order: 1 },
@@ -155,22 +126,35 @@ export const content = async (image: ImageFn) => {
       content: {
         __bi: true as const,
         ar: doc([
-          p('هاكزم (HAXM.AI) شركة ذكاء اصطناعي للأعمال. نبني مساعدات ذكية وأتمتة ولوحات بيانات تناسب طريقة عمل كل شركة.'),
+          p('هاكزم (HAXM.AI) شركة ذكاء اصطناعي للأعمال. نبني وكلاء ذكاء اصطناعي وأتمتة وتحليلات بالعربية أولًا، تناسب طريقة عمل كل شركة.'),
           h('ماذا نفعل'),
-          ul(['مساعدات ذكية تجيب من ملفات الشركة', 'أتمتة المهام المتكررة', 'لوحات بيانات وتقارير موحدة', 'نماذج ذكاء اصطناعي مخصصة']),
+          ul([
+            'وكلاء خدمة العملاء ومساعدات المعرفة بالعربية',
+            'أتمتة المستندات والعمليات',
+            'تحليلات وتقارير وتنبؤ بالطلب',
+            'تحليل المكالمات والرؤية الحاسوبية وكشف المخاطر',
+            'ذكاء اصطناعي خاص على خوادمك',
+          ]),
           h('المؤسس'),
           p('اكتب هنا نبذة قصيرة عن المؤسس وخبرته، وأضف صورتك الحقيقية من لوحة التحكم.'),
         ]),
         en: doc([
-          p('HAXM.AI is an AI company for businesses. We build AI assistants, automation and dashboards that fit how each company actually works.'),
+          p('HAXM.AI is an AI company for businesses. We build Arabic-first AI agents, automation and analytics that fit how each company actually works.'),
           h('What we do'),
-          ul(['AI assistants that answer from company files', 'Automation of repetitive work', 'Unified dashboards and reports', 'Custom AI models']),
+          ul([
+            'Arabic customer service agents and knowledge assistants',
+            'Document and workflow automation',
+            'Analytics, reports and demand forecasting',
+            'Call analytics, computer vision and risk detection',
+            'Private AI on your servers',
+          ]),
           h('Founder'),
           p('Write a short founder bio here, and add your real photo from the dashboard.'),
         ]),
       },
       seo: { metaTitle: t('من نحن', 'About us'), metaDescription: t('تعرّف على هاكزم وما نبنيه للشركات.', 'Learn about HAXM.AI and what we build for businesses.') },
     },
+    servicesPage(img.servicesPage, img.cta),
     {
       slug: 'privacy',
       title: t('سياسة الخصوصية', 'Privacy policy'),
@@ -203,7 +187,7 @@ export const content = async (image: ImageFn) => {
     siteName: t('هاكزم', 'HAXM.AI'),
     tagline: t('ذكاء مصمَّم للأعمال', 'Intelligence Built for Business'),
     navLinks: [
-      { label: t('الخدمات', 'Services'), href: '#services' },
+      { label: navServices.label, href: navServices.to },
       { label: t('جرّب الديمو', 'Live demo'), href: '#demo' },
       { label: t('طريقة العمل', 'How we work'), href: '#how-we-work' },
       { label: t('القطاعات', 'Sectors'), href: '#sectors' },
@@ -215,15 +199,13 @@ export const content = async (image: ImageFn) => {
     whatsappMessage: t('مرحبًا، أريد أن أعرف أكثر عن حلول هاكزم.', 'Hi, I’d like to know more about HAXM.AI.'),
     showFloatingWhatsApp: true,
     location: t('الرياض، المملكة العربية السعودية · القاهرة، مصر', 'Riyadh, Saudi Arabia · Cairo, Egypt'),
-    footerText: t('مساعدات ذكية وأتمتة ولوحات بيانات للشركات في مصر والخليج.', 'AI assistants, automation and dashboards for companies in Egypt and the Gulf.'),
+    footerText: footerText.to,
     copyright: t('هاكزم HAXM.AI', 'HAXM.AI'),
     ...settingsV2,
+    footerColumns: [footerServicesColumn, ...settingsV2.footerColumns.slice(1)],
     contentVersion: CONTENT_VERSION,
     metaTitle: t('هاكزم HAXM.AI · ذكاء مصمَّم للأعمال', 'HAXM.AI — Intelligence Built for Business'),
-    metaDescription: t(
-      'هاكزم تبني مساعدات ذكية تجيب من ملفات شركتك، وأتمتة للعمل المتكرر، ولوحات بيانات موحدة، بالعربية أولًا.',
-      'HAXM.AI builds AI assistants that answer from your company files, workflow automation and unified dashboards, Arabic-first.',
-    ),
+    metaDescription: metaDescription.to,
   }
 
   const homepage = {
@@ -233,10 +215,13 @@ export const content = async (image: ImageFn) => {
         anchorId: 'top',
         eyebrow: t('هاكزم · HAXM.AI', 'HAXM.AI · هاكزم'),
         headline: heroV2.headline,
-        subheadline: t('مساعدات ذكية وأتمتة ولوحات بيانات تناسب طريقة عمل شركتك فعلًا.', 'AI assistants, automation and dashboards that fit how your company actually works.'),
+        subheadline: heroSubheadline.to,
         primary: { label: t('احجز استشارة مجانية', 'Book a free consultation'), href: '#contact' },
         secondary: { label: t('جرّب الديمو', 'Try the live demo'), href: '#demo' },
-        visual: heroV2.visual,
+        visual: 'orbit',
+        art: img.heroArt,
+        orbitTags,
+        // Kept for the assistant window, if an editor switches back to it.
         image: img.heroPhoto,
         showScrollCue: heroV2.showScrollCue,
         console: heroV2.console,
@@ -260,15 +245,19 @@ export const content = async (image: ImageFn) => {
           { icon: 'languages', title: t('أدوات لا تفهم العربية', 'Tools that don’t understand Arabic'), description: t('حلول جاهزة مصممة للإنجليزية، وعملاؤك يكتبون بالعربية.', 'Off-the-shelf tools built for English, while your customers write in Arabic.') },
         ],
       },
-      statsBlock,
+      {
+        ...statsBlock,
+        items: statsBlock.items.map((item) => (item.value === '4' ? { ...item, ...statsServicesItem.to } : item)),
+      },
+      peopleSection(img.heroPhoto),
       {
         blockType: 'services',
         anchorId: 'services',
         eyebrow: t('الخدمات', 'Services'),
-        title: titled('services', t('أربع خدمات، كل واحدة بنتيجة واضحة', 'Four services, each with a clear outcome')),
-        intro: t('كل خدمة مبنية على مشروع نفذناه بالفعل.', 'Each service is built on a project we have already delivered.'),
+        title: servicesSection.title,
+        intro: servicesSection.intro,
         limit: 0,
-        layout: 'tabs',
+        layout: 'grid',
         outcomeLabel: servicesOutcomeLabel,
       },
       {
@@ -354,7 +343,7 @@ export const content = async (image: ImageFn) => {
         image: img.founder,
         points: [
           { title: t('العربية أولًا', 'Arabic-first'), description: t('نبني بالعربية من البداية، لا ترجمة لاحقة.', 'We build in Arabic from day one, not as a later translation.') },
-          { title: t('مبني على مشاريع حقيقية', 'Built on real projects'), description: t('كل خدمة نقدمها نفذناها قبل ذلك ونعرف تفاصيلها.', 'Every service we offer is something we have built before.') },
+          { title: t('مبني على مشاريع حقيقية', 'Built on real projects'), description: whyUsRealProjects.to },
           { title: t('بياناتك تبقى عندك', 'Your data stays yours'), description: t('يمكن تشغيل النماذج على خوادمك دون إرسال بياناتك لأي جهة.', 'Models can run on your own servers without sending your data anywhere.') },
           { title: t('تتعامل مع من يبني', 'You talk to the people who build'), description: t('فريق صغير، وتواصل مباشر مع المهندس المسؤول عن مشروعك.', 'A small team, with direct contact with the engineer on your project.') },
         ],
@@ -388,6 +377,7 @@ export const content = async (image: ImageFn) => {
         secondary: ctaSecondary,
         showWhatsApp: true,
         whatsAppLabel: t('تواصل عبر واتساب', 'Chat on WhatsApp'),
+        image: img.cta,
       },
       {
         blockType: 'contact',

@@ -26,7 +26,7 @@ export const Welcome = async ({ payload, i18n }: Props) => {
     { href: `${admin}/collections/pages`, icon: FileText, title: t('pages'), hint: t('pagesHint') },
     { href: `${admin}/collections/services`, icon: LayoutGrid, title: t('content'), hint: t('contentHint') },
     {
-      href: placeholders ? `${admin}/collections/media?where[isPlaceholder][equals]=true` : `${admin}/collections/media`,
+      href: placeholders ? `${admin}/collections/media?where[isPlaceholder][equals]=true&sort=slot` : `${admin}/collections/media`,
       icon: ImageIcon,
       title: t('media'),
       hint: t('mediaHint'),

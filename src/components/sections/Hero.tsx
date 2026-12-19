@@ -4,6 +4,7 @@ import React from 'react'
 
 import { Button } from '@/components/site/Button'
 import { MediaImage } from '@/components/site/MediaImage'
+import { SmartLink } from '@/components/site/SmartLink'
 import type { HeroBlock } from '@/payload-types'
 
 import { FlowLines } from './FlowLines'
@@ -69,6 +70,47 @@ const Console = ({ c, withCards = true }: { c: ConsoleTexts; withCards?: boolean
   </div>
 )
 
+/**
+ * An abstract picture whose edges melt into the page, slow rings around it and tags floating
+ * at its edge. Tags with a link open their page (e.g. a service). Without a picture, a soft
+ * Mint core stands in. On phones the tags line up under the picture.
+ */
+const Orbit = ({ block, locale, t }: { block: HeroBlock } & Pick<SectionContext, 'locale' | 't'>) => {
+  const hasArt = Boolean(block.art && typeof block.art === 'object')
+  const tags = block.orbitTags ?? []
+  return (
+    <div className="orbit">
+      <div className="orbit__stage">
+        <span className="orbit__ring orbit__ring--1" aria-hidden="true" />
+        <span className="orbit__ring orbit__ring--2" aria-hidden="true" />
+        <span className="orbit__ring orbit__ring--3" aria-hidden="true" />
+        <div className="orbit__core">
+          {hasArt ? (
+            <MediaImage media={block.art} className="orbit__art" preload placeholderLabel={t.placeholderBadge} sizes="(max-width: 980px) 90vw, 560px" />
+          ) : (
+            <span className="orbit__orb" aria-hidden="true" />
+          )}
+        </div>
+      </div>
+      {tags.length ? (
+        <ul className="orbit__tags">
+          {tags.map((tag, i) => (
+            <li key={tag.id ?? i} className={`orbit__tag orbit__tag--${i + 1}`}>
+              {tag.href ? (
+                <SmartLink href={tag.href} locale={locale}>
+                  {tag.label}
+                </SmartLink>
+              ) : (
+                <span>{tag.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
 /** The kit's animated logo in the colourway for the hero's background (dark letters on light and mint). */
 const animatedLogo = (locale: SectionContext['locale'], theme: SectionContext['theme']) => {
   const onDark = isDarkTheme(theme)
@@ -131,6 +173,7 @@ export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock
         ) : visual === 'console' && block.console ? (
           <Console c={block.console} />
         ) : null}
+        {visual === 'orbit' ? <Orbit block={block} locale={locale} t={t} /> : null}
         {visual === 'image' ? (
           <div className="hero__media">
             <MediaImage media={block.image} size="wide" preload placeholderLabel={t.placeholderBadge} sizes="(max-width: 900px) 100vw, 50vw" />

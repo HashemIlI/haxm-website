@@ -127,18 +127,57 @@ export const HeroBlock = section({
           ],
         },
         {
-          label: { en: 'Photo and window', ar: 'الصورة والنافذة' },
+          label: { en: 'Beside the text', ar: 'بجانب النص' },
           fields: [
             {
               name: 'visual',
               type: 'select',
-              defaultValue: 'console',
-              label: { en: 'Beside the text', ar: 'بجانب النص' },
+              defaultValue: 'orbit',
+              label: { en: 'What shows beside the text', ar: 'ما يظهر بجانب النص' },
               options: [
+                { label: { en: 'Abstract picture with floating tags', ar: 'صورة فنية تطفو حولها وسوم' }, value: 'orbit' },
                 { label: { en: 'Assistant window, over a photo if you add one', ar: 'نافذة المساعد، فوق صورة إن أضفتها' }, value: 'console' },
                 { label: { en: 'Photo only', ar: 'صورة فقط' }, value: 'image' },
                 { label: { en: 'Animated logo', ar: 'الشعار المتحرك' }, value: 'logo' },
                 { label: { en: 'Nothing (centred text)', ar: 'لا شيء (نص في المنتصف)' }, value: 'none' },
+              ],
+            },
+            {
+              name: 'art',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                condition: (_, sibling) => sibling?.visual === 'orbit',
+                description: {
+                  en: 'An abstract 3D picture on a dark background, without people or text; square works best. Its edges fade into the page.',
+                  ar: 'صورة فنية ثلاثية الأبعاد على خلفية داكنة، بدون أشخاص أو كتابة، ويفضّل أن تكون مربعة. تذوب أطرافها في خلفية الصفحة.',
+                },
+              },
+            },
+            {
+              name: 'orbitTags',
+              type: 'array',
+              maxRows: 6,
+              admin: {
+                condition: (_, sibling) => sibling?.visual === 'orbit',
+                description: {
+                  en: 'Tags floating around the picture. Add a link to open a page, e.g. /services/document-automation.',
+                  ar: 'وسوم تطفو حول الصورة. أضف رابطًا لفتح صفحة، مثل ‎/services/document-automation‏.',
+                },
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'label', type: 'text', localized: true, required: true, admin: { width: '50%' } },
+                    {
+                      name: 'href',
+                      type: 'text',
+                      validate: validateHref,
+                      admin: { width: '50%', description: { en: 'Optional link', ar: 'رابط اختياري' } },
+                    },
+                  ],
+                },
               ],
             },
             {
@@ -147,7 +186,8 @@ export const HeroBlock = section({
               relationTo: 'media',
               label: { en: 'Photo', ar: 'الصورة' },
               admin: {
-                condition: (_, sibling) => sibling?.visual !== 'logo' && sibling?.visual !== 'none',
+                // An empty choice shows the assistant window, as on the site.
+                condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console' || sibling?.visual === 'image',
                 description: {
                   en: 'A real photo of people at work, e.g. your team or professionals in a Gulf office; a portrait photo works best. The assistant window sits over it. Use your own photos or stock photos licensed for commercial use, never AI-generated people.',
                   ar: 'صورة حقيقية لأشخاص في العمل، مثل فريقك أو موظفين في مكتب خليجي، ويفضّل أن تكون طولية. تظهر نافذة المساعد فوقها. استخدم صورك أو صورًا مرخّصة للاستخدام التجاري، ولا تستخدم صور أشخاص مولّدة بالذكاء الاصطناعي.',
@@ -240,17 +280,21 @@ export const ServicesBlock = section({
     {
       name: 'layout',
       type: 'select',
-      defaultValue: 'tabs',
+      defaultValue: 'grid',
       options: [
+        { label: { en: 'Picture cards that open each service page', ar: 'بطاقات بالصور تفتح صفحة كل خدمة' }, value: 'grid' },
         { label: { en: 'One at a time (tabs)', ar: 'واحدة في كل مرة (تبويبات)' }, value: 'tabs' },
-        { label: { en: 'Cards', ar: 'بطاقات' }, value: 'cards' },
+        { label: { en: 'Large cards with all details', ar: 'بطاقات كبيرة بكل التفاصيل' }, value: 'cards' },
       ],
     },
     {
       name: 'outcomeLabel',
       type: 'text',
       localized: true,
-      admin: { description: { en: 'e.g. "What you get". Empty uses the interface text.', ar: 'مثل: ما الذي تحصل عليه. إذا تُرك فارغًا يُستخدم نص الواجهة.' } },
+      admin: {
+        condition: (_, sibling) => sibling?.layout === 'tabs' || sibling?.layout === 'cards',
+        description: { en: 'e.g. "What you get". Empty uses the interface text.', ar: 'مثل: ما الذي تحصل عليه. إذا تُرك فارغًا يُستخدم نص الواجهة.' },
+      },
     },
   ],
 })
@@ -500,6 +544,18 @@ export const CTABlock = section({
       },
     },
     { name: 'whatsAppLabel', type: 'text', localized: true },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      label: { en: 'Background picture (optional)', ar: 'صورة الخلفية (اختيارية)' },
+      admin: {
+        description: {
+          en: 'An abstract picture behind the text, without people or text. It is darkened so the text stays easy to read.',
+          ar: 'صورة فنية خلف النص، بدون أشخاص أو كتابة. تُعتَّم حتى يبقى النص سهل القراءة.',
+        },
+      },
+    },
   ],
 })
 

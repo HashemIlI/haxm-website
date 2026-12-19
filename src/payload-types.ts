@@ -214,6 +214,8 @@ export interface Page {
   createdAt: string;
 }
 /**
+ * To replace a temporary picture, open it, upload the new file in its place and save: every section that uses it shows the new one.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -224,9 +226,13 @@ export interface Media {
    */
   alt: string;
   /**
-   * Ticked for the temporary images. Replace them with real ones.
+   * Ticked for the temporary images. It is unticked by itself when you upload a new file here.
    */
   isPlaceholder?: boolean | null;
+  /**
+   * The code shown on the temporary picture’s badge on the site, and next to its prompt in the list of image prompts.
+   */
+  slot?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -299,7 +305,24 @@ export interface HeroBlock {
    * A small arrow at the bottom that invites visitors to scroll.
    */
   showScrollCue?: boolean | null;
-  visual?: ('console' | 'image' | 'logo' | 'none') | null;
+  visual?: ('orbit' | 'console' | 'image' | 'logo' | 'none') | null;
+  /**
+   * An abstract 3D picture on a dark background, without people or text; square works best. Its edges fade into the page.
+   */
+  art?: (number | null) | Media;
+  /**
+   * Tags floating around the picture. Add a link to open a page, e.g. /services/document-automation.
+   */
+  orbitTags?:
+    | {
+        label: string;
+        /**
+         * Optional link
+         */
+        href?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * A real photo of people at work, e.g. your team or professionals in a Gulf office; a portrait photo works best. The assistant window sits over it. Use your own photos or stock photos licensed for commercial use, never AI-generated people.
    */
@@ -431,6 +454,11 @@ export interface ProblemBlock {
               | 'handshake'
               | 'target'
               | 'layers'
+              | 'headset'
+              | 'file-text'
+              | 'trending'
+              | 'audio'
+              | 'scan-eye'
             )
           | null;
         title: string;
@@ -516,7 +544,7 @@ export interface ServicesBlock {
    * 0 shows all published items, sorted by their order.
    */
   limit?: number | null;
-  layout?: ('tabs' | 'cards') | null;
+  layout?: ('grid' | 'tabs' | 'cards') | null;
   /**
    * e.g. "What you get". Empty uses the interface text.
    */
@@ -641,6 +669,11 @@ export interface HowWeWorkBlock {
               | 'handshake'
               | 'target'
               | 'layers'
+              | 'headset'
+              | 'file-text'
+              | 'trending'
+              | 'audio'
+              | 'scan-eye'
             )
           | null;
         title: string;
@@ -832,6 +865,11 @@ export interface TrustBlock {
               | 'handshake'
               | 'target'
               | 'layers'
+              | 'headset'
+              | 'file-text'
+              | 'trending'
+              | 'audio'
+              | 'scan-eye'
             )
           | null;
         title: string;
@@ -899,6 +937,11 @@ export interface FeatureGridBlock {
               | 'handshake'
               | 'target'
               | 'layers'
+              | 'headset'
+              | 'file-text'
+              | 'trending'
+              | 'audio'
+              | 'scan-eye'
             )
           | null;
         title: string;
@@ -1152,6 +1195,10 @@ export interface CTABlock {
   showWhatsApp?: boolean | null;
   whatsAppLabel?: string | null;
   /**
+   * An abstract picture behind the text, without people or text. It is darkened so the text stays easy to read.
+   */
+  image?: (number | null) | Media;
+  /**
    * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
@@ -1216,6 +1263,8 @@ export interface ContactBlock {
   blockType: 'contact';
 }
 /**
+ * Each service has a card (on the homepage and the services page) and its own page, e.g. /ar/services/document-automation.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
  */
@@ -1223,17 +1272,100 @@ export interface Service {
   id: number;
   title: string;
   /**
-   * One sentence: what it does.
+   * One or two sentences: what it does.
    */
   summary: string;
   /**
-   * The result for the client.
+   * The result for the client. Also shown as a large line on the service page.
    */
   outcome?: string | null;
   /**
-   * A project that shows you have built this, e.g. "Built on our work on SupportFlow AI".
+   * Only if true: a project that shows you have built this, e.g. "Built on our work on SupportFlow AI".
    */
   proof?: string | null;
+  /**
+   * On the card and at the top of the service page. A wide picture (16:10) without people or text works best.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Big title at the top of the page. Empty uses the service name. Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  headline?: string | null;
+  /**
+   * The paragraph under the title.
+   */
+  intro?: string | null;
+  /**
+   * Short tags floating around the main picture, e.g. "Saudi dialect".
+   */
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * What the client receives, one item per row.
+   */
+  deliverables?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * How you deliver it, in order.
+   */
+  steps?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Where it helps: a sector or situation, and what the service does there.
+   */
+  examples?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. Abstract pictures, or real screenshots with sample data.
+   */
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Questions clients ask about this service.
+   */
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Empty fields use the service name and summary.
+   */
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    ogImage?: (number | null) | Media;
+  };
+  /**
+   * The address of the service page: English, lowercase, dashes. e.g. document-automation opens at /ar/services/document-automation.
+   */
+  slug?: string | null;
   icon?:
     | (
         | 'bot'
@@ -1260,11 +1392,15 @@ export interface Service {
         | 'handshake'
         | 'target'
         | 'layers'
+        | 'headset'
+        | 'file-text'
+        | 'trending'
+        | 'audio'
+        | 'scan-eye'
       )
     | null;
-  image?: (number | null) | Media;
   /**
-   * For the Cards layout of the Services section: a wide card takes the full row.
+   * In the card layouts of the Services section, a wide card takes more room. Use it for one or two main services.
    */
   size?: ('normal' | 'wide') | null;
   /**
@@ -1312,6 +1448,11 @@ export interface Sector {
         | 'handshake'
         | 'target'
         | 'layers'
+        | 'headset'
+        | 'file-text'
+        | 'trending'
+        | 'audio'
+        | 'scan-eye'
       )
     | null;
   image?: (number | null) | Media;
@@ -1597,6 +1738,14 @@ export interface HeroBlockSelect<T extends boolean = true> {
       };
   showScrollCue?: T;
   visual?: T;
+  art?: T;
+  orbitTags?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
   image?: T;
   console?:
     | T
@@ -1981,6 +2130,7 @@ export interface CTABlockSelect<T extends boolean = true> {
       };
   showWhatsApp?: T;
   whatsAppLabel?: T;
+  image?: T;
   theme?: T;
   anchorId?: T;
   id?: T;
@@ -2029,8 +2179,59 @@ export interface ServicesSelect<T extends boolean = true> {
   summary?: T;
   outcome?: T;
   proof?: T;
-  icon?: T;
   image?: T;
+  headline?: T;
+  intro?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  deliverables?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  examples?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        ogImage?: T;
+      };
+  slug?: T;
+  icon?: T;
   size?: T;
   order?: T;
   published?: T;
@@ -2086,6 +2287,7 @@ export interface FaqsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   isPlaceholder?: T;
+  slot?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2403,6 +2605,19 @@ export interface SiteSetting {
     pagesColumn?: string | null;
     outcome?: string | null;
     sources?: string | null;
+    allServices?: string | null;
+    servicesTitle?: string | null;
+    serviceLabel?: string | null;
+    deliverables?: string | null;
+    howItWorks?: string | null;
+    examples?: string | null;
+    serviceQuestions?: string | null;
+    relatedServices?: string | null;
+    home?: string | null;
+    breadcrumb?: string | null;
+    serviceCtaTitle?: string | null;
+    serviceCtaText?: string | null;
+    requestService?: string | null;
   };
   /**
    * Used by site updates. Leave as is.
@@ -2562,6 +2777,19 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         pagesColumn?: T;
         outcome?: T;
         sources?: T;
+        allServices?: T;
+        servicesTitle?: T;
+        serviceLabel?: T;
+        deliverables?: T;
+        howItWorks?: T;
+        examples?: T;
+        serviceQuestions?: T;
+        relatedServices?: T;
+        home?: T;
+        breadcrumb?: T;
+        serviceCtaTitle?: T;
+        serviceCtaText?: T;
+        requestService?: T;
       };
   contentVersion?: T;
   updatedAt?: T;
