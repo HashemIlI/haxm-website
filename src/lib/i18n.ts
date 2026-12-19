@@ -47,6 +47,17 @@ const ar = {
   result: 'النتيجة',
   emptyHomepage: 'لا يوجد محتوى بعد. افتح لوحة التحكم وأضف أقسام الصفحة الرئيسية، أو شغّل pnpm seed.',
   placeholderBadge: 'صورة مؤقتة',
+  scrollCue: 'مرّر لتعرف أكثر',
+  learnMore: 'اعرف أكثر',
+  emailLabel: 'البريد الإلكتروني',
+  whatsappLabel: 'واتساب',
+  locationLabel: 'المكان',
+  contactColumn: 'تواصل',
+  pagesColumn: 'الشركة',
+  builtOn: 'مبني على',
+  outcome: 'النتيجة',
+  step: 'الخطوة',
+  sources: 'ملفات الشركة',
 }
 
 type UiStrings = Record<keyof typeof ar, string>
@@ -84,7 +95,32 @@ const en: UiStrings = {
   result: 'Result',
   emptyHomepage: 'No content yet. Open the admin dashboard and add homepage sections, or run pnpm seed.',
   placeholderBadge: 'Placeholder image',
+  scrollCue: 'Scroll to know more',
+  learnMore: 'Learn more',
+  emailLabel: 'Email',
+  whatsappLabel: 'WhatsApp',
+  locationLabel: 'Location',
+  contactColumn: 'Contact',
+  pagesColumn: 'Company',
+  builtOn: 'Built on',
+  outcome: 'Outcome',
+  step: 'Step',
+  sources: 'Company files',
 }
+
+/** The interface texts for a page: the dashboard's text where one is set, otherwise the default above. */
+export const uiWith = (locale: Locale, overrides?: Partial<Record<string, string | null | undefined>> | null): UiStrings => {
+  const base = ui[locale]
+  if (!overrides) return base
+  const out = { ...base }
+  for (const key of Object.keys(base) as (keyof UiStrings)[]) {
+    const v = overrides[key]
+    if (typeof v === 'string' && v.trim()) out[key] = v
+  }
+  return out
+}
+
+export type { UiStrings }
 
 /** Both languages must define the same keys (enforced by the UiStrings type). */
 export const ui: Record<Locale, UiStrings> = { ar, en }

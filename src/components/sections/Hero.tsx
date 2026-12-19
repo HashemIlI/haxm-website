@@ -1,58 +1,120 @@
 /* eslint-disable @next/next/no-img-element */
+import { ArrowDown, Check } from 'lucide-react'
 import React from 'react'
 
+import { Button } from '@/components/site/Button'
 import { MediaImage } from '@/components/site/MediaImage'
-import { SmartLink } from '@/components/site/SmartLink'
-import { type Locale, ui } from '@/lib/i18n'
 import type { HeroBlock } from '@/payload-types'
 
-import { sectionId } from './SectionHead'
+import { FlowLines } from './FlowLines'
+import { Highlight, Section } from './Section'
+import type { SectionContext } from './types'
 
-export const Hero = ({ block, locale }: { block: HeroBlock; locale: Locale }) => {
-  const hasImage = block.image && typeof block.image === 'object'
+const Console = ({ c }: { c: NonNullable<HeroBlock['console']> }) => (
+  // An illustration of the product. The working demo further down the page is the real, accessible version.
+  <div className="console" aria-hidden="true">
+    <div className="console__window">
+      <div className="console__bar">
+        <span className="console__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="console__title">
+          <img src="/haxm-mark-on-dark.svg" alt="" width={16} height={16} />
+          {c.title}
+        </span>
+        {c.status ? <span className="console__status">{c.status}</span> : null}
+      </div>
+      <div className="console__body">
+        {c.question ? <p className="console__msg console__msg--user">{c.question}</p> : null}
+        {c.answer ? (
+          <div className="console__msg console__msg--bot">
+            <p>{c.answer}</p>
+            {c.source ? <span className="console__cite">{c.source}</span> : null}
+          </div>
+        ) : null}
+        <span className="console__typing">
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
+      {c.tags?.length ? (
+        <div className="console__tags">
+          {c.tags.map((tag) => (
+            <span key={tag.id}>{tag.text}</span>
+          ))}
+        </div>
+      ) : null}
+    </div>
+    {(c.sideCards ?? []).map((card, i) => (
+      <div key={card.id} className={`float-card float-card--${i + 1}`}>
+        <span>{card.label}</span>
+        <strong>{card.value}</strong>
+      </div>
+    ))}
+  </div>
+)
+
+export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock; nextAnchor?: string } & SectionContext) => {
+  const hasImage = Boolean(block.image && typeof block.image === 'object')
+  const visual = block.visual === 'image' && !hasImage ? 'none' : (block.visual ?? 'console')
   return (
-    <section id={sectionId(block.anchorId)} className={`hero ${hasImage ? 'hero--split' : ''}`}>
-      <div className="hero__grid" aria-hidden="true" />
+    <Section anchor={block.anchorId} theme={theme} className={`hero hero--${visual}`}>
+      <div className="hero__bg" aria-hidden="true">
+        <FlowLines />
+        <span className="hero__glow" />
+      </div>
       <div className="container hero__inner">
         <div className="hero__copy">
-          {block.showAnimatedLogo ? (
-            <div className="hero__logo">
-              <img
-                src={locale === 'ar' ? '/brand/haxm-logo-animated-ar-on-dark.svg' : '/haxm-logo-animated-en-on-dark.svg'}
-                alt=""
-                className={locale === 'ar' ? 'hero__logo--ar' : 'hero__logo--en'}
-              />
-            </div>
+          {block.eyebrow ? (
+            <p className="hero__eyebrow">
+              <span className="pulse-dot" aria-hidden="true" />
+              {block.eyebrow}
+            </p>
           ) : null}
-          {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-          <h1>{block.headline}</h1>
+          <h1 className="hero__title">
+            <Highlight text={block.headline} />
+          </h1>
           {block.subheadline ? <p className="hero__sub">{block.subheadline}</p> : null}
-          <div className="hero__actions">
-            {block.primary?.label ? (
-              <SmartLink href={block.primary.href} locale={locale} className="btn btn--primary">
-                {block.primary.label}
-              </SmartLink>
-            ) : null}
-            {block.secondary?.label ? (
-              <SmartLink href={block.secondary.href} locale={locale} className="btn btn--ghost">
-                {block.secondary.label}
-              </SmartLink>
-            ) : null}
+          <div className="actions">
+            <Button link={block.primary} locale={locale} />
+            <Button link={block.secondary} locale={locale} variant="line" />
           </div>
           {block.highlights?.length ? (
-            <ul className="hero__highlights">
+            <ul className="hero__facts">
               {block.highlights.map((h) => (
-                <li key={h.id}>{h.text}</li>
+                <li key={h.id}>
+                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                  {h.text}
+                </li>
               ))}
             </ul>
           ) : null}
         </div>
-        {hasImage ? (
+        {visual === 'console' && block.console ? <Console c={block.console} /> : null}
+        {visual === 'image' ? (
           <div className="hero__media">
-            <MediaImage media={block.image} size="wide" preload placeholderLabel={ui[locale].placeholderBadge} />
+            <MediaImage media={block.image} size="wide" preload placeholderLabel={t.placeholderBadge} sizes="(max-width: 900px) 100vw, 50vw" />
+          </div>
+        ) : null}
+        {visual === 'logo' ? (
+          <div className="hero__logo">
+            <img
+              src={locale === 'ar' ? '/brand/haxm-logo-animated-ar-on-dark.svg' : '/haxm-logo-animated-en-on-dark.svg'}
+              alt=""
+              className={locale === 'ar' ? 'hero__logo--ar' : 'hero__logo--en'}
+            />
           </div>
         ) : null}
       </div>
-    </section>
+      {block.showScrollCue !== false && nextAnchor ? (
+        <a href={`#${nextAnchor}`} className="scroll-cue">
+          <span>{t.scrollCue}</span>
+          <ArrowDown size={16} aria-hidden="true" />
+        </a>
+      ) : null}
+    </Section>
   )
 }

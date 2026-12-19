@@ -2,36 +2,63 @@ import React from 'react'
 
 import { Icon } from '@/components/site/Icon'
 import { MediaImage } from '@/components/site/MediaImage'
-import { type Locale, ui } from '@/lib/i18n'
 import { getList } from '@/lib/payload'
-import type { ServicesBlock } from '@/payload-types'
+import type { Service, ServicesBlock } from '@/payload-types'
 
-import { SectionHead, sectionId } from './SectionHead'
+import { Section, SectionHead } from './Section'
+import { Tabs } from './Tabs'
+import type { SectionContext } from './types'
 
-export const Services = async ({ block, locale }: { block: ServicesBlock; locale: Locale }) => {
+const Detail = ({ s, outcomeLabel, placeholder }: { s: Service; outcomeLabel: string; placeholder: string }) => (
+  <div className="service">
+    <div className="service__media">
+      <MediaImage media={s.image} size="wide" placeholderLabel={placeholder} sizes="(max-width: 900px) 100vw, 55vw" />
+    </div>
+    <div className="service__body">
+      <span className="icon-tile">
+        <Icon name={s.icon} />
+      </span>
+      <h3>{s.title}</h3>
+      <p>{s.summary}</p>
+      {s.outcome ? (
+        <p className="service__outcome">
+          <span>{outcomeLabel}</span>
+          {s.outcome}
+        </p>
+      ) : null}
+      {s.proof ? <p className="service__proof">{s.proof}</p> : null}
+    </div>
+  </div>
+)
+
+export const Services = async ({ block, locale, t, theme, index }: { block: ServicesBlock } & SectionContext) => {
   const services = await getList('services', locale, block.limit ?? 0)
   if (!services.length) return null
+  const outcomeLabel = block.outcomeLabel || t.outcome
   return (
-    <section id={sectionId(block.anchorId)} className="section section--alt">
+    <Section anchor={block.anchorId} theme={theme} className="services">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
-        <div className="bento">
-          {services.map((s) => (
-            <article key={s.id} className={`card card--service ${s.size === 'wide' ? 'bento__wide' : ''}`}>
-              <div className="card--service__body">
-                <span className="card__icon">
-                  <Icon name={s.icon} />
-                </span>
-                <h3>{s.title}</h3>
-                <p className="muted">{s.summary}</p>
-                {s.outcome ? <p className="card__outcome">{s.outcome}</p> : null}
-                {s.proof ? <p className="card__proof">{s.proof}</p> : null}
-              </div>
-              <MediaImage media={s.image} size="card" className="card__media" sizes="(max-width: 768px) 100vw, 33vw" placeholderLabel={ui[locale].placeholderBadge} />
-            </article>
-          ))}
-        </div>
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        {block.layout === 'cards' ? (
+          <div className="card-grid card-grid--2">
+            {services.map((s) => (
+              <article key={s.id} className="card reveal">
+                <Detail s={s} outcomeLabel={outcomeLabel} placeholder={t.placeholderBadge} />
+              </article>
+            ))}
+          </div>
+        ) : (
+          <Tabs
+            className="tabs--services"
+            label={block.title?.replace(/[[\]]/g, '')}
+            items={services.map((s) => ({
+              key: String(s.id),
+              label: s.title,
+              panel: <Detail s={s} outcomeLabel={outcomeLabel} placeholder={t.placeholderBadge} />,
+            }))}
+          />
+        )}
       </div>
-    </section>
+    </Section>
   )
 }

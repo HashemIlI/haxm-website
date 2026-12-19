@@ -4,9 +4,24 @@
  * Rule from the brand plan: no invented clients, logos, numbers or testimonials.
  */
 import { doc, h, p, ul } from './lexical'
+import {
+  type Bi,
+  CONTENT_VERSION,
+  ctaSecondary,
+  faqButton,
+  heroV2,
+  logoStripBlock,
+  servicesOutcomeLabel,
+  settingsV2,
+  statsBlock,
+  t,
+  titleUpdates,
+} from './v2'
 
-export type Bi = { __bi: true; ar: string; en: string }
-const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
+export type { Bi }
+
+/** The second-design title for a section, with its coloured words. */
+const titled = (blockType: string, fallback: Bi) => titleUpdates.find((u) => u.blockType === blockType)?.to ?? fallback
 
 type ImageFn = (label: string, alt: Bi, size?: { width: number; height: number }) => Promise<number>
 
@@ -200,6 +215,8 @@ export const content = async (image: ImageFn) => {
     location: t('الرياض، المملكة العربية السعودية · القاهرة، مصر', 'Riyadh, Saudi Arabia · Cairo, Egypt'),
     footerText: t('مساعدات ذكية وأتمتة ولوحات بيانات للشركات في مصر والخليج.', 'AI assistants, automation and dashboards for companies in Egypt and the Gulf.'),
     copyright: t('هاكزم HAXM.AI', 'HAXM.AI'),
+    ...settingsV2,
+    contentVersion: CONTENT_VERSION,
     metaTitle: t('هاكزم HAXM.AI · ذكاء مصمَّم للأعمال', 'HAXM.AI — Intelligence Built for Business'),
     metaDescription: t(
       'هاكزم تبني مساعدات ذكية تجيب من ملفات شركتك، وأتمتة للعمل المتكرر، ولوحات بيانات موحدة، بالعربية أولًا.',
@@ -213,22 +230,25 @@ export const content = async (image: ImageFn) => {
         blockType: 'hero',
         anchorId: 'top',
         eyebrow: t('هاكزم · HAXM.AI', 'HAXM.AI · هاكزم'),
-        headline: t('ذكاء مصمَّم للأعمال', 'Intelligence Built for Business'),
+        headline: heroV2.headline,
         subheadline: t('مساعدات ذكية وأتمتة ولوحات بيانات تناسب طريقة عمل شركتك فعلًا.', 'AI assistants, automation and dashboards that fit how your company actually works.'),
         primary: { label: t('احجز استشارة مجانية', 'Book a free consultation'), href: '#contact' },
         secondary: { label: t('جرّب الديمو', 'Try the live demo'), href: '#demo' },
-        showAnimatedLogo: true,
+        visual: heroV2.visual,
+        showScrollCue: heroV2.showScrollCue,
+        console: heroV2.console,
         highlights: [
           { text: t('العربية أولًا', 'Arabic-first') },
           { text: t('بياناتك تبقى عندك', 'Your data stays yours') },
           { text: t('من الفكرة إلى التشغيل', 'From idea to launch') },
         ],
       },
+      logoStripBlock,
       {
         blockType: 'problem',
         anchorId: 'problem',
         eyebrow: t('المشكلة', 'The problem'),
-        title: t('وقت فريقك يضيع في أعمال يمكن أن تتم وحدها', 'Your team loses time on work that could run itself'),
+        title: titled('problem', t('وقت فريقك يضيع في أعمال يمكن أن تتم وحدها', 'Your team loses time on work that could run itself')),
         intro: t('أغلب الشركات التي نتحدث معها تواجه المشاكل نفسها:', 'Most companies we talk to face the same problems:'),
         items: [
           { icon: 'search', title: t('المعلومة موجودة لكن لا أحد يجدها', 'The answer exists, but nobody can find it'), description: t('سياسات وأدلة وملفات كثيرة، والموظف يسأل زميله بدل أن يبحث.', 'Many policies, guides and files, so staff ask a colleague instead of searching.') },
@@ -237,19 +257,22 @@ export const content = async (image: ImageFn) => {
           { icon: 'languages', title: t('أدوات لا تفهم العربية', 'Tools that don’t understand Arabic'), description: t('حلول جاهزة مصممة للإنجليزية، وعملاؤك يكتبون بالعربية.', 'Off-the-shelf tools built for English, while your customers write in Arabic.') },
         ],
       },
+      statsBlock,
       {
         blockType: 'services',
         anchorId: 'services',
         eyebrow: t('الخدمات', 'Services'),
-        title: t('أربع خدمات، كل واحدة بنتيجة واضحة', 'Four services, each with a clear outcome'),
+        title: titled('services', t('أربع خدمات، كل واحدة بنتيجة واضحة', 'Four services, each with a clear outcome')),
         intro: t('كل خدمة مبنية على مشروع نفذناه بالفعل.', 'Each service is built on a project we have already delivered.'),
         limit: 0,
+        layout: 'tabs',
+        outcomeLabel: servicesOutcomeLabel,
       },
       {
         blockType: 'liveDemo',
         anchorId: 'demo',
         eyebrow: t('جرّب بنفسك', 'Try it yourself'),
-        title: t('مساعد يجيب بالعربية من ملفات شركة', 'An assistant that answers in Arabic from company files'),
+        title: titled('liveDemo', t('مساعد يجيب بالعربية من ملفات شركة', 'An assistant that answers in Arabic from company files')),
         intro: t('اسأل عن الاسترجاع أو التوصيل أو الضمان، وشاهد كيف يجيب المساعد ويذكر المصدر.', 'Ask about returns, delivery or warranty, and see how the assistant answers and cites its source.'),
         companyName: t('مساعد شركة رواء للتجارة (شركة وهمية)', 'Rawa Trading assistant (fictional company)'),
         disclaimer: t('ديمو تجريبي بإجابات مكتوبة مسبقًا لشركة وهمية. النسخة الحقيقية تعمل على ملفات شركتك.', 'A demo with pre-written answers for a fictional company. The real version runs on your own files.'),
@@ -306,7 +329,7 @@ export const content = async (image: ImageFn) => {
         blockType: 'sectors',
         anchorId: 'sectors',
         eyebrow: t('القطاعات', 'Sectors'),
-        title: t('قطاعات نعمل معها', 'Sectors we work with'),
+        title: titled('sectors', t('قطاعات نعمل معها', 'Sectors we work with')),
         intro: t('الحلول نفسها تتكيف مع طبيعة كل قطاع.', 'The same building blocks adapt to each sector.'),
         limit: 0,
       },
@@ -314,7 +337,7 @@ export const content = async (image: ImageFn) => {
         blockType: 'useCases',
         anchorId: 'use-cases',
         eyebrow: t('حالات استخدام', 'Use cases'),
-        title: t('كيف يبدو الحل على أرض الواقع', 'What it looks like in practice'),
+        title: titled('useCases', t('كيف يبدو الحل على أرض الواقع', 'What it looks like in practice')),
         limit: 0,
         problemLabel: t('المشكلة', 'Problem'),
         solutionLabel: t('الحل', 'Solution'),
@@ -324,7 +347,7 @@ export const content = async (image: ImageFn) => {
         blockType: 'whyUs',
         anchorId: 'why-us',
         eyebrow: t('لماذا هاكزم', 'Why HAXM.AI'),
-        title: t('شريك تقني يفهم سوقك ولغتك', 'A technical partner who knows your market and language'),
+        title: titled('whyUs', t('شريك تقني يفهم سوقك ولغتك', 'A technical partner who knows your market and language')),
         image: img.founder,
         points: [
           { title: t('العربية أولًا', 'Arabic-first'), description: t('نبني بالعربية من البداية، لا ترجمة لاحقة.', 'We build in Arabic from day one, not as a later translation.') },
@@ -337,7 +360,7 @@ export const content = async (image: ImageFn) => {
         blockType: 'trust',
         anchorId: 'trust',
         eyebrow: t('بياناتك في أمان', 'Data and trust'),
-        title: t('أنت تقرر أين تُحفظ بياناتك ومن يراها', 'You decide where your data lives and who sees it'),
+        title: titled('trust', t('أنت تقرر أين تُحفظ بياناتك ومن يراها', 'You decide where your data lives and who sees it')),
         points: [
           { icon: 'server', title: t('على خوادمك أو سحابتك', 'Your servers or your cloud'), description: t('نتفق على مكان الحفظ قبل أن نبدأ.', 'We agree on where data is stored before we start.') },
           { icon: 'lock', title: t('صلاحيات واضحة', 'Clear access'), description: t('كل مستخدم يرى ما يخصه فقط.', 'Each user sees only what they should.') },
@@ -351,13 +374,15 @@ export const content = async (image: ImageFn) => {
         eyebrow: t('أسئلة شائعة', 'FAQ'),
         title: t('أسئلة يسألها عملاؤنا', 'Questions clients ask us'),
         limit: 0,
+        primary: faqButton,
       },
       {
         blockType: 'cta',
         anchorId: 'cta',
-        title: t('عندك عمل متكرر أو بيانات متفرقة؟', 'Got repetitive work or scattered data?'),
+        title: titled('cta', t('عندك عمل متكرر أو بيانات متفرقة؟', 'Got repetitive work or scattered data?')),
         intro: t('احجز استشارة مجانية لمدة 30 دقيقة، ونقترح عليك حلًا واضحًا.', 'Book a free 30-minute consultation and we’ll propose a clear solution.'),
         primary: { label: t('احجز استشارة مجانية', 'Book a free consultation'), href: '#contact' },
+        secondary: ctaSecondary,
         showWhatsApp: true,
         whatsAppLabel: t('تواصل عبر واتساب', 'Chat on WhatsApp'),
       },

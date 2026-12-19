@@ -5,9 +5,9 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { WhatsAppFloat } from '@/components/site/WhatsAppButton'
 import { fontVariables } from '@/lib/fonts'
-import { defaultLocale, dirFor, isLocale, locales, ui } from '@/lib/i18n'
+import { defaultLocale, dirFor, isLocale, locales } from '@/lib/i18n'
 import { whatsappHref } from '@/lib/links'
-import { getFooterPages, getSettings } from '@/lib/payload'
+import { getFooterPages, getSettings, getUi } from '@/lib/payload'
 import { openGraphFor, siteUrl } from '@/lib/seo'
 
 import '../styles.css'
@@ -24,10 +24,10 @@ export const viewport: Viewport = { themeColor: '#101316', colorScheme: 'dark' }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
-  const s = await getSettings(locale)
+  const [s, t] = await Promise.all([getSettings(locale), getUi(locale)])
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: s.metaTitle || ui[locale].siteTitle, template: `%s · ${s.siteName || 'HAXM.AI'}` },
+    title: { default: s.metaTitle || t.siteTitle, template: `%s · ${s.siteName || 'HAXM.AI'}` },
     description: s.metaDescription || undefined,
     icons: {
       icon: [
@@ -48,7 +48,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   // in Arabic instead of calling notFound(): from the root layout Next.js can only show its plain default 404.
   const locale = isLocale(requested) ? requested : defaultLocale
 
-  const [settings, pages] = await Promise.all([getSettings(locale), getFooterPages(locale)])
+  const [settings, pages, t] = await Promise.all([getSettings(locale), getFooterPages(locale), getUi(locale)])
   const wa = settings.showFloatingWhatsApp ? whatsappHref(settings.whatsappNumber, settings.whatsappMessage) : null
 
   return (
@@ -56,17 +56,19 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} dir={dirFor(locale)} className={fontVariables} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">
-          {ui[locale].skip}
+          {t.skip}
         </a>
         <Header
           locale={locale}
+          t={t}
           logo={settings.logoOverride}
           links={(settings.navLinks ?? []).map((l) => ({ label: l.label, href: l.href }))}
           cta={settings.headerCta}
+          announcement={settings.announcement}
         />
         <main id="main">{children}</main>
-        <Footer locale={locale} settings={settings} pages={pages} />
-        {wa ? <WhatsAppFloat href={wa} locale={locale} /> : null}
+        <Footer locale={locale} t={t} settings={settings} pages={pages} />
+        {wa ? <WhatsAppFloat href={wa} label={t.whatsapp} /> : null}
       </body>
     </html>
   )

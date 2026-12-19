@@ -1,27 +1,34 @@
 import React from 'react'
 
-import type { Locale } from '@/lib/i18n'
+import { Button } from '@/components/site/Button'
 import { getList } from '@/lib/payload'
 import type { FAQBlock } from '@/payload-types'
 
-import { SectionHead, sectionId } from './SectionHead'
+import { Section, SectionHead } from './Section'
+import type { SectionContext } from './types'
 
-export const FAQ = async ({ block, locale }: { block: FAQBlock; locale: Locale }) => {
+export const FAQ = async ({ block, locale, theme, index }: { block: FAQBlock } & SectionContext) => {
   const faqs = await getList('faqs', locale, block.limit ?? 0)
   if (!faqs.length) return null
   return (
-    <section id={sectionId(block.anchorId)} className="section">
-      <div className="container container--narrow">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} center />
-        <div className="faq">
-          {faqs.map((f) => (
-            <details key={f.id} className="faq__item">
-              <summary>{f.question}</summary>
-              <p className="muted">{f.answer}</p>
+    <Section anchor={block.anchorId} theme={theme} className="faq">
+      <div className="container split">
+        <div className="split__side">
+          <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} />
+          <Button link={block.primary} locale={locale} variant="line" />
+        </div>
+        <div className="faq__list">
+          {faqs.map((f, i) => (
+            <details key={f.id} className="faq__item" name="faq" open={i === 0}>
+              <summary>
+                <span>{f.question}</span>
+                <span className="faq__toggle" aria-hidden="true" />
+              </summary>
+              <p>{f.answer}</p>
             </details>
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

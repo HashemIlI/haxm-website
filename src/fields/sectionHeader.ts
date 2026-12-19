@@ -12,7 +12,7 @@ export const anchorRow = (anchor: string): Field => ({
       defaultValue: anchor,
       validate: validateAnchor,
       admin: {
-        width: '50%',
+        width: '40%',
         description: {
           en: 'Used in links like /ar#services. English letters, numbers and dashes only.',
           ar: 'يُستخدم في روابط مثل \u200E/ar#services. حروف إنجليزية وأرقام وشرطات فقط.',
@@ -20,14 +20,36 @@ export const anchorRow = (anchor: string): Field => ({
       },
     },
     {
+      name: 'theme',
+      type: 'select',
+      label: { en: 'Background', ar: 'الخلفية' },
+      defaultValue: 'auto',
+      options: [
+        { label: { en: 'Automatic', ar: 'تلقائي' }, value: 'auto' },
+        { label: { en: 'Dark (Graphite)', ar: 'داكن' }, value: 'dark' },
+        { label: { en: 'Light (Cloud)', ar: 'فاتح' }, value: 'light' },
+        { label: { en: 'Mint', ar: 'نعناعي' }, value: 'accent' },
+      ],
+      admin: {
+        width: '30%',
+        description: { en: 'Automatic alternates dark and light sections.', ar: 'التلقائي يبدّل بين الأقسام الداكنة والفاتحة.' },
+      },
+    },
+    {
       name: 'hidden',
       type: 'checkbox',
       label: { en: 'Hide this section', ar: 'إخفاء هذا القسم' },
       defaultValue: false,
-      admin: { width: '50%' },
+      admin: { width: '30%' },
     },
   ],
 })
+
+/** How to colour words in a title. Shown under every title field. */
+export const highlightHelp = {
+  en: 'Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".',
+  ar: 'ضع [أقواسًا مربعة] حول الكلمات لتلوينها بالأخضر، مثل: ذكاء [مصمَّم] للأعمال',
+}
 
 /**
  * Fields every homepage section shares: the anchor used by the nav,
@@ -36,7 +58,7 @@ export const anchorRow = (anchor: string): Field => ({
 export const sectionHeader = (defaults: { anchor: string }): Field[] => [
   anchorRow(defaults.anchor),
   { name: 'eyebrow', type: 'text', localized: true, admin: { description: 'Small label above the title.' } },
-  { name: 'title', type: 'text', localized: true, required: true },
+  { name: 'title', type: 'text', localized: true, required: true, admin: { description: highlightHelp } },
   { name: 'intro', type: 'textarea', localized: true },
 ]
 

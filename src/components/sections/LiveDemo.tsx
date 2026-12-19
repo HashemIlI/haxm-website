@@ -1,18 +1,17 @@
 import React from 'react'
 
-import { type Locale, ui } from '@/lib/i18n'
 import type { LiveDemoBlock } from '@/payload-types'
 
 import { DemoChat } from './DemoChat'
-import { SectionHead, sectionId } from './SectionHead'
+import { Section, SectionHead } from './Section'
+import type { SectionContext } from './types'
 
-export const LiveDemo = ({ block, locale }: { block: LiveDemoBlock; locale: Locale }) => (
-  <section id={sectionId(block.anchorId)} className="section">
-    <div className="container demo">
-      <div className="demo__intro">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
+export const LiveDemo = ({ block, t, theme, index }: { block: LiveDemoBlock } & SectionContext) => (
+  <Section anchor={block.anchorId} theme={theme} className="demo">
+    <div className="container">
+      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split">
         {block.disclaimer ? <p className="demo__disclaimer">{block.disclaimer}</p> : null}
-      </div>
+      </SectionHead>
       <DemoChat
         companyName={block.companyName ?? ''}
         greeting={block.greeting ?? ''}
@@ -24,8 +23,8 @@ export const LiveDemo = ({ block, locale }: { block: LiveDemoBlock; locale: Loca
           answer: k.answer,
           source: k.source ?? '',
         }))}
-        labels={{ send: ui[locale].send, typing: ui[locale].typing, source: ui[locale].source, input: ui[locale].chatInput, log: ui[locale].chatLog }}
+        labels={{ send: t.send, typing: t.typing, source: t.source, input: t.chatInput, log: t.chatLog, sources: t.sources }}
       />
     </div>
-  </section>
+  </Section>
 )

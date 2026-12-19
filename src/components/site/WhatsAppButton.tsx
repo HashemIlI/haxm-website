@@ -1,6 +1,5 @@
 import React from 'react'
 
-import { type Locale, ui } from '@/lib/i18n'
 
 export const WhatsAppIcon = ({ size = 22 }: { size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="currentColor">
@@ -8,8 +7,8 @@ export const WhatsAppIcon = ({ size = 22 }: { size?: number }) => (
   </svg>
 )
 
-export const WhatsAppFloat = ({ href, locale }: { href: string; locale: Locale }) => (
-  <a className="wa-float" href={href} target="_blank" rel="noopener noreferrer" aria-label={ui[locale].whatsapp}>
+export const WhatsAppFloat = ({ href, label }: { href: string; label: string }) => (
+  <a className="wa-float" href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
     <WhatsAppIcon size={26} />
   </a>
 )

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client'
 
-import { Send } from 'lucide-react'
+import { FileText, Send } from 'lucide-react'
 import React, { useEffect, useRef, useState } from 'react'
 
 type Knowledge = { question: string; keywords: string; answer: string; source: string }
@@ -13,7 +13,7 @@ type Props = {
   placeholder: string
   fallback: string
   knowledge: Knowledge[]
-  labels: { send: string; typing: string; source: string; input: string; log: string }
+  labels: { send: string; typing: string; source: string; input: string; log: string; sources: string }
 }
 
 /** Light Arabic normalisation so "الاسترجاع" matches "استرجاع", "أ/إ/آ" match "ا", etc. */
@@ -48,6 +48,8 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
   const [messages, setMessages] = useState<Message[]>(greeting ? [{ role: 'bot', text: greeting }] : [])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
+  const [activeSource, setActiveSource] = useState<string | null>(null)
+  const sources = Array.from(new Set(knowledge.map((k) => k.source).filter(Boolean)))
   const listRef = useRef<HTMLDivElement>(null)
   const timer = useRef<number | undefined>(undefined)
 
@@ -73,6 +75,7 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
     const reply: Message = best && best.s > 0 ? { role: 'bot', text: best.k.answer, source: best.k.source } : { role: 'bot', text: fallback }
     timer.current = window.setTimeout(() => {
       setMessages((m) => [...m, reply])
+      setActiveSource(reply.source ?? null)
       setTyping(false)
     }, 700)
   }
@@ -80,9 +83,29 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
   return (
     <div className="chat">
       <div className="chat__header">
-        <img src="/haxm-mark-on-dark.svg" alt="" width={20} height={20} />
+        <span className="console__dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <img src="/haxm-mark-on-dark.svg" alt="" width={18} height={18} />
         <span>{companyName}</span>
       </div>
+      <div className="chat__layout">
+      {sources.length ? (
+        <aside className="chat__sources" aria-label={labels.sources}>
+          <p className="chat__sources-title">{labels.sources}</p>
+          <ul>
+            {sources.map((s) => (
+              <li key={s} className={s === activeSource ? 'is-active' : undefined}>
+                <FileText size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : null}
+      <div className="chat__main">
       {/* Only the conversation is a live region, so new answers are read out but chips and the input are not. */}
       <div className="chat__messages" ref={listRef} role="log" aria-live="polite" aria-label={labels.log}>
         {messages.map((m, i) => (
@@ -118,6 +141,8 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
           <Send size={18} className="flip-rtl" aria-hidden="true" />
         </button>
       </form>
+      </div>
+      </div>
     </div>
   )
 }

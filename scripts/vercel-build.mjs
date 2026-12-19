@@ -2,7 +2,9 @@
 // 1. Checks the database is Postgres (Vercel's disk is not kept, so SQLite can't work there).
 // 2. Applies database migrations.
 // 3. Seeds the first content only if the site is still empty (never overwrites edits).
-// 4. Builds Next.js.
+// 4. Upgrades content seeded by an older design: adds new sections once and fills
+//    only empty fields (never overwrites edits). See src/seed/upgrade.ts.
+// 5. Builds Next.js.
 import { execSync } from 'node:child_process'
 
 const url = process.env.DATABASE_URL || ''
@@ -22,4 +24,5 @@ const run = (cmd) => execSync(cmd, { stdio: 'inherit', env: { ...process.env, NO
 
 run('pnpm payload migrate')
 run('pnpm payload run src/seed/index.ts')
+run('pnpm payload run src/seed/upgrade.ts')
 run('pnpm build')

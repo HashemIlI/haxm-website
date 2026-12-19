@@ -3,23 +3,29 @@ import React from 'react'
 import { Icon } from '@/components/site/Icon'
 import type { ProblemBlock } from '@/payload-types'
 
-import { SectionHead, sectionId } from './SectionHead'
+import { Section, SectionHead } from './Section'
+import type { SectionContext } from './types'
 
-export const Problem = ({ block }: { block: ProblemBlock }) => (
-  <section id={sectionId(block.anchorId)} className="section">
-    <div className="container">
-      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
-      <div className="grid grid--4">
-        {(block.items ?? []).map((item) => (
-          <article key={item.id} className="card card--problem">
-            <span className="card__icon card__icon--muted">
-              <Icon name={item.icon} />
-            </span>
-            <h3>{item.title}</h3>
-            {item.description ? <p className="muted">{item.description}</p> : null}
-          </article>
-        ))}
+export const Problem = ({ block, theme, index }: { block: ProblemBlock } & SectionContext) => (
+  <Section anchor={block.anchorId} theme={theme} className="problem">
+    <div className="container split">
+      <div className="split__side">
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} />
       </div>
+      <ol className="rows">
+        {(block.items ?? []).map((item, i) => (
+          <li key={item.id} className="row reveal">
+            <span className="row__num">{String(i + 1).padStart(2, '0')}</span>
+            <div className="row__body">
+              <h3>{item.title}</h3>
+              {item.description ? <p>{item.description}</p> : null}
+            </div>
+            <span className="row__icon">
+              <Icon name={item.icon} size={20} />
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
-  </section>
+  </Section>
 )

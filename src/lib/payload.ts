@@ -2,7 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
-import type { Locale } from './i18n'
+import { type Locale, uiWith } from './i18n'
 
 export const getPayloadClient = cache(async () => getPayload({ config }))
 
@@ -54,4 +54,10 @@ export const getFooterPages = cache(async (locale: Locale) => {
     where: { and: [{ showInFooter: { equals: true } }, { published: { not_equals: false } }] },
   })
   return res.docs
+})
+
+/** Interface texts for a language: the dashboard's (Site settings > Interface texts) over the defaults. */
+export const getUi = cache(async (locale: Locale) => {
+  const settings = await getSettings(locale)
+  return uiWith(locale, settings.uiTexts as Record<string, string | null | undefined> | null | undefined)
 })

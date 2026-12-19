@@ -1,33 +1,35 @@
 import React from 'react'
 
-import { SmartLink } from '@/components/site/SmartLink'
+import { Button } from '@/components/site/Button'
 import { WhatsAppIcon } from '@/components/site/WhatsAppButton'
-import { type Locale, ui } from '@/lib/i18n'
 import type { CTABlock } from '@/payload-types'
 
-import { sectionId } from './SectionHead'
+import { FlowLines } from './FlowLines'
+import { Highlight, Section } from './Section'
+import type { SectionContext } from './types'
 
-export const CTA = ({ block, locale, whatsapp }: { block: CTABlock; locale: Locale; whatsapp: string | null }) => (
-  <section id={sectionId(block.anchorId)} className="section">
-    <div className="container">
-      <div className="cta">
-        {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-        <h2>{block.title}</h2>
-        {block.intro ? <p className="lead">{block.intro}</p> : null}
-        <div className="hero__actions cta__actions">
-          {block.primary?.label ? (
-            <SmartLink href={block.primary.href} locale={locale} className="btn btn--primary">
-              {block.primary.label}
-            </SmartLink>
-          ) : null}
-          {block.showWhatsApp && whatsapp ? (
-            <a href={whatsapp} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={18} />
-              {block.whatsAppLabel || ui[locale].whatsapp}
-            </a>
-          ) : null}
-        </div>
+export const CTA = ({ block, locale, t, theme, whatsapp }: { block: CTABlock; whatsapp: string | null } & SectionContext) => (
+  <Section anchor={block.anchorId} theme={theme} className="cta">
+    <div className="cta__bg" aria-hidden="true">
+      <FlowLines />
+      <span className="cta__mark" />
+    </div>
+    <div className="container cta__inner">
+      {block.eyebrow ? <p className="eyebrow eyebrow--plain">{block.eyebrow}</p> : null}
+      <h2 className="cta__title">
+        <Highlight text={block.title} />
+      </h2>
+      {block.intro ? <p className="lead">{block.intro}</p> : null}
+      <div className="actions">
+        <Button link={block.primary} locale={locale} variant={theme === 'accent' ? 'dark' : 'primary'} />
+        <Button link={block.secondary} locale={locale} variant="line" />
+        {block.showWhatsApp && whatsapp ? (
+          <a href={whatsapp} className="btn btn--line" target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={18} />
+            <span>{block.whatsAppLabel || t.whatsapp}</span>
+          </a>
+        ) : null}
       </div>
     </div>
-  </section>
+  </Section>
 )

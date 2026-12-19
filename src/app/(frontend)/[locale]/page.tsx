@@ -3,10 +3,10 @@ import { redirect } from 'next/navigation'
 import React from 'react'
 
 import { RenderSections } from '@/components/sections/RenderSections'
-import { isLocale, ui } from '@/lib/i18n'
+import { isLocale } from '@/lib/i18n'
 import { whatsappHref, withDefaultLocale } from '@/lib/links'
 import { asMedia } from '@/lib/media'
-import { getHomepage, getSettings } from '@/lib/payload'
+import { getHomepage, getSettings, getUi } from '@/lib/payload'
 import { alternatesFor, openGraphFor } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -27,18 +27,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   // /about -> /ar/about (an unknown page there shows the site's 404)
   if (!isLocale(locale)) redirect(withDefaultLocale(locale))
 
-  const [home, settings] = await Promise.all([getHomepage(locale), getSettings(locale)])
+  const [home, settings, t] = await Promise.all([getHomepage(locale), getSettings(locale), getUi(locale)])
   const whatsapp = whatsappHref(settings.whatsappNumber, settings.whatsappMessage)
 
   if (!home.sections?.length) {
     return (
-      <section className="section">
+      <section className="section theme-dark">
         <div className="container">
-          <p className="lead">{ui[locale].emptyHomepage}</p>
+          <p className="lead">{t.emptyHomepage}</p>
         </div>
       </section>
     )
   }
 
-  return <RenderSections sections={home.sections} locale={locale} settings={settings} whatsapp={whatsapp} />
+  return <RenderSections sections={home.sections} locale={locale} t={t} settings={settings} whatsapp={whatsapp} />
 }

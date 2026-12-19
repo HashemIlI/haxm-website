@@ -1,6 +1,6 @@
 import type { Block, Field } from 'payload'
 
-import { anchorRow, sectionHeader } from '../fields/sectionHeader'
+import { anchorRow, highlightHelp, sectionHeader } from '../fields/sectionHeader'
 import { iconField } from '../fields/icon'
 import { validateHref } from '../fields/validate'
 
@@ -41,28 +41,77 @@ export const HeroBlock: Block = {
   fields: [
     anchorRow('top'),
     { name: 'eyebrow', type: 'text', localized: true },
-    { name: 'headline', type: 'text', localized: true, required: true },
+    { name: 'headline', type: 'text', localized: true, required: true, admin: { description: highlightHelp } },
     { name: 'subheadline', type: 'textarea', localized: true },
     button('primary', mainButton),
     button('secondary', { en: 'Second button', ar: 'الزر الثاني' }),
-    {
-      name: 'showAnimatedLogo',
-      type: 'checkbox',
-      defaultValue: true,
-      admin: { description: 'The animated logo from the brand kit. It stops for visitors who turn off motion.' },
-    },
-    {
-      name: 'image',
-      type: 'upload',
-      relationTo: 'media',
-      admin: { description: 'Optional picture shown beside the text, e.g. a product screenshot.' },
-    },
     {
       name: 'highlights',
       type: 'array',
       maxRows: 4,
       admin: { description: 'Short facts under the buttons, e.g. "Arabic-first".' },
       fields: [{ name: 'text', type: 'text', localized: true, required: true }],
+    },
+    {
+      name: 'visual',
+      type: 'select',
+      defaultValue: 'console',
+      label: { en: 'Beside the text', ar: 'بجانب النص' },
+      options: [
+        { label: { en: 'Assistant window (texts below)', ar: 'نافذة المساعد (النصوص بالأسفل)' }, value: 'console' },
+        { label: { en: 'Picture', ar: 'صورة' }, value: 'image' },
+        { label: { en: 'Animated logo', ar: 'الشعار المتحرك' }, value: 'logo' },
+        { label: { en: 'Nothing (centred text)', ar: 'لا شيء (نص في المنتصف)' }, value: 'none' },
+      ],
+    },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        condition: (_, sibling) => sibling?.visual === 'image',
+        description: 'e.g. a real product screenshot or a team photo.',
+      },
+    },
+    {
+      name: 'console',
+      type: 'group',
+      label: { en: 'Assistant window', ar: 'نافذة المساعد' },
+      admin: {
+        condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console',
+        description: 'The illustrated chat beside the headline. Every word here is yours to change.',
+      },
+      fields: [
+        { name: 'title', type: 'text', localized: true },
+        { name: 'status', type: 'text', localized: true, admin: { description: 'Small label in the top corner, e.g. "Online".' } },
+        { name: 'question', type: 'text', localized: true },
+        { name: 'answer', type: 'textarea', localized: true },
+        { name: 'source', type: 'text', localized: true },
+        {
+          name: 'tags',
+          type: 'array',
+          maxRows: 4,
+          fields: [{ name: 'text', type: 'text', localized: true, required: true }],
+        },
+        {
+          name: 'sideCards',
+          type: 'array',
+          maxRows: 2,
+          admin: { description: 'Small cards floating around the window.' },
+          fields: [
+            { name: 'label', type: 'text', localized: true, required: true },
+            { name: 'value', type: 'text', localized: true, required: true },
+          ],
+        },
+      ],
+    },
+    // Kept from the first design so the database column stays; "Beside the text" replaced it.
+    { name: 'showAnimatedLogo', type: 'checkbox', admin: { hidden: true } },
+    {
+      name: 'showScrollCue',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'A small arrow at the bottom that invites visitors to scroll.' },
     },
   ],
 }
@@ -91,7 +140,20 @@ export const ServicesBlock: Block = {
   slug: 'services',
   interfaceName: 'ServicesBlock',
   labels: { singular: { en: 'Services', ar: 'الخدمات' }, plural: { en: 'Services', ar: 'الخدمات' } },
-  fields: [...sectionHeader({ anchor: 'services' }), limitField],
+  fields: [
+    ...sectionHeader({ anchor: 'services' }),
+    limitField,
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'tabs',
+      options: [
+        { label: { en: 'One at a time (tabs)', ar: 'واحدة في كل مرة (تبويبات)' }, value: 'tabs' },
+        { label: { en: 'Cards', ar: 'بطاقات' }, value: 'cards' },
+      ],
+    },
+    { name: 'outcomeLabel', type: 'text', localized: true, admin: { description: 'e.g. "What you get".' } },
+  ],
 }
 
 export const LiveDemoBlock: Block = {
@@ -143,6 +205,7 @@ export const HowWeWorkBlock: Block = {
         iconField,
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'description', type: 'textarea', localized: true },
+        { name: 'duration', type: 'text', localized: true, admin: { description: 'Optional, e.g. "Week 1".' } },
       ],
     },
   ],
@@ -152,7 +215,19 @@ export const SectorsBlock: Block = {
   slug: 'sectors',
   interfaceName: 'SectorsBlock',
   labels: { singular: { en: 'Sectors', ar: 'القطاعات' }, plural: { en: 'Sectors', ar: 'القطاعات' } },
-  fields: [...sectionHeader({ anchor: 'sectors' }), limitField],
+  fields: [
+    ...sectionHeader({ anchor: 'sectors' }),
+    limitField,
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'tiles',
+      options: [
+        { label: { en: 'Picture tiles', ar: 'مربعات بالصور' }, value: 'tiles' },
+        { label: { en: 'List', ar: 'قائمة' }, value: 'list' },
+      ],
+    },
+  ],
 }
 
 export const UseCasesBlock: Block = {
@@ -168,6 +243,15 @@ export const UseCasesBlock: Block = {
         { name: 'problemLabel', type: 'text', localized: true, admin: { width: '33%' } },
         { name: 'solutionLabel', type: 'text', localized: true, admin: { width: '33%' } },
         { name: 'resultLabel', type: 'text', localized: true, admin: { width: '33%' } },
+      ],
+    },
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'tabs',
+      options: [
+        { label: { en: 'One at a time (tabs)', ar: 'واحدة في كل مرة (تبويبات)' }, value: 'tabs' },
+        { label: { en: 'Cards', ar: 'بطاقات' }, value: 'cards' },
       ],
     },
   ],
@@ -194,6 +278,8 @@ export const WhyUsBlock: Block = {
       relationTo: 'media',
       admin: { description: 'Optional, e.g. the founder photo.' },
     },
+    { name: 'imageCaption', type: 'text', localized: true, admin: { description: 'e.g. the founder’s name and role.' } },
+    { name: 'quote', type: 'textarea', localized: true, admin: { description: 'Optional short quote shown in a highlighted tile.' } },
   ],
 }
 
@@ -220,7 +306,7 @@ export const FAQBlock: Block = {
   slug: 'faq',
   interfaceName: 'FAQBlock',
   labels: { singular: { en: 'FAQ', ar: 'الأسئلة الشائعة' }, plural: { en: 'FAQ', ar: 'الأسئلة الشائعة' } },
-  fields: [...sectionHeader({ anchor: 'faq' }), limitField],
+  fields: [...sectionHeader({ anchor: 'faq' }), limitField, button('primary', { en: 'Button under the title', ar: 'زر تحت العنوان' })],
 }
 
 export const CTABlock: Block = {
@@ -230,6 +316,7 @@ export const CTABlock: Block = {
   fields: [
     ...sectionHeader({ anchor: 'cta' }),
     button('primary', mainButton),
+    button('secondary', { en: 'Second button', ar: 'الزر الثاني' }),
     {
       name: 'showWhatsApp',
       type: 'checkbox',
@@ -246,6 +333,21 @@ export const ContactBlock: Block = {
   labels: { singular: { en: 'Contact form', ar: 'نموذج التواصل' }, plural: { en: 'Contact form', ar: 'نموذج التواصل' } },
   fields: [
     ...sectionHeader({ anchor: 'contact' }),
+    {
+      name: 'infoLabels',
+      type: 'group',
+      admin: { description: 'Labels beside your email, WhatsApp and location (set in Site settings > Contact).' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'email', type: 'text', localized: true, admin: { width: '33%' } },
+            { name: 'whatsapp', type: 'text', localized: true, admin: { width: '33%' } },
+            { name: 'location', type: 'text', localized: true, admin: { width: '33%' } },
+          ],
+        },
+      ],
+    },
     {
       name: 'labels',
       type: 'group',
@@ -279,9 +381,185 @@ export const ContactBlock: Block = {
   ],
 }
 
+const linkFields: Field[] = [
+  {
+    type: 'row',
+    fields: [
+      { name: 'label', type: 'text', localized: true, admin: { width: '50%' } },
+      { name: 'href', type: 'text', validate: validateHref, admin: { width: '50%', description: '#contact, /about or https://…' } },
+    ],
+  },
+]
+
+export const StatsBlock: Block = {
+  slug: 'stats',
+  interfaceName: 'StatsBlock',
+  labels: { singular: { en: 'Numbers', ar: 'أرقام' }, plural: { en: 'Numbers', ar: 'أرقام' } },
+  fields: [
+    anchorRow('numbers'),
+    { name: 'eyebrow', type: 'text', localized: true },
+    { name: 'title', type: 'text', localized: true, admin: { description: highlightHelp } },
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      maxRows: 6,
+      admin: { description: 'Use only true numbers. A plain number counts up when it scrolls into view.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'prefix', type: 'text', localized: true, admin: { width: '20%' } },
+            { name: 'value', type: 'text', required: true, admin: { width: '30%', description: 'e.g. 30 or 24/7' } },
+            { name: 'suffix', type: 'text', localized: true, admin: { width: '20%', description: 'e.g. min' } },
+          ],
+        },
+        { name: 'label', type: 'text', localized: true, required: true },
+      ],
+    },
+  ],
+}
+
+export const LogoStripBlock: Block = {
+  slug: 'logoStrip',
+  interfaceName: 'LogoStripBlock',
+  labels: { singular: { en: 'Logo strip', ar: 'شريط الشعارات' }, plural: { en: 'Logo strip', ar: 'شريط الشعارات' } },
+  fields: [
+    anchorRow('logos'),
+    { name: 'title', type: 'text', localized: true, admin: { description: 'e.g. "Tools we build with" or, once you have them, "Trusted by".' } },
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      admin: { description: 'A logo picture, or just a name. Add real client logos only with their permission.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', required: true, admin: { width: '50%' } },
+            { name: 'logo', type: 'upload', relationTo: 'media', admin: { width: '50%' } },
+          ],
+        },
+      ],
+    },
+    { name: 'scroll', type: 'checkbox', defaultValue: true, admin: { description: 'Slide the logos slowly. Untick to show them still.' } },
+  ],
+}
+
+export const FeatureGridBlock: Block = {
+  slug: 'featureGrid',
+  interfaceName: 'FeatureGridBlock',
+  labels: { singular: { en: 'Cards', ar: 'بطاقات' }, plural: { en: 'Cards', ar: 'بطاقات' } },
+  fields: [
+    ...sectionHeader({ anchor: 'features' }),
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'columns',
+          type: 'select',
+          defaultValue: '3',
+          options: ['2', '3', '4'].map((v) => ({ label: v, value: v })),
+          admin: { width: '50%' },
+        },
+        {
+          name: 'style',
+          type: 'select',
+          defaultValue: 'cards',
+          options: [
+            { label: { en: 'Cards', ar: 'بطاقات' }, value: 'cards' },
+            { label: { en: 'Lines', ar: 'خطوط' }, value: 'lines' },
+          ],
+          admin: { width: '50%' },
+        },
+      ],
+    },
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      fields: [
+        iconField,
+        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'description', type: 'textarea', localized: true },
+        { name: 'image', type: 'upload', relationTo: 'media' },
+        { name: 'link', type: 'group', fields: linkFields },
+      ],
+    },
+  ],
+}
+
+export const ImageTextBlock: Block = {
+  slug: 'imageText',
+  interfaceName: 'ImageTextBlock',
+  labels: { singular: { en: 'Picture and text', ar: 'صورة ونص' }, plural: { en: 'Picture and text', ar: 'صورة ونص' } },
+  fields: [
+    ...sectionHeader({ anchor: 'story' }),
+    { name: 'body', type: 'richText', localized: true },
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    {
+      name: 'imageSide',
+      type: 'select',
+      defaultValue: 'end',
+      options: [
+        { label: { en: 'After the text', ar: 'بعد النص' }, value: 'end' },
+        { label: { en: 'Before the text', ar: 'قبل النص' }, value: 'start' },
+      ],
+    },
+    {
+      name: 'bullets',
+      type: 'array',
+      fields: [{ name: 'text', type: 'text', localized: true, required: true }],
+    },
+    button('primary', mainButton),
+  ],
+}
+
+export const TestimonialsBlock: Block = {
+  slug: 'testimonials',
+  interfaceName: 'TestimonialsBlock',
+  labels: { singular: { en: 'Client quotes', ar: 'آراء العملاء' }, plural: { en: 'Client quotes', ar: 'آراء العملاء' } },
+  fields: [
+    ...sectionHeader({ anchor: 'clients' }),
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      admin: { description: 'Real quotes only, with the client’s permission.' },
+      fields: [
+        { name: 'quote', type: 'textarea', localized: true, required: true },
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', localized: true, required: true, admin: { width: '33%' } },
+            { name: 'role', type: 'text', localized: true, admin: { width: '33%' } },
+            { name: 'company', type: 'text', localized: true, admin: { width: '33%' } },
+          ],
+        },
+        { name: 'photo', type: 'upload', relationTo: 'media' },
+      ],
+    },
+  ],
+}
+
+export const RichTextBlock: Block = {
+  slug: 'richText',
+  interfaceName: 'RichTextBlock',
+  labels: { singular: { en: 'Text', ar: 'نص' }, plural: { en: 'Text', ar: 'نص' } },
+  fields: [
+    anchorRow('text'),
+    { name: 'eyebrow', type: 'text', localized: true },
+    { name: 'title', type: 'text', localized: true, admin: { description: highlightHelp } },
+    { name: 'body', type: 'richText', localized: true },
+  ],
+}
+
+/** Every section type. The homepage and every page can use any of them, in any order. */
 export const homepageBlocks: Block[] = [
   HeroBlock,
+  LogoStripBlock,
   ProblemBlock,
+  StatsBlock,
   ServicesBlock,
   LiveDemoBlock,
   HowWeWorkBlock,
@@ -289,6 +567,10 @@ export const homepageBlocks: Block[] = [
   UseCasesBlock,
   WhyUsBlock,
   TrustBlock,
+  FeatureGridBlock,
+  ImageTextBlock,
+  TestimonialsBlock,
+  RichTextBlock,
   FAQBlock,
   CTABlock,
   ContactBlock,
