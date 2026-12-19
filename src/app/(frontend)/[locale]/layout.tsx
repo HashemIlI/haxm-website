@@ -3,6 +3,7 @@ import React from 'react'
 
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
 import { WhatsAppFloat } from '@/components/site/WhatsAppButton'
 import { fontVariables } from '@/lib/fonts'
 import { defaultLocale, dirFor, isLocale, locales } from '@/lib/i18n'
@@ -69,6 +70,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main">{children}</main>
         <Footer locale={locale} t={t} settings={settings} pages={pages} />
         {wa ? <WhatsAppFloat href={wa} label={t.whatsapp} /> : null}
+        <LivePreviewRefresh />
       </body>
     </html>
   )

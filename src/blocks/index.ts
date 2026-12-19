@@ -1,8 +1,51 @@
 import type { Block, Field } from 'payload'
 
-import { anchorRow, highlightHelp, sectionHeader } from '../fields/sectionHeader'
+import type { AdminText } from '../fields/adminLabels'
+import { adminTexts } from '../fields/adminTexts'
+import { hideField, highlightHelp, sectionHeader, sectionSettings } from '../fields/sectionHeader'
 import { iconField } from '../fields/icon'
 import { validateHref } from '../fields/validate'
+
+/** Groups in the "Add section" window. */
+const groups = {
+  main: { en: 'Main', ar: 'أساسية' },
+  company: { en: 'About your company', ar: 'عن شركتك' },
+  lists: { en: 'From your lists', ar: 'من القوائم' },
+  general: { en: 'General', ar: 'عامة' },
+} satisfies Record<string, AdminText>
+
+type SectionConfig = Omit<Block, 'fields' | 'labels'> & {
+  labels: { singular: AdminText; plural: AdminText }
+  /** The default anchor, used in links like /ar#services. */
+  anchor: string
+  group: AdminText
+  fields: Field[]
+}
+
+/**
+ * Every section has the same frame in the dashboard: the switch to hide it on top, then its
+ * content, then its background and anchor, folded away. Its row shows the section type and
+ * the title as typed, so the list of sections reads like the page.
+ */
+const section = ({ anchor, group, fields, ...block }: SectionConfig): Block => ({
+  ...block,
+  admin: {
+    ...block.admin,
+    group,
+    components: {
+      ...block.admin?.components,
+      Label: { path: '/components/admin/SectionRowLabel#SectionRowLabel', clientProps: { name: block.labels.singular } },
+    },
+  },
+  fields: [hideField, ...fields, sectionSettings(anchor)],
+})
+
+/** In sections that list a collection: where its items are edited, with a link to the list. */
+const listLink = (collection: string, text: AdminText): Field => ({
+  name: 'editList',
+  type: 'ui',
+  admin: { components: { Field: { path: '/components/admin/ListLink#ListLink', clientProps: { collection, text } } } },
+})
 
 const button = (name: string, label: { en: string; ar: string }): Field => ({
   name,
@@ -45,102 +88,129 @@ const limitField: Field = {
   },
 }
 
-export const HeroBlock: Block = {
+export const HeroBlock = section({
   slug: 'hero',
   interfaceName: 'HeroBlock',
   labels: { singular: { en: 'Hero', ar: 'الواجهة' }, plural: { en: 'Hero', ar: 'الواجهة' } },
+  anchor: 'top',
+  group: groups.main,
   fields: [
-    anchorRow('top'),
-    { name: 'eyebrow', type: 'text', localized: true },
-    { name: 'headline', type: 'text', localized: true, required: true, admin: { description: highlightHelp } },
-    { name: 'subheadline', type: 'textarea', localized: true },
-    button('primary', mainButton),
-    button('secondary', { en: 'Second button', ar: 'الزر الثاني' }),
     {
-      name: 'highlights',
-      type: 'array',
-      maxRows: 4,
-      admin: { description: { en: 'Short facts under the buttons, e.g. "Arabic-first".', ar: 'معلومات قصيرة تحت الأزرار، مثل: العربية أولًا.' } },
-      fields: [{ name: 'text', type: 'text', localized: true, required: true }],
-    },
-    {
-      name: 'visual',
-      type: 'select',
-      defaultValue: 'console',
-      label: { en: 'Beside the text', ar: 'بجانب النص' },
-      options: [
-        { label: { en: 'Assistant window (texts below)', ar: 'نافذة المساعد (النصوص بالأسفل)' }, value: 'console' },
-        { label: { en: 'Picture', ar: 'صورة' }, value: 'image' },
-        { label: { en: 'Animated logo', ar: 'الشعار المتحرك' }, value: 'logo' },
-        { label: { en: 'Nothing (centred text)', ar: 'لا شيء (نص في المنتصف)' }, value: 'none' },
-      ],
-    },
-    {
-      name: 'image',
-      type: 'upload',
-      relationTo: 'media',
-      admin: {
-        condition: (_, sibling) => sibling?.visual === 'image',
-        description: { en: 'e.g. a real product screenshot or a team photo.', ar: 'مثل لقطة شاشة حقيقية من منتج أو صورة للفريق.' },
-      },
-    },
-    {
-      name: 'console',
-      type: 'group',
-      label: { en: 'Assistant window', ar: 'نافذة المساعد' },
-      admin: {
-        condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console',
-        description: {
-          en: 'The illustrated chat beside the headline. Every word here is yours to change.',
-          ar: 'المحادثة المرسومة بجانب العنوان. كل كلمة فيها قابلة للتعديل.',
-        },
-      },
-      fields: [
-        { name: 'title', type: 'text', localized: true },
+      type: 'tabs',
+      tabs: [
         {
-          name: 'status',
-          type: 'text',
-          localized: true,
-          admin: { description: { en: 'Small label in the top corner, e.g. "Online".', ar: 'نص صغير في أعلى النافذة، مثل: متصل.' } },
-        },
-        { name: 'question', type: 'text', localized: true },
-        { name: 'answer', type: 'textarea', localized: true },
-        { name: 'source', type: 'text', localized: true },
-        {
-          name: 'tags',
-          type: 'array',
-          maxRows: 4,
-          fields: [{ name: 'text', type: 'text', localized: true, required: true }],
-        },
-        {
-          name: 'sideCards',
-          type: 'array',
-          maxRows: 2,
-          admin: { description: { en: 'Small cards floating around the window.', ar: 'بطاقات صغيرة تطفو حول النافذة.' } },
+          label: { en: 'Text', ar: 'النص' },
           fields: [
-            { name: 'label', type: 'text', localized: true, required: true, label: { en: 'Small text', ar: 'النص الصغير' } },
-            { name: 'value', type: 'text', localized: true, required: true, label: { en: 'Main text', ar: 'النص الرئيسي' } },
+            { name: 'eyebrow', type: 'text', localized: true },
+            { name: 'headline', type: 'text', localized: true, required: true, admin: { description: highlightHelp } },
+            { name: 'subheadline', type: 'textarea', localized: true },
+            {
+              name: 'highlights',
+              type: 'array',
+              maxRows: 4,
+              admin: { description: { en: 'Short facts under the buttons, e.g. "Arabic-first".', ar: 'معلومات قصيرة تحت الأزرار، مثل: العربية أولًا.' } },
+              fields: [{ name: 'text', type: 'text', localized: true, required: true }],
+            },
+          ],
+        },
+        {
+          label: { en: 'Buttons', ar: 'الأزرار' },
+          fields: [
+            button('primary', mainButton),
+            button('secondary', { en: 'Second button', ar: 'الزر الثاني' }),
+            {
+              name: 'showScrollCue',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: { description: { en: 'A small arrow at the bottom that invites visitors to scroll.', ar: 'سهم صغير في الأسفل يدعو الزائر للتمرير.' } },
+            },
+          ],
+        },
+        {
+          label: { en: 'Photo and window', ar: 'الصورة والنافذة' },
+          fields: [
+            {
+              name: 'visual',
+              type: 'select',
+              defaultValue: 'console',
+              label: { en: 'Beside the text', ar: 'بجانب النص' },
+              options: [
+                { label: { en: 'Assistant window, over a photo if you add one', ar: 'نافذة المساعد، فوق صورة إن أضفتها' }, value: 'console' },
+                { label: { en: 'Photo only', ar: 'صورة فقط' }, value: 'image' },
+                { label: { en: 'Animated logo', ar: 'الشعار المتحرك' }, value: 'logo' },
+                { label: { en: 'Nothing (centred text)', ar: 'لا شيء (نص في المنتصف)' }, value: 'none' },
+              ],
+            },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              label: { en: 'Photo', ar: 'الصورة' },
+              admin: {
+                condition: (_, sibling) => sibling?.visual !== 'logo' && sibling?.visual !== 'none',
+                description: {
+                  en: 'A real photo of people at work, e.g. your team or professionals in a Gulf office; a portrait photo works best. The assistant window sits over it. Use your own photos or stock photos licensed for commercial use, never AI-generated people.',
+                  ar: 'صورة حقيقية لأشخاص في العمل، مثل فريقك أو موظفين في مكتب خليجي، ويفضّل أن تكون طولية. تظهر نافذة المساعد فوقها. استخدم صورك أو صورًا مرخّصة للاستخدام التجاري، ولا تستخدم صور أشخاص مولّدة بالذكاء الاصطناعي.',
+                },
+              },
+            },
+            {
+              name: 'console',
+              type: 'group',
+              label: { en: 'Assistant window', ar: 'نافذة المساعد' },
+              admin: {
+                condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console',
+                description: {
+                  en: 'The illustrated chat beside the headline. Every word here is yours to change.',
+                  ar: 'المحادثة المرسومة بجانب العنوان. كل كلمة فيها قابلة للتعديل.',
+                },
+              },
+              fields: [
+                { name: 'title', type: 'text', localized: true },
+                {
+                  name: 'status',
+                  type: 'text',
+                  localized: true,
+                  admin: { description: { en: 'Small label in the top corner, e.g. "Online".', ar: 'نص صغير في أعلى النافذة، مثل: متصل.' } },
+                },
+                { name: 'question', type: 'text', localized: true },
+                { name: 'answer', type: 'textarea', localized: true },
+                { name: 'source', type: 'text', localized: true },
+                {
+                  name: 'tags',
+                  type: 'array',
+                  maxRows: 4,
+                  fields: [{ name: 'text', type: 'text', localized: true, required: true }],
+                },
+                {
+                  name: 'sideCards',
+                  type: 'array',
+                  maxRows: 2,
+                  admin: { description: { en: 'Small cards floating around the window.', ar: 'بطاقات صغيرة تطفو حول النافذة.' } },
+                  fields: [
+                    { name: 'label', type: 'text', localized: true, required: true, label: { en: 'Small text', ar: 'النص الصغير' } },
+                    { name: 'value', type: 'text', localized: true, required: true, label: { en: 'Main text', ar: 'النص الرئيسي' } },
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],
     },
     // Kept from the first design so the database column stays; "Beside the text" replaced it.
     { name: 'showAnimatedLogo', type: 'checkbox', admin: { hidden: true } },
-    {
-      name: 'showScrollCue',
-      type: 'checkbox',
-      defaultValue: true,
-      admin: { description: { en: 'A small arrow at the bottom that invites visitors to scroll.', ar: 'سهم صغير في الأسفل يدعو الزائر للتمرير.' } },
-    },
   ],
-}
+})
 
-export const ProblemBlock: Block = {
+export const ProblemBlock = section({
   slug: 'problem',
   interfaceName: 'ProblemBlock',
   labels: { singular: { en: 'Problem', ar: 'المشكلة' }, plural: { en: 'Problem', ar: 'المشكلة' } },
+  anchor: 'problem',
+  group: groups.company,
   fields: [
-    ...sectionHeader({ anchor: 'problem' }),
+    ...sectionHeader(),
     {
       name: 'items',
       type: 'array',
@@ -155,14 +225,17 @@ export const ProblemBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const ServicesBlock: Block = {
+export const ServicesBlock = section({
   slug: 'services',
   interfaceName: 'ServicesBlock',
   labels: { singular: { en: 'Services', ar: 'الخدمات' }, plural: { en: 'Services', ar: 'الخدمات' } },
+  anchor: 'services',
+  group: groups.lists,
   fields: [
-    ...sectionHeader({ anchor: 'services' }),
+    ...sectionHeader(),
+    listLink('services', adminTexts.editServices),
     limitField,
     {
       name: 'layout',
@@ -180,70 +253,89 @@ export const ServicesBlock: Block = {
       admin: { description: { en: 'e.g. "What you get". Empty uses the interface text.', ar: 'مثل: ما الذي تحصل عليه. إذا تُرك فارغًا يُستخدم نص الواجهة.' } },
     },
   ],
-}
+})
 
-export const LiveDemoBlock: Block = {
+export const LiveDemoBlock = section({
   slug: 'liveDemo',
   interfaceName: 'LiveDemoBlock',
   labels: { singular: { en: 'Live demo', ar: 'الديمو' }, plural: { en: 'Live demo', ar: 'الديمو' } },
+  anchor: 'demo',
+  group: groups.company,
   fields: [
-    ...sectionHeader({ anchor: 'demo' }),
     {
-      name: 'companyName',
-      type: 'text',
-      localized: true,
-      admin: { description: { en: 'The fictional company the demo answers for.', ar: 'الشركة الخيالية التي يجيب الديمو باسمها.' } },
-    },
-    { name: 'disclaimer', type: 'text', localized: true },
-    { name: 'inputPlaceholder', type: 'text', localized: true },
-    { name: 'greeting', type: 'textarea', localized: true },
-    {
-      name: 'fallbackAnswer',
-      type: 'textarea',
-      localized: true,
-      admin: { description: { en: 'Used when no question matches.', ar: 'يظهر عندما لا يطابق السؤال أي إجابة.' } },
-    },
-    {
-      name: 'knowledge',
-      type: 'array',
-      admin: {
-        description: {
-          en: 'Scripted answers. The demo matches the visitor’s words against the keywords and shows the answer with its source. Swap for a real API later.',
-          ar: 'إجابات مكتوبة مسبقًا. يطابق الديمو كلمات الزائر مع الكلمات المفتاحية ويعرض الإجابة مع مصدرها. يمكن ربطه لاحقًا بمساعد حقيقي.',
-        },
-      },
-      fields: [
+      type: 'tabs',
+      tabs: [
+        { label: { en: 'Heading', ar: 'العنوان' }, fields: sectionHeader() },
         {
-          name: 'question',
-          type: 'text',
-          localized: true,
-          required: true,
-          admin: { description: { en: 'Shown as a suggestion chip.', ar: 'يظهر كاقتراح يضغط عليه الزائر.' } },
+          label: { en: 'Chat window', ar: 'نافذة المحادثة' },
+          fields: [
+            {
+              name: 'companyName',
+              type: 'text',
+              localized: true,
+              admin: { description: { en: 'The fictional company the demo answers for.', ar: 'الشركة الخيالية التي يجيب الديمو باسمها.' } },
+            },
+            { name: 'disclaimer', type: 'text', localized: true },
+            { name: 'inputPlaceholder', type: 'text', localized: true },
+            { name: 'greeting', type: 'textarea', localized: true },
+            {
+              name: 'fallbackAnswer',
+              type: 'textarea',
+              localized: true,
+              admin: { description: { en: 'Used when no question matches.', ar: 'يظهر عندما لا يطابق السؤال أي إجابة.' } },
+            },
+          ],
         },
         {
-          name: 'keywords',
-          type: 'text',
-          localized: true,
-          admin: { description: { en: 'Comma separated words that trigger this answer.', ar: 'كلمات تفصل بينها فواصل، تُظهر هذه الإجابة.' } },
-        },
-        { name: 'answer', type: 'textarea', localized: true, required: true },
-        {
-          name: 'source',
-          type: 'text',
-          localized: true,
-          admin: { description: { en: 'e.g. Returns policy, page 2', ar: 'مثل: سياسة الاسترجاع، صفحة 2' } },
+          label: { en: 'Answers', ar: 'الإجابات' },
+          fields: [
+            {
+              name: 'knowledge',
+              type: 'array',
+              admin: {
+                description: {
+                  en: 'Scripted answers. The demo matches the visitor’s words against the keywords and shows the answer with its source. Swap for a real API later.',
+                  ar: 'إجابات مكتوبة مسبقًا. يطابق الديمو كلمات الزائر مع الكلمات المفتاحية ويعرض الإجابة مع مصدرها. يمكن ربطه لاحقًا بمساعد حقيقي.',
+                },
+              },
+              fields: [
+                {
+                  name: 'question',
+                  type: 'text',
+                  localized: true,
+                  required: true,
+                  admin: { description: { en: 'Shown as a suggestion chip.', ar: 'يظهر كاقتراح يضغط عليه الزائر.' } },
+                },
+                {
+                  name: 'keywords',
+                  type: 'text',
+                  localized: true,
+                  admin: { description: { en: 'Comma separated words that trigger this answer.', ar: 'كلمات تفصل بينها فواصل، تُظهر هذه الإجابة.' } },
+                },
+                { name: 'answer', type: 'textarea', localized: true, required: true },
+                {
+                  name: 'source',
+                  type: 'text',
+                  localized: true,
+                  admin: { description: { en: 'e.g. Returns policy, page 2', ar: 'مثل: سياسة الاسترجاع، صفحة 2' } },
+                },
+              ],
+            },
+          ],
         },
       ],
     },
   ],
-}
+})
 
-export const HowWeWorkBlock: Block = {
+export const HowWeWorkBlock = section({
   slug: 'howWeWork',
   interfaceName: 'HowWeWorkBlock',
   labels: { singular: { en: 'How we work', ar: 'طريقة العمل' }, plural: { en: 'How we work', ar: 'طريقة العمل' } },
+  anchor: 'how-we-work',
+  group: groups.company,
   fields: [
-    ...sectionHeader({ anchor: 'how-we-work' }),
+    ...sectionHeader(),
     {
       name: 'steps',
       type: 'array',
@@ -262,14 +354,17 @@ export const HowWeWorkBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const SectorsBlock: Block = {
+export const SectorsBlock = section({
   slug: 'sectors',
   interfaceName: 'SectorsBlock',
   labels: { singular: { en: 'Sectors', ar: 'القطاعات' }, plural: { en: 'Sectors', ar: 'القطاعات' } },
+  anchor: 'sectors',
+  group: groups.lists,
   fields: [
-    ...sectionHeader({ anchor: 'sectors' }),
+    ...sectionHeader(),
+    listLink('sectors', adminTexts.editSectors),
     limitField,
     {
       name: 'layout',
@@ -281,14 +376,17 @@ export const SectorsBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const UseCasesBlock: Block = {
+export const UseCasesBlock = section({
   slug: 'useCases',
   interfaceName: 'UseCasesBlock',
   labels: { singular: { en: 'Use cases', ar: 'حالات الاستخدام' }, plural: { en: 'Use cases', ar: 'حالات الاستخدام' } },
+  anchor: 'use-cases',
+  group: groups.lists,
   fields: [
-    ...sectionHeader({ anchor: 'use-cases' }),
+    ...sectionHeader(),
+    listLink('use-cases', adminTexts.editUseCases),
     limitField,
     {
       type: 'row',
@@ -308,14 +406,16 @@ export const UseCasesBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const WhyUsBlock: Block = {
+export const WhyUsBlock = section({
   slug: 'whyUs',
   interfaceName: 'WhyUsBlock',
   labels: { singular: { en: 'Why HAXM.AI', ar: 'لماذا هاكزم' }, plural: { en: 'Why HAXM.AI', ar: 'لماذا هاكزم' } },
+  anchor: 'why-us',
+  group: groups.company,
   fields: [
-    ...sectionHeader({ anchor: 'why-us' }),
+    ...sectionHeader(),
     {
       name: 'points',
       type: 'array',
@@ -344,14 +444,16 @@ export const WhyUsBlock: Block = {
       admin: { description: { en: 'Optional short quote shown in a highlighted tile.', ar: 'اقتباس قصير اختياري يظهر في مربع مميز.' } },
     },
   ],
-}
+})
 
-export const TrustBlock: Block = {
+export const TrustBlock = section({
   slug: 'trust',
   interfaceName: 'TrustBlock',
   labels: { singular: { en: 'Data & trust', ar: 'البيانات والثقة' }, plural: { en: 'Data & trust', ar: 'البيانات والثقة' } },
+  anchor: 'trust',
+  group: groups.company,
   fields: [
-    ...sectionHeader({ anchor: 'trust' }),
+    ...sectionHeader(),
     {
       name: 'points',
       type: 'array',
@@ -363,21 +465,30 @@ export const TrustBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const FAQBlock: Block = {
+export const FAQBlock = section({
   slug: 'faq',
   interfaceName: 'FAQBlock',
   labels: { singular: { en: 'FAQ', ar: 'الأسئلة الشائعة' }, plural: { en: 'FAQ', ar: 'الأسئلة الشائعة' } },
-  fields: [...sectionHeader({ anchor: 'faq' }), limitField, button('primary', { en: 'Button under the title', ar: 'زر تحت العنوان' })],
-}
+  anchor: 'faq',
+  group: groups.lists,
+  fields: [
+    ...sectionHeader(),
+    listLink('faqs', adminTexts.editFaqs),
+    limitField,
+    button('primary', { en: 'Button under the title', ar: 'زر تحت العنوان' }),
+  ],
+})
 
-export const CTABlock: Block = {
+export const CTABlock = section({
   slug: 'cta',
   interfaceName: 'CTABlock',
   labels: { singular: { en: 'Final call to action', ar: 'الدعوة الختامية' }, plural: { en: 'Final call to action', ar: 'الدعوة الختامية' } },
+  anchor: 'cta',
+  group: groups.main,
   fields: [
-    ...sectionHeader({ anchor: 'cta' }),
+    ...sectionHeader(),
     button('primary', mainButton),
     button('secondary', { en: 'Second button', ar: 'الزر الثاني' }),
     {
@@ -390,72 +501,87 @@ export const CTABlock: Block = {
     },
     { name: 'whatsAppLabel', type: 'text', localized: true },
   ],
-}
+})
 
-export const ContactBlock: Block = {
+export const ContactBlock = section({
   slug: 'contact',
   interfaceName: 'ContactBlock',
   labels: { singular: { en: 'Contact form', ar: 'نموذج التواصل' }, plural: { en: 'Contact form', ar: 'نموذج التواصل' } },
+  anchor: 'contact',
+  group: groups.main,
   fields: [
-    ...sectionHeader({ anchor: 'contact' }),
+    ...sectionHeader(),
     {
-      name: 'infoLabels',
-      type: 'group',
+      type: 'collapsible',
+      label: { en: 'Form texts (optional)', ar: 'نصوص النموذج (اختياري)' },
       admin: {
+        initCollapsed: true,
         description: {
-          en: 'Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.',
-          ar: 'العناوين بجانب بريدك وواتساب والمكان (تُضبط في إعدادات الموقع > التواصل). إذا تُركت فارغة تُستخدم نصوص الواجهة.',
+          en: 'The form already has texts in both languages. Fill these only to change them.',
+          ar: 'للنموذج نصوص جاهزة باللغتين. املأ هذه الحقول فقط إذا أردت تغييرها.',
         },
       },
       fields: [
         {
-          type: 'row',
+          name: 'infoLabels',
+          type: 'group',
+          admin: {
+            description: {
+              en: 'Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.',
+              ar: 'العناوين بجانب بريدك وواتساب والمكان (تُضبط في إعدادات الموقع > التواصل). إذا تُركت فارغة تُستخدم نصوص الواجهة.',
+            },
+          },
           fields: [
-            { name: 'email', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'whatsapp', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'location', type: 'text', localized: true, admin: { width: '33%' } },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'labels',
-      type: 'group',
-      admin: {
-        description: {
-          en: 'The form’s field names, button and messages. Empty uses the interface texts.',
-          ar: 'أسماء حقول النموذج والزر والرسائل. إذا تُركت فارغة تُستخدم نصوص الواجهة.',
-        },
-      },
-      fields: [
-        {
-          type: 'row',
-          fields: [
-            { name: 'name', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'company', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'email', type: 'text', localized: true, admin: { width: '33%' } },
+            {
+              type: 'row',
+              fields: [
+                { name: 'email', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'whatsapp', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'location', type: 'text', localized: true, admin: { width: '33%' } },
+              ],
+            },
           ],
         },
         {
-          type: 'row',
+          name: 'labels',
+          type: 'group',
+          admin: {
+            description: {
+              en: 'The form’s field names, button and messages. Empty uses the interface texts.',
+              ar: 'أسماء حقول النموذج والزر والرسائل. إذا تُركت فارغة تُستخدم نصوص الواجهة.',
+            },
+          },
           fields: [
-            { name: 'phone', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'service', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'message', type: 'text', localized: true, admin: { width: '33%' } },
-          ],
-        },
-        {
-          type: 'row',
-          fields: [
-            { name: 'submit', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'success', type: 'text', localized: true, admin: { width: '33%' } },
-            { name: 'error', type: 'text', localized: true, admin: { width: '33%' } },
+            {
+              type: 'row',
+              fields: [
+                { name: 'name', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'company', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'email', type: 'text', localized: true, admin: { width: '33%' } },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'phone', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'service', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'message', type: 'text', localized: true, admin: { width: '33%' } },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'submit', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'success', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'error', type: 'text', localized: true, admin: { width: '33%' } },
+              ],
+            },
           ],
         },
       ],
     },
   ],
-}
+})
 
 const linkFields: Field[] = [
   {
@@ -478,12 +604,13 @@ const linkFields: Field[] = [
   },
 ]
 
-export const StatsBlock: Block = {
+export const StatsBlock = section({
   slug: 'stats',
   interfaceName: 'StatsBlock',
   labels: { singular: { en: 'Numbers', ar: 'أرقام' }, plural: { en: 'Numbers', ar: 'أرقام' } },
+  anchor: 'numbers',
+  group: groups.company,
   fields: [
-    anchorRow('numbers'),
     { name: 'eyebrow', type: 'text', localized: true },
     { name: 'title', type: 'text', localized: true, admin: { description: highlightHelp } },
     {
@@ -523,14 +650,15 @@ export const StatsBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const LogoStripBlock: Block = {
+export const LogoStripBlock = section({
   slug: 'logoStrip',
   interfaceName: 'LogoStripBlock',
   labels: { singular: { en: 'Logo strip', ar: 'شريط الشعارات' }, plural: { en: 'Logo strip', ar: 'شريط الشعارات' } },
+  anchor: 'logos',
+  group: groups.general,
   fields: [
-    anchorRow('logos'),
     {
       name: 'title',
       type: 'text',
@@ -571,14 +699,16 @@ export const LogoStripBlock: Block = {
       admin: { description: { en: 'Slide the logos slowly. Untick to show them still.', ar: 'تتحرك الشعارات ببطء. أزل العلامة لعرضها ثابتة.' } },
     },
   ],
-}
+})
 
-export const FeatureGridBlock: Block = {
+export const FeatureGridBlock = section({
   slug: 'featureGrid',
   interfaceName: 'FeatureGridBlock',
   labels: { singular: { en: 'Cards', ar: 'بطاقات' }, plural: { en: 'Cards', ar: 'بطاقات' } },
+  anchor: 'features',
+  group: groups.general,
   fields: [
-    ...sectionHeader({ anchor: 'features' }),
+    ...sectionHeader(),
     {
       type: 'row',
       fields: [
@@ -621,14 +751,16 @@ export const FeatureGridBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const ImageTextBlock: Block = {
+export const ImageTextBlock = section({
   slug: 'imageText',
   interfaceName: 'ImageTextBlock',
   labels: { singular: { en: 'Picture and text', ar: 'صورة ونص' }, plural: { en: 'Picture and text', ar: 'صورة ونص' } },
+  anchor: 'story',
+  group: groups.general,
   fields: [
-    ...sectionHeader({ anchor: 'story' }),
+    ...sectionHeader(),
     { name: 'body', type: 'richText', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
     {
@@ -647,14 +779,16 @@ export const ImageTextBlock: Block = {
     },
     button('primary', mainButton),
   ],
-}
+})
 
-export const TestimonialsBlock: Block = {
+export const TestimonialsBlock = section({
   slug: 'testimonials',
   interfaceName: 'TestimonialsBlock',
   labels: { singular: { en: 'Client quotes', ar: 'آراء العملاء' }, plural: { en: 'Client quotes', ar: 'آراء العملاء' } },
+  anchor: 'clients',
+  group: groups.general,
   fields: [
-    ...sectionHeader({ anchor: 'clients' }),
+    ...sectionHeader(),
     {
       name: 'items',
       type: 'array',
@@ -676,19 +810,20 @@ export const TestimonialsBlock: Block = {
       ],
     },
   ],
-}
+})
 
-export const RichTextBlock: Block = {
+export const RichTextBlock = section({
   slug: 'richText',
   interfaceName: 'RichTextBlock',
   labels: { singular: { en: 'Text', ar: 'نص' }, plural: { en: 'Text', ar: 'نص' } },
+  anchor: 'text',
+  group: groups.general,
   fields: [
-    anchorRow('text'),
     { name: 'eyebrow', type: 'text', localized: true },
     { name: 'title', type: 'text', localized: true, admin: { description: highlightHelp } },
     { name: 'body', type: 'richText', localized: true },
   ],
-}
+})
 
 /** Every section type. The homepage and every page can use any of them, in any order. */
 export const homepageBlocks: Block[] = [

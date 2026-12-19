@@ -9,25 +9,33 @@ export const Homepage: GlobalConfig = {
   admin: {
     group: { en: 'Site', ar: 'الموقع' },
     description: {
-      en: 'Drag sections to reorder them, tick "Hide this section" to hide one, and edit every text in Arabic and English (switch language at the top).',
-      ar: 'اسحب الأقسام لتغيير ترتيبها، وضع علامة على «إخفاء هذا القسم» لإخفاء أحدها، وعدّل كل نص بالعربية والإنجليزية (بدّل اللغة من الأعلى).',
+      en: 'Each row is one section of the homepage, in the order of the page. Click a row to open it, drag it to move it, and tick "Hide this section" to take it off the site. Texts are in Arabic and English: switch the language at the top.',
+      ar: 'كل صف قسم من أقسام الصفحة الرئيسية بترتيب ظهوره. اضغط على الصف لفتحه، واسحبه لتغيير مكانه، وضع علامة على «إخفاء هذا القسم» لإزالته من الموقع. النصوص بالعربية والإنجليزية: بدّل اللغة من الأعلى.',
     },
   },
   access: { read: anyone },
   fields: [
     {
-      name: 'sections',
-      type: 'blocks',
-      blocks: homepageBlocks,
-      admin: { initCollapsed: true },
-    },
-    {
-      name: 'seo',
-      type: 'group',
-      fields: [
-        { name: 'metaTitle', type: 'text', localized: true },
-        { name: 'metaDescription', type: 'textarea', localized: true },
-        { name: 'ogImage', type: 'upload', relationTo: 'media' },
+      type: 'tabs',
+      tabs: [
+        {
+          label: { en: 'Sections', ar: 'الأقسام' },
+          fields: [{ name: 'sections', type: 'blocks', blocks: homepageBlocks, admin: { initCollapsed: true } }],
+        },
+        {
+          label: { en: 'Search engines', ar: 'محركات البحث' },
+          fields: [
+            {
+              name: 'seo',
+              type: 'group',
+              fields: [
+                { name: 'metaTitle', type: 'text', localized: true },
+                { name: 'metaDescription', type: 'textarea', localized: true },
+                { name: 'ogImage', type: 'upload', relationTo: 'media' },
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

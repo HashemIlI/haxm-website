@@ -8,7 +8,7 @@ import { loggedIn } from '../access'
  */
 export const Leads: CollectionConfig = {
   slug: 'leads',
-  labels: { singular: { en: 'Lead', ar: 'رسالة عميل' }, plural: { en: 'Leads', ar: 'رسائل العملاء' } },
+  labels: { singular: { en: 'Client message', ar: 'رسالة عميل' }, plural: { en: 'Client messages', ar: 'رسائل العملاء' } },
   admin: {
     useAsTitle: 'name',
     group: { en: 'Inbox', ar: 'الوارد' },

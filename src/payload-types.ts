@@ -67,11 +67,11 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    pages: Page;
     services: Service;
     sectors: Sector;
     'use-cases': UseCase;
     faqs: Faq;
-    pages: Page;
     media: Media;
     leads: Lead;
     users: User;
@@ -82,11 +82,11 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     sectors: SectorsSelect<false> | SectorsSelect<true>;
     'use-cases': UseCasesSelect<false> | UseCasesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
-    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -134,6 +134,1086 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Extra pages such as About and Privacy. A page with the address "about" opens at /ar/about and /en/about.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Optional line under the page title.
+   */
+  intro?: string | null;
+  heroImage?: (number | null) | Media;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Optional: add any homepage section to this page, after the text above. Drag to reorder.
+   */
+  sections?:
+    | (
+        | HeroBlock
+        | LogoStripBlock
+        | ProblemBlock
+        | StatsBlock
+        | ServicesBlock
+        | LiveDemoBlock
+        | HowWeWorkBlock
+        | SectorsBlock
+        | UseCasesBlock
+        | WhyUsBlock
+        | TrustBlock
+        | FeatureGridBlock
+        | ImageTextBlock
+        | TestimonialsBlock
+        | RichTextBlock
+        | FAQBlock
+        | CTABlock
+        | ContactBlock
+      )[]
+    | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    ogImage?: (number | null) | Media;
+  };
+  /**
+   * English, lowercase, dashes. e.g. about, privacy
+   */
+  slug: string;
+  /**
+   * Hide the page title, e.g. when the page starts with a Hero section.
+   */
+  hideTitle?: boolean | null;
+  /**
+   * Listed in the footer when "List pages in the footer" is on in Site settings.
+   */
+  showInFooter?: boolean | null;
+  /**
+   * Untick to hide it from the site.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describe the image for screen readers, in both languages.
+   */
+  alt: string;
+  /**
+   * Ticked for the temporary images. Replace them with real ones.
+   */
+  isPlaceholder?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wide?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  headline: string;
+  subheadline?: string | null;
+  /**
+   * Short facts under the buttons, e.g. "Arabic-first".
+   */
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  primary?: {
+    label?: string | null;
+    /**
+     * #contact, #demo, a page like /about, or a full https:// link
+     */
+    href?: string | null;
+  };
+  secondary?: {
+    label?: string | null;
+    /**
+     * #contact, #demo, a page like /about, or a full https:// link
+     */
+    href?: string | null;
+  };
+  /**
+   * A small arrow at the bottom that invites visitors to scroll.
+   */
+  showScrollCue?: boolean | null;
+  visual?: ('console' | 'image' | 'logo' | 'none') | null;
+  /**
+   * A real photo of people at work, e.g. your team or professionals in a Gulf office; a portrait photo works best. The assistant window sits over it. Use your own photos or stock photos licensed for commercial use, never AI-generated people.
+   */
+  image?: (number | null) | Media;
+  /**
+   * The illustrated chat beside the headline. Every word here is yours to change.
+   */
+  console?: {
+    title?: string | null;
+    /**
+     * Small label in the top corner, e.g. "Online".
+     */
+    status?: string | null;
+    question?: string | null;
+    answer?: string | null;
+    source?: string | null;
+    tags?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Small cards floating around the window.
+     */
+    sideCards?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  showAnimatedLogo?: boolean | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogoStripBlock".
+ */
+export interface LogoStripBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * e.g. "Tools we build with" or, once you have them, "Trusted by".
+   */
+  title?: string | null;
+  /**
+   * A logo picture, or just a name. Add real client logos only with their permission.
+   */
+  items?:
+    | {
+        name: string;
+        logo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Slide the logos slowly. Untick to show them still.
+   */
+  scroll?: boolean | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'logoStrip';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProblemBlock".
+ */
+export interface ProblemBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  items?:
+    | {
+        icon?:
+          | (
+              | 'bot'
+              | 'workflow'
+              | 'chart'
+              | 'brain'
+              | 'database'
+              | 'shield'
+              | 'search'
+              | 'rocket'
+              | 'gauge'
+              | 'building'
+              | 'landmark'
+              | 'droplets'
+              | 'shopping'
+              | 'heart-pulse'
+              | 'graduation'
+              | 'truck'
+              | 'message'
+              | 'sparkles'
+              | 'lock'
+              | 'server'
+              | 'languages'
+              | 'handshake'
+              | 'target'
+              | 'layers'
+            )
+          | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'problem';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock".
+ */
+export interface StatsBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title?: string | null;
+  /**
+   * Use only true numbers. A plain number counts up when it scrolls into view.
+   */
+  items?:
+    | {
+        prefix?: string | null;
+        /**
+         * e.g. 30 or 24/7
+         */
+        value: string;
+        /**
+         * e.g. min
+         */
+        suffix?: string | null;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'stats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesBlock".
+ */
+export interface ServicesBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * 0 shows all published items, sorted by their order.
+   */
+  limit?: number | null;
+  layout?: ('tabs' | 'cards') | null;
+  /**
+   * e.g. "What you get". Empty uses the interface text.
+   */
+  outcomeLabel?: string | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'services';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LiveDemoBlock".
+ */
+export interface LiveDemoBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * The fictional company the demo answers for.
+   */
+  companyName?: string | null;
+  disclaimer?: string | null;
+  inputPlaceholder?: string | null;
+  greeting?: string | null;
+  /**
+   * Used when no question matches.
+   */
+  fallbackAnswer?: string | null;
+  /**
+   * Scripted answers. The demo matches the visitor’s words against the keywords and shows the answer with its source. Swap for a real API later.
+   */
+  knowledge?:
+    | {
+        /**
+         * Shown as a suggestion chip.
+         */
+        question: string;
+        /**
+         * Comma separated words that trigger this answer.
+         */
+        keywords?: string | null;
+        answer: string;
+        /**
+         * e.g. Returns policy, page 2
+         */
+        source?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'liveDemo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HowWeWorkBlock".
+ */
+export interface HowWeWorkBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  steps?:
+    | {
+        icon?:
+          | (
+              | 'bot'
+              | 'workflow'
+              | 'chart'
+              | 'brain'
+              | 'database'
+              | 'shield'
+              | 'search'
+              | 'rocket'
+              | 'gauge'
+              | 'building'
+              | 'landmark'
+              | 'droplets'
+              | 'shopping'
+              | 'heart-pulse'
+              | 'graduation'
+              | 'truck'
+              | 'message'
+              | 'sparkles'
+              | 'lock'
+              | 'server'
+              | 'languages'
+              | 'handshake'
+              | 'target'
+              | 'layers'
+            )
+          | null;
+        title: string;
+        description?: string | null;
+        /**
+         * Optional, e.g. "Week 1".
+         */
+        duration?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'howWeWork';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SectorsBlock".
+ */
+export interface SectorsBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * 0 shows all published items, sorted by their order.
+   */
+  limit?: number | null;
+  layout?: ('tiles' | 'list') | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sectors';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UseCasesBlock".
+ */
+export interface UseCasesBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * 0 shows all published items, sorted by their order.
+   */
+  limit?: number | null;
+  problemLabel?: string | null;
+  solutionLabel?: string | null;
+  resultLabel?: string | null;
+  layout?: ('tabs' | 'cards') | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'useCases';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyUsBlock".
+ */
+export interface WhyUsBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  points?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional, e.g. the founder photo.
+   */
+  image?: (number | null) | Media;
+  /**
+   * e.g. the founder’s name and role.
+   */
+  imageCaption?: string | null;
+  /**
+   * Optional short quote shown in a highlighted tile.
+   */
+  quote?: string | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'whyUs';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TrustBlock".
+ */
+export interface TrustBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  points?:
+    | {
+        icon?:
+          | (
+              | 'bot'
+              | 'workflow'
+              | 'chart'
+              | 'brain'
+              | 'database'
+              | 'shield'
+              | 'search'
+              | 'rocket'
+              | 'gauge'
+              | 'building'
+              | 'landmark'
+              | 'droplets'
+              | 'shopping'
+              | 'heart-pulse'
+              | 'graduation'
+              | 'truck'
+              | 'message'
+              | 'sparkles'
+              | 'lock'
+              | 'server'
+              | 'languages'
+              | 'handshake'
+              | 'target'
+              | 'layers'
+            )
+          | null;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'trust';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureGridBlock".
+ */
+export interface FeatureGridBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  columns?: ('2' | '3' | '4') | null;
+  style?: ('cards' | 'lines') | null;
+  items?:
+    | {
+        icon?:
+          | (
+              | 'bot'
+              | 'workflow'
+              | 'chart'
+              | 'brain'
+              | 'database'
+              | 'shield'
+              | 'search'
+              | 'rocket'
+              | 'gauge'
+              | 'building'
+              | 'landmark'
+              | 'droplets'
+              | 'shopping'
+              | 'heart-pulse'
+              | 'graduation'
+              | 'truck'
+              | 'message'
+              | 'sparkles'
+              | 'lock'
+              | 'server'
+              | 'languages'
+              | 'handshake'
+              | 'target'
+              | 'layers'
+            )
+          | null;
+        title: string;
+        description?: string | null;
+        /**
+         * Optional. Shown instead of the icon.
+         */
+        image?: (number | null) | Media;
+        link?: {
+          label?: string | null;
+          /**
+           * #contact, /about or https://…. With no text, the link reads “Learn more”.
+           */
+          href?: string | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'featureGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextBlock".
+ */
+export interface ImageTextBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (number | null) | Media;
+  imageSide?: ('end' | 'start') | null;
+  bullets?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  primary?: {
+    label?: string | null;
+    /**
+     * #contact, #demo, a page like /about, or a full https:// link
+     */
+    href?: string | null;
+  };
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock".
+ */
+export interface TestimonialsBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * Real quotes only, with the client’s permission.
+   */
+  items?:
+    | {
+        quote: string;
+        name: string;
+        role?: string | null;
+        company?: string | null;
+        photo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'testimonials';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock".
+ */
+export interface RichTextBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQBlock".
+ */
+export interface FAQBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * 0 shows all published items, sorted by their order.
+   */
+  limit?: number | null;
+  primary?: {
+    label?: string | null;
+    /**
+     * #contact, #demo, a page like /about, or a full https:// link
+     */
+    href?: string | null;
+  };
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABlock".
+ */
+export interface CTABlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  primary?: {
+    label?: string | null;
+    /**
+     * #contact, #demo, a page like /about, or a full https:// link
+     */
+    href?: string | null;
+  };
+  secondary?: {
+    label?: string | null;
+    /**
+     * #contact, #demo, a page like /about, or a full https:// link
+     */
+    href?: string | null;
+  };
+  /**
+   * Adds a WhatsApp button using the number in Site settings.
+   */
+  showWhatsApp?: boolean | null;
+  whatsAppLabel?: string | null;
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock".
+ */
+export interface ContactBlock {
+  /**
+   * A hidden section keeps its content here but does not show on the site.
+   */
+  hidden?: boolean | null;
+  /**
+   * Small label above the title.
+   */
+  eyebrow?: string | null;
+  /**
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   */
+  title: string;
+  intro?: string | null;
+  /**
+   * Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.
+   */
+  infoLabels?: {
+    email?: string | null;
+    whatsapp?: string | null;
+    location?: string | null;
+  };
+  /**
+   * The form’s field names, button and messages. Empty uses the interface texts.
+   */
+  labels?: {
+    name?: string | null;
+    company?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    service?: string | null;
+    message?: string | null;
+    submit?: string | null;
+    success?: string | null;
+    error?: string | null;
+  };
+  /**
+   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   */
+  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
+  /**
+   * The section’s name in links like /ar#services. English letters, numbers and dashes only.
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contact';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -197,50 +1277,6 @@ export interface Service {
   published?: boolean | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Describe the image for screen readers, in both languages.
-   */
-  alt: string;
-  /**
-   * Ticked for the temporary images. Replace them with real ones.
-   */
-  isPlaceholder?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    wide?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -339,988 +1375,6 @@ export interface Faq {
   createdAt: string;
 }
 /**
- * Extra pages such as About and Privacy. A page with the address "about" opens at /ar/about and /en/about.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
- */
-export interface Page {
-  id: number;
-  title: string;
-  /**
-   * English, lowercase, dashes. e.g. about, privacy
-   */
-  slug: string;
-  /**
-   * Optional line under the page title.
-   */
-  intro?: string | null;
-  heroImage?: (number | null) | Media;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  /**
-   * Optional: add any homepage section to this page, after the text above. Drag to reorder.
-   */
-  sections?:
-    | (
-        | HeroBlock
-        | LogoStripBlock
-        | ProblemBlock
-        | StatsBlock
-        | ServicesBlock
-        | LiveDemoBlock
-        | HowWeWorkBlock
-        | SectorsBlock
-        | UseCasesBlock
-        | WhyUsBlock
-        | TrustBlock
-        | FeatureGridBlock
-        | ImageTextBlock
-        | TestimonialsBlock
-        | RichTextBlock
-        | FAQBlock
-        | CTABlock
-        | ContactBlock
-      )[]
-    | null;
-  /**
-   * Hide the page title, e.g. when the page starts with a Hero section.
-   */
-  hideTitle?: boolean | null;
-  /**
-   * Listed in the footer when "List pages in the footer" is on in Site settings.
-   */
-  showInFooter?: boolean | null;
-  seo?: {
-    metaTitle?: string | null;
-    metaDescription?: string | null;
-    ogImage?: (number | null) | Media;
-  };
-  /**
-   * Untick to hide it from the site.
-   */
-  published?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroBlock".
- */
-export interface HeroBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  headline: string;
-  subheadline?: string | null;
-  primary?: {
-    label?: string | null;
-    /**
-     * #contact, #demo, a page like /about, or a full https:// link
-     */
-    href?: string | null;
-  };
-  secondary?: {
-    label?: string | null;
-    /**
-     * #contact, #demo, a page like /about, or a full https:// link
-     */
-    href?: string | null;
-  };
-  /**
-   * Short facts under the buttons, e.g. "Arabic-first".
-   */
-  highlights?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  visual?: ('console' | 'image' | 'logo' | 'none') | null;
-  /**
-   * e.g. a real product screenshot or a team photo.
-   */
-  image?: (number | null) | Media;
-  /**
-   * The illustrated chat beside the headline. Every word here is yours to change.
-   */
-  console?: {
-    title?: string | null;
-    /**
-     * Small label in the top corner, e.g. "Online".
-     */
-    status?: string | null;
-    question?: string | null;
-    answer?: string | null;
-    source?: string | null;
-    tags?:
-      | {
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    /**
-     * Small cards floating around the window.
-     */
-    sideCards?:
-      | {
-          label: string;
-          value: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  showAnimatedLogo?: boolean | null;
-  /**
-   * A small arrow at the bottom that invites visitors to scroll.
-   */
-  showScrollCue?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'hero';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LogoStripBlock".
- */
-export interface LogoStripBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * e.g. "Tools we build with" or, once you have them, "Trusted by".
-   */
-  title?: string | null;
-  /**
-   * A logo picture, or just a name. Add real client logos only with their permission.
-   */
-  items?:
-    | {
-        name: string;
-        logo?: (number | null) | Media;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Slide the logos slowly. Untick to show them still.
-   */
-  scroll?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'logoStrip';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProblemBlock".
- */
-export interface ProblemBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  items?:
-    | {
-        icon?:
-          | (
-              | 'bot'
-              | 'workflow'
-              | 'chart'
-              | 'brain'
-              | 'database'
-              | 'shield'
-              | 'search'
-              | 'rocket'
-              | 'gauge'
-              | 'building'
-              | 'landmark'
-              | 'droplets'
-              | 'shopping'
-              | 'heart-pulse'
-              | 'graduation'
-              | 'truck'
-              | 'message'
-              | 'sparkles'
-              | 'lock'
-              | 'server'
-              | 'languages'
-              | 'handshake'
-              | 'target'
-              | 'layers'
-            )
-          | null;
-        title: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'problem';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatsBlock".
- */
-export interface StatsBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title?: string | null;
-  /**
-   * Use only true numbers. A plain number counts up when it scrolls into view.
-   */
-  items?:
-    | {
-        prefix?: string | null;
-        /**
-         * e.g. 30 or 24/7
-         */
-        value: string;
-        /**
-         * e.g. min
-         */
-        suffix?: string | null;
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'stats';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServicesBlock".
- */
-export interface ServicesBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * 0 shows all published items, sorted by their order.
-   */
-  limit?: number | null;
-  layout?: ('tabs' | 'cards') | null;
-  /**
-   * e.g. "What you get". Empty uses the interface text.
-   */
-  outcomeLabel?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'services';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LiveDemoBlock".
- */
-export interface LiveDemoBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * The fictional company the demo answers for.
-   */
-  companyName?: string | null;
-  disclaimer?: string | null;
-  inputPlaceholder?: string | null;
-  greeting?: string | null;
-  /**
-   * Used when no question matches.
-   */
-  fallbackAnswer?: string | null;
-  /**
-   * Scripted answers. The demo matches the visitor’s words against the keywords and shows the answer with its source. Swap for a real API later.
-   */
-  knowledge?:
-    | {
-        /**
-         * Shown as a suggestion chip.
-         */
-        question: string;
-        /**
-         * Comma separated words that trigger this answer.
-         */
-        keywords?: string | null;
-        answer: string;
-        /**
-         * e.g. Returns policy, page 2
-         */
-        source?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'liveDemo';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HowWeWorkBlock".
- */
-export interface HowWeWorkBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  steps?:
-    | {
-        icon?:
-          | (
-              | 'bot'
-              | 'workflow'
-              | 'chart'
-              | 'brain'
-              | 'database'
-              | 'shield'
-              | 'search'
-              | 'rocket'
-              | 'gauge'
-              | 'building'
-              | 'landmark'
-              | 'droplets'
-              | 'shopping'
-              | 'heart-pulse'
-              | 'graduation'
-              | 'truck'
-              | 'message'
-              | 'sparkles'
-              | 'lock'
-              | 'server'
-              | 'languages'
-              | 'handshake'
-              | 'target'
-              | 'layers'
-            )
-          | null;
-        title: string;
-        description?: string | null;
-        /**
-         * Optional, e.g. "Week 1".
-         */
-        duration?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'howWeWork';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SectorsBlock".
- */
-export interface SectorsBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * 0 shows all published items, sorted by their order.
-   */
-  limit?: number | null;
-  layout?: ('tiles' | 'list') | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'sectors';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "UseCasesBlock".
- */
-export interface UseCasesBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * 0 shows all published items, sorted by their order.
-   */
-  limit?: number | null;
-  problemLabel?: string | null;
-  solutionLabel?: string | null;
-  resultLabel?: string | null;
-  layout?: ('tabs' | 'cards') | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'useCases';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "WhyUsBlock".
- */
-export interface WhyUsBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  points?:
-    | {
-        title: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Optional, e.g. the founder photo.
-   */
-  image?: (number | null) | Media;
-  /**
-   * e.g. the founder’s name and role.
-   */
-  imageCaption?: string | null;
-  /**
-   * Optional short quote shown in a highlighted tile.
-   */
-  quote?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'whyUs';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TrustBlock".
- */
-export interface TrustBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  points?:
-    | {
-        icon?:
-          | (
-              | 'bot'
-              | 'workflow'
-              | 'chart'
-              | 'brain'
-              | 'database'
-              | 'shield'
-              | 'search'
-              | 'rocket'
-              | 'gauge'
-              | 'building'
-              | 'landmark'
-              | 'droplets'
-              | 'shopping'
-              | 'heart-pulse'
-              | 'graduation'
-              | 'truck'
-              | 'message'
-              | 'sparkles'
-              | 'lock'
-              | 'server'
-              | 'languages'
-              | 'handshake'
-              | 'target'
-              | 'layers'
-            )
-          | null;
-        title: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'trust';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeatureGridBlock".
- */
-export interface FeatureGridBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  columns?: ('2' | '3' | '4') | null;
-  style?: ('cards' | 'lines') | null;
-  items?:
-    | {
-        icon?:
-          | (
-              | 'bot'
-              | 'workflow'
-              | 'chart'
-              | 'brain'
-              | 'database'
-              | 'shield'
-              | 'search'
-              | 'rocket'
-              | 'gauge'
-              | 'building'
-              | 'landmark'
-              | 'droplets'
-              | 'shopping'
-              | 'heart-pulse'
-              | 'graduation'
-              | 'truck'
-              | 'message'
-              | 'sparkles'
-              | 'lock'
-              | 'server'
-              | 'languages'
-              | 'handshake'
-              | 'target'
-              | 'layers'
-            )
-          | null;
-        title: string;
-        description?: string | null;
-        /**
-         * Optional. Shown instead of the icon.
-         */
-        image?: (number | null) | Media;
-        link?: {
-          label?: string | null;
-          /**
-           * #contact, /about or https://…. With no text, the link reads “Learn more”.
-           */
-          href?: string | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'featureGrid';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageTextBlock".
- */
-export interface ImageTextBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  image?: (number | null) | Media;
-  imageSide?: ('end' | 'start') | null;
-  bullets?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  primary?: {
-    label?: string | null;
-    /**
-     * #contact, #demo, a page like /about, or a full https:// link
-     */
-    href?: string | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'imageText';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TestimonialsBlock".
- */
-export interface TestimonialsBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * Real quotes only, with the client’s permission.
-   */
-  items?:
-    | {
-        quote: string;
-        name: string;
-        role?: string | null;
-        company?: string | null;
-        photo?: (number | null) | Media;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'testimonials';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichTextBlock".
- */
-export interface RichTextBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title?: string | null;
-  body?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'richText';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FAQBlock".
- */
-export interface FAQBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * 0 shows all published items, sorted by their order.
-   */
-  limit?: number | null;
-  primary?: {
-    label?: string | null;
-    /**
-     * #contact, #demo, a page like /about, or a full https:// link
-     */
-    href?: string | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'faq';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CTABlock".
- */
-export interface CTABlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  primary?: {
-    label?: string | null;
-    /**
-     * #contact, #demo, a page like /about, or a full https:// link
-     */
-    href?: string | null;
-  };
-  secondary?: {
-    label?: string | null;
-    /**
-     * #contact, #demo, a page like /about, or a full https:// link
-     */
-    href?: string | null;
-  };
-  /**
-   * Adds a WhatsApp button using the number in Site settings.
-   */
-  showWhatsApp?: boolean | null;
-  whatsAppLabel?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'cta';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContactBlock".
- */
-export interface ContactBlock {
-  /**
-   * Used in links like /ar#services. English letters, numbers and dashes only.
-   */
-  anchorId?: string | null;
-  /**
-   * Automatic alternates dark and light sections.
-   */
-  theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
-  hidden?: boolean | null;
-  /**
-   * Small label above the title.
-   */
-  eyebrow?: string | null;
-  /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
-   */
-  title: string;
-  intro?: string | null;
-  /**
-   * Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.
-   */
-  infoLabels?: {
-    email?: string | null;
-    whatsapp?: string | null;
-    location?: string | null;
-  };
-  /**
-   * The form’s field names, button and messages. Empty uses the interface texts.
-   */
-  labels?: {
-    name?: string | null;
-    company?: string | null;
-    email?: string | null;
-    phone?: string | null;
-    service?: string | null;
-    message?: string | null;
-    submit?: string | null;
-    success?: string | null;
-    error?: string | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'contact';
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
  */
@@ -1396,6 +1450,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
         relationTo: 'services';
         value: number | Service;
       } | null)
@@ -1410,10 +1468,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'faqs';
         value: number | Faq;
-      } | null)
-    | ({
-        relationTo: 'pages';
-        value: number | Page;
       } | null)
     | ({
         relationTo: 'media';
@@ -1468,6 +1522,503 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  heroImage?: T;
+  content?: T;
+  sections?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        logoStrip?: T | LogoStripBlockSelect<T>;
+        problem?: T | ProblemBlockSelect<T>;
+        stats?: T | StatsBlockSelect<T>;
+        services?: T | ServicesBlockSelect<T>;
+        liveDemo?: T | LiveDemoBlockSelect<T>;
+        howWeWork?: T | HowWeWorkBlockSelect<T>;
+        sectors?: T | SectorsBlockSelect<T>;
+        useCases?: T | UseCasesBlockSelect<T>;
+        whyUs?: T | WhyUsBlockSelect<T>;
+        trust?: T | TrustBlockSelect<T>;
+        featureGrid?: T | FeatureGridBlockSelect<T>;
+        imageText?: T | ImageTextBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        richText?: T | RichTextBlockSelect<T>;
+        faq?: T | FAQBlockSelect<T>;
+        cta?: T | CTABlockSelect<T>;
+        contact?: T | ContactBlockSelect<T>;
+      };
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        ogImage?: T;
+      };
+  slug?: T;
+  hideTitle?: T;
+  showInFooter?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  headline?: T;
+  subheadline?: T;
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  showScrollCue?: T;
+  visual?: T;
+  image?: T;
+  console?:
+    | T
+    | {
+        title?: T;
+        status?: T;
+        question?: T;
+        answer?: T;
+        source?: T;
+        tags?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        sideCards?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  showAnimatedLogo?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogoStripBlock_select".
+ */
+export interface LogoStripBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  title?: T;
+  items?:
+    | T
+    | {
+        name?: T;
+        logo?: T;
+        id?: T;
+      };
+  scroll?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProblemBlock_select".
+ */
+export interface ProblemBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock_select".
+ */
+export interface StatsBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  items?:
+    | T
+    | {
+        prefix?: T;
+        value?: T;
+        suffix?: T;
+        label?: T;
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesBlock_select".
+ */
+export interface ServicesBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  limit?: T;
+  layout?: T;
+  outcomeLabel?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LiveDemoBlock_select".
+ */
+export interface LiveDemoBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  companyName?: T;
+  disclaimer?: T;
+  inputPlaceholder?: T;
+  greeting?: T;
+  fallbackAnswer?: T;
+  knowledge?:
+    | T
+    | {
+        question?: T;
+        keywords?: T;
+        answer?: T;
+        source?: T;
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HowWeWorkBlock_select".
+ */
+export interface HowWeWorkBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  steps?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        duration?: T;
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SectorsBlock_select".
+ */
+export interface SectorsBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  limit?: T;
+  layout?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UseCasesBlock_select".
+ */
+export interface UseCasesBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  limit?: T;
+  problemLabel?: T;
+  solutionLabel?: T;
+  resultLabel?: T;
+  layout?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhyUsBlock_select".
+ */
+export interface WhyUsBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  points?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  image?: T;
+  imageCaption?: T;
+  quote?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TrustBlock_select".
+ */
+export interface TrustBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  points?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeatureGridBlock_select".
+ */
+export interface FeatureGridBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  columns?: T;
+  style?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        description?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImageTextBlock_select".
+ */
+export interface ImageTextBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  body?: T;
+  image?: T;
+  imageSide?: T;
+  bullets?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TestimonialsBlock_select".
+ */
+export interface TestimonialsBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        role?: T;
+        company?: T;
+        photo?: T;
+        id?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock_select".
+ */
+export interface RichTextBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  body?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FAQBlock_select".
+ */
+export interface FAQBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  limit?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABlock_select".
+ */
+export interface CTABlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  showWhatsApp?: T;
+  whatsAppLabel?: T;
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock_select".
+ */
+export interface ContactBlockSelect<T extends boolean = true> {
+  hidden?: T;
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  infoLabels?:
+    | T
+    | {
+        email?: T;
+        whatsapp?: T;
+        location?: T;
+      };
+  labels?:
+    | T
+    | {
+        name?: T;
+        company?: T;
+        email?: T;
+        phone?: T;
+        service?: T;
+        message?: T;
+        submit?: T;
+        success?: T;
+        error?: T;
+      };
+  theme?: T;
+  anchorId?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1527,503 +2078,6 @@ export interface FaqsSelect<T extends boolean = true> {
   published?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages_select".
- */
-export interface PagesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  intro?: T;
-  heroImage?: T;
-  content?: T;
-  sections?:
-    | T
-    | {
-        hero?: T | HeroBlockSelect<T>;
-        logoStrip?: T | LogoStripBlockSelect<T>;
-        problem?: T | ProblemBlockSelect<T>;
-        stats?: T | StatsBlockSelect<T>;
-        services?: T | ServicesBlockSelect<T>;
-        liveDemo?: T | LiveDemoBlockSelect<T>;
-        howWeWork?: T | HowWeWorkBlockSelect<T>;
-        sectors?: T | SectorsBlockSelect<T>;
-        useCases?: T | UseCasesBlockSelect<T>;
-        whyUs?: T | WhyUsBlockSelect<T>;
-        trust?: T | TrustBlockSelect<T>;
-        featureGrid?: T | FeatureGridBlockSelect<T>;
-        imageText?: T | ImageTextBlockSelect<T>;
-        testimonials?: T | TestimonialsBlockSelect<T>;
-        richText?: T | RichTextBlockSelect<T>;
-        faq?: T | FAQBlockSelect<T>;
-        cta?: T | CTABlockSelect<T>;
-        contact?: T | ContactBlockSelect<T>;
-      };
-  hideTitle?: T;
-  showInFooter?: T;
-  seo?:
-    | T
-    | {
-        metaTitle?: T;
-        metaDescription?: T;
-        ogImage?: T;
-      };
-  published?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroBlock_select".
- */
-export interface HeroBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  headline?: T;
-  subheadline?: T;
-  primary?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  secondary?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  highlights?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  visual?: T;
-  image?: T;
-  console?:
-    | T
-    | {
-        title?: T;
-        status?: T;
-        question?: T;
-        answer?: T;
-        source?: T;
-        tags?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-        sideCards?:
-          | T
-          | {
-              label?: T;
-              value?: T;
-              id?: T;
-            };
-      };
-  showAnimatedLogo?: T;
-  showScrollCue?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LogoStripBlock_select".
- */
-export interface LogoStripBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  title?: T;
-  items?:
-    | T
-    | {
-        name?: T;
-        logo?: T;
-        id?: T;
-      };
-  scroll?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProblemBlock_select".
- */
-export interface ProblemBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  items?:
-    | T
-    | {
-        icon?: T;
-        title?: T;
-        description?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatsBlock_select".
- */
-export interface StatsBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  items?:
-    | T
-    | {
-        prefix?: T;
-        value?: T;
-        suffix?: T;
-        label?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ServicesBlock_select".
- */
-export interface ServicesBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  limit?: T;
-  layout?: T;
-  outcomeLabel?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LiveDemoBlock_select".
- */
-export interface LiveDemoBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  companyName?: T;
-  disclaimer?: T;
-  inputPlaceholder?: T;
-  greeting?: T;
-  fallbackAnswer?: T;
-  knowledge?:
-    | T
-    | {
-        question?: T;
-        keywords?: T;
-        answer?: T;
-        source?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HowWeWorkBlock_select".
- */
-export interface HowWeWorkBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  steps?:
-    | T
-    | {
-        icon?: T;
-        title?: T;
-        description?: T;
-        duration?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SectorsBlock_select".
- */
-export interface SectorsBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  limit?: T;
-  layout?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "UseCasesBlock_select".
- */
-export interface UseCasesBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  limit?: T;
-  problemLabel?: T;
-  solutionLabel?: T;
-  resultLabel?: T;
-  layout?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "WhyUsBlock_select".
- */
-export interface WhyUsBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  points?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        id?: T;
-      };
-  image?: T;
-  imageCaption?: T;
-  quote?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TrustBlock_select".
- */
-export interface TrustBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  points?:
-    | T
-    | {
-        icon?: T;
-        title?: T;
-        description?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FeatureGridBlock_select".
- */
-export interface FeatureGridBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  columns?: T;
-  style?: T;
-  items?:
-    | T
-    | {
-        icon?: T;
-        title?: T;
-        description?: T;
-        image?: T;
-        link?:
-          | T
-          | {
-              label?: T;
-              href?: T;
-            };
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageTextBlock_select".
- */
-export interface ImageTextBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  body?: T;
-  image?: T;
-  imageSide?: T;
-  bullets?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  primary?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TestimonialsBlock_select".
- */
-export interface TestimonialsBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  items?:
-    | T
-    | {
-        quote?: T;
-        name?: T;
-        role?: T;
-        company?: T;
-        photo?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichTextBlock_select".
- */
-export interface RichTextBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  body?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FAQBlock_select".
- */
-export interface FAQBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  limit?: T;
-  primary?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "CTABlock_select".
- */
-export interface CTABlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  primary?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  secondary?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-      };
-  showWhatsApp?: T;
-  whatsAppLabel?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContactBlock_select".
- */
-export interface ContactBlockSelect<T extends boolean = true> {
-  anchorId?: T;
-  theme?: T;
-  hidden?: T;
-  eyebrow?: T;
-  title?: T;
-  intro?: T;
-  infoLabels?:
-    | T
-    | {
-        email?: T;
-        whatsapp?: T;
-        location?: T;
-      };
-  labels?:
-    | T
-    | {
-        name?: T;
-        company?: T;
-        email?: T;
-        phone?: T;
-        service?: T;
-        message?: T;
-        submit?: T;
-        success?: T;
-        error?: T;
-      };
-  id?: T;
-  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2150,7 +2204,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Drag sections to reorder them, tick "Hide this section" to hide one, and edit every text in Arabic and English (switch language at the top).
+ * Each row is one section of the homepage, in the order of the page. Click a row to open it, drag it to move it, and tick "Hide this section" to take it off the site. Texts are in Arabic and English: switch the language at the top.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".

@@ -4,7 +4,7 @@ import { anyone } from '../access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  labels: { singular: { en: 'Image', ar: 'صورة' }, plural: { en: 'Media', ar: 'الصور' } },
+  labels: { singular: { en: 'Picture', ar: 'صورة' }, plural: { en: 'Pictures', ar: 'الصور' } },
   admin: { group: { en: 'Content', ar: 'المحتوى' }, defaultColumns: ['filename', 'alt', 'isPlaceholder'] },
   access: { read: anyone },
   fields: [

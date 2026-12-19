@@ -1,0 +1,65 @@
+import type { AdminText } from './adminLabels'
+
+/**
+ * Texts of the dashboard's own panels (the welcome panel, section row labels, links to lists).
+ * Field names and help texts live with the fields; see adminLabels.ts.
+ */
+export const adminTexts = {
+  hidden: { en: 'Hidden', ar: 'مخفي' },
+  untitled: { en: 'No title yet', ar: 'بدون عنوان بعد' },
+  welcomeTitle: { en: 'Welcome to the HAXM.AI dashboard', ar: 'أهلًا بك في لوحة تحكم هاكزم' },
+  welcomeIntro: {
+    en: 'Everything on the site is edited here, in Arabic and English. Switch the language of the content from the language menu at the top of each page you edit.',
+    ar: 'كل ما في الموقع يُعدَّل من هنا بالعربية والإنجليزية. بدّل لغة المحتوى من قائمة اللغة أعلى كل صفحة تعدّلها.',
+  },
+  homepage: { en: 'Homepage', ar: 'الصفحة الرئيسية' },
+  homepageHint: {
+    en: 'The sections of the homepage: their texts, pictures, order and which ones show.',
+    ar: 'أقسام الصفحة الرئيسية: نصوصها وصورها وترتيبها وما يظهر منها.',
+  },
+  settings: { en: 'Site settings', ar: 'إعدادات الموقع' },
+  settingsHint: {
+    en: 'Menu, header button, email, WhatsApp, social links, footer and the small interface texts.',
+    ar: 'القائمة وزر الرأس والبريد وواتساب وروابط التواصل والتذييل ونصوص الواجهة الصغيرة.',
+  },
+  pages: { en: 'Pages', ar: 'الصفحات' },
+  pagesHint: { en: 'About, privacy policy and any other page.', ar: 'من نحن وسياسة الخصوصية وأي صفحة أخرى.' },
+  content: { en: 'Services, sectors and FAQs', ar: 'الخدمات والقطاعات والأسئلة' },
+  contentHint: {
+    en: 'The items the homepage sections list: services, sectors, use cases and questions.',
+    ar: 'العناصر التي تعرضها أقسام الصفحة الرئيسية: الخدمات والقطاعات وحالات الاستخدام والأسئلة.',
+  },
+  media: { en: 'Pictures', ar: 'الصور' },
+  mediaHint: { en: 'Upload photos and replace the temporary pictures.', ar: 'ارفع الصور واستبدل الصور المؤقتة.' },
+  placeholdersLeft: { en: 'temporary pictures to replace', ar: 'صورة مؤقتة تنتظر الاستبدال' },
+  leads: { en: 'Client messages', ar: 'رسائل العملاء' },
+  leadsHint: { en: 'What visitors send through the contact form.', ar: 'ما يرسله الزوار من نموذج التواصل.' },
+  newLeads: { en: 'new', ar: 'جديدة' },
+  viewSite: { en: 'Open the site', ar: 'افتح الموقع' },
+  tipsTitle: { en: 'Good to know', ar: 'معلومات تفيدك' },
+  tipPreview: {
+    en: 'While editing the homepage or a page, open "Live Preview" at the top to see the site beside the form. It refreshes each time you save.',
+    ar: 'أثناء تعديل الصفحة الرئيسية أو أي صفحة، افتح «معاينة مباشرة» في الأعلى لترى الموقع بجانب الحقول. تتحدّث المعاينة كلما ضغطت حفظ.',
+  },
+  tipSections: {
+    en: 'Each section of the homepage is a row: click it to open it, drag it to move it, and tick "Hide this section" to take it off the site without deleting it.',
+    ar: 'كل قسم في الصفحة الرئيسية صف مستقل: اضغط عليه لفتحه، واسحبه لتغيير مكانه، وضع علامة على «إخفاء هذا القسم» لإزالته من الموقع دون حذفه.',
+  },
+  tipPhotos: {
+    en: 'Use your own photos, or stock photos whose licence allows commercial use of the people shown. Write the alt text in both languages.',
+    ar: 'استخدم صورك الخاصة، أو صورًا من مواقع الصور التي تسمح رخصتها بالاستخدام التجاري للأشخاص الظاهرين فيها. واكتب وصف الصورة باللغتين.',
+  },
+  editServices: { en: 'Edit the services', ar: 'تعديل الخدمات' },
+  editSectors: { en: 'Edit the sectors', ar: 'تعديل القطاعات' },
+  editUseCases: { en: 'Edit the use cases', ar: 'تعديل حالات الاستخدام' },
+  editFaqs: { en: 'Edit the questions', ar: 'تعديل الأسئلة' },
+  listHint: {
+    en: 'This section shows the published items of this list, in their order. Their texts and pictures are edited there.',
+    ar: 'يعرض هذا القسم العناصر المنشورة من هذه القائمة بترتيبها. نصوصها وصورها تُعدَّل هناك.',
+  },
+} satisfies Record<string, AdminText>
+
+export type AdminTextKey = keyof typeof adminTexts
+
+/** Picks the dashboard language's version of a text (Arabic unless the dashboard is in English). */
+export const pick = (text: AdminText, language: string) => (language === 'en' ? text.en : text.ar)

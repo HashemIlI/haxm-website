@@ -10,7 +10,7 @@ export const Pages: CollectionConfig = {
   labels: { singular: { en: 'Page', ar: 'صفحة' }, plural: { en: 'Pages', ar: 'الصفحات' } },
   admin: {
     useAsTitle: 'title',
-    group: { en: 'Content', ar: 'المحتوى' },
+    group: { en: 'Site', ar: 'الموقع' },
     defaultColumns: ['title', 'slug', 'published'],
     description: {
       en: 'Extra pages such as About and Privacy. A page with the address "about" opens at /ar/about and /en/about.',
@@ -19,7 +19,56 @@ export const Pages: CollectionConfig = {
   },
   access: { read: anyone },
   fields: [
-    { name: 'title', type: 'text', localized: true, required: true },
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: { en: 'Text', ar: 'النص' },
+          fields: [
+            { name: 'title', type: 'text', localized: true, required: true },
+            {
+              name: 'intro',
+              type: 'textarea',
+              localized: true,
+              admin: { description: { en: 'Optional line under the page title.', ar: 'سطر اختياري تحت عنوان الصفحة.' } },
+            },
+            { name: 'heroImage', type: 'upload', relationTo: 'media' },
+            { name: 'content', type: 'richText', localized: true },
+          ],
+        },
+        {
+          label: { en: 'Sections', ar: 'الأقسام' },
+          fields: [
+            {
+              name: 'sections',
+              type: 'blocks',
+              blocks: homepageBlocks,
+              admin: {
+                initCollapsed: true,
+                description: {
+                  en: 'Optional: add any homepage section to this page, after the text above. Drag to reorder.',
+                  ar: 'اختياري: أضف أي قسم من أقسام الصفحة الرئيسية إلى هذه الصفحة بعد النص أعلاه. اسحب لتغيير الترتيب.',
+                },
+              },
+            },
+          ],
+        },
+        {
+          label: { en: 'Search engines', ar: 'محركات البحث' },
+          fields: [
+            {
+              name: 'seo',
+              type: 'group',
+              fields: [
+                { name: 'metaTitle', type: 'text', localized: true },
+                { name: 'metaDescription', type: 'textarea', localized: true },
+                { name: 'ogImage', type: 'upload', relationTo: 'media' },
+              ],
+            },
+          ],
+        },
+      ],
+    },
     {
       name: 'slug',
       type: 'text',
@@ -31,26 +80,6 @@ export const Pages: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: { en: 'English, lowercase, dashes. e.g. about, privacy', ar: 'بالإنجليزية وحروف صغيرة وشرطات، مثل about أو privacy' },
-      },
-    },
-    {
-      name: 'intro',
-      type: 'textarea',
-      localized: true,
-      admin: { description: { en: 'Optional line under the page title.', ar: 'سطر اختياري تحت عنوان الصفحة.' } },
-    },
-    { name: 'heroImage', type: 'upload', relationTo: 'media' },
-    { name: 'content', type: 'richText', localized: true },
-    {
-      name: 'sections',
-      type: 'blocks',
-      blocks: homepageBlocks,
-      admin: {
-        initCollapsed: true,
-        description: {
-          en: 'Optional: add any homepage section to this page, after the text above. Drag to reorder.',
-          ar: 'اختياري: أضف أي قسم من أقسام الصفحة الرئيسية إلى هذه الصفحة بعد النص أعلاه. اسحب لتغيير الترتيب.',
-        },
       },
     },
     {
@@ -76,15 +105,6 @@ export const Pages: CollectionConfig = {
           ar: 'تظهر في التذييل عند تفعيل «عرض الصفحات في التذييل» في إعدادات الموقع.',
         },
       },
-    },
-    {
-      name: 'seo',
-      type: 'group',
-      fields: [
-        { name: 'metaTitle', type: 'text', localized: true },
-        { name: 'metaDescription', type: 'textarea', localized: true },
-        { name: 'ogImage', type: 'upload', relationTo: 'media' },
-      ],
     },
     publishedField,
   ],

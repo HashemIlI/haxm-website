@@ -59,6 +59,24 @@ export default buildConfig({
         Logo: '/components/admin/Logo#Logo',
         Icon: '/components/admin/Icon#Icon',
       },
+      // Big links to the places editors use most, at the top of the dashboard.
+      beforeDashboard: ['/components/admin/Welcome#Welcome'],
+    },
+    // The site beside the form while editing; it refreshes on every save (LivePreviewRefresh on the site).
+    livePreview: {
+      globals: ['homepage', 'site-settings'],
+      collections: ['pages'],
+      openByDefault: true,
+      url: ({ data, locale, collectionConfig }) => {
+        const code = locale?.code === 'en' ? 'en' : 'ar'
+        if (collectionConfig?.slug === 'pages') return typeof data?.slug === 'string' && data.slug ? `/${code}/${data.slug}` : null
+        return `/${code}`
+      },
+      breakpoints: [
+        { name: 'mobile', label: 'جوال · Mobile', width: 390, height: 844 },
+        { name: 'tablet', label: 'لوحي · Tablet', width: 820, height: 1180 },
+        { name: 'desktop', label: 'سطح المكتب · Desktop', width: 1440, height: 900 },
+      ],
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
@@ -74,7 +92,8 @@ export default buildConfig({
     defaultLocale: 'ar',
     fallback: true,
   },
-  collections: [Services, Sectors, UseCases, FAQs, Pages, Media, Leads, Users].map((c) =>
+  // The dashboard's side menu follows this order: Site (pages, then the homepage and settings), Content, Inbox, Admin.
+  collections: [Pages, Services, Sectors, UseCases, FAQs, Media, Leads, Users].map((c) =>
     c.slug === 'leads' || c.slug === 'users'
       ? c
       : { ...c, hooks: { ...c.hooks, afterChange: [...(c.hooks?.afterChange ?? []), revalidateSite], afterDelete: [...(c.hooks?.afterDelete ?? []), revalidateSite] } },
