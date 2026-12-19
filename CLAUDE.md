@@ -13,19 +13,20 @@ Read `README.md` (the brand kit guide) before touching anything visual. It is th
   - `file:./haxm.db` → SQLite (local dev, no account needed).
   - `postgresql://…` → Postgres (production, e.g. Neon). Same code, see `src/payload.config.ts`.
 - Plain CSS with custom properties and logical properties (`src/app/(frontend)/styles.css`). No Tailwind.
-- Icons: `lucide-react`, thin stroke, one colour. The list lives in `src/fields/icon.ts` and `src/components/site/Icon.tsx` (keep both in sync).
+- Icons: `lucide-react`, thin stroke, one colour. The list lives in `src/fields/icon.ts`; `src/components/site/Icon.tsx` maps every name, and the typecheck fails if one is missing.
 
 ## Run it locally
 
 ```bash
 pnpm install
 cp .env.example .env        # then set PAYLOAD_SECRET (openssl rand -hex 32)
-pnpm seed                   # first content + placeholder images (only if the homepage is empty)
+pnpm seed                   # first content + placeholder images (only into an empty site)
 pnpm dev                    # http://localhost:3000 → redirects to /ar
 ```
 
 Open `http://localhost:3000/admin` and create the first admin user (Payload asks on first visit).
-`pnpm seed:force` wipes the seeded content (services, sectors, use cases, FAQs, about/privacy pages, placeholder images) and seeds again. It never touches users or leads.
+`pnpm seed` stops if the site already has content (homepage sections, services, sectors, use cases, FAQs or the about/privacy pages), so it never duplicates anything.
+`pnpm seed:force` deletes **all** services, sectors, use cases and FAQs, the about/privacy pages and the placeholder images, seeds them again and rewrites the homepage and site-settings text. It keeps the email, WhatsApp number and social links, and never touches users or leads.
 
 Other scripts: `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm generate:types` (after changing any collection, global or block), `pnpm generate:importmap` (after adding admin components).
 
@@ -40,6 +41,8 @@ Other scripts: `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm generate:types
 | Mint Dark | `#0E9F72` | Mint on light backgrounds (never plain Mint on light) |
 | Muted | `#8A939E` | Secondary text |
 
+The only colour outside this palette is `--error` (`#F2777A`), for form errors, which must not look like Mint. Other tints are the palette colours with transparency (`--line`, `--surface-raised`, `--mint-ring`).
+
 - **Dark-first.** The site has no light theme.
 - **Fonts:** Readex Pro for body (Arabic and English), Reem Kufi for Arabic headings. Loaded with `next/font/google` in `src/app/(frontend)/[locale]/layout.tsx`.
 - **Logos:** use the kit SVGs in `public/` as they are. Never recolour, stretch or add effects.
@@ -51,7 +54,8 @@ Other scripts: `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm generate:types
 
 ## Arabic, English and RTL
 
-- Locales: `ar` (default, RTL) and `en`. URLs: `/ar/...` and `/en/...`; `/` redirects to `/ar`.
+- Locales: `ar` (default, RTL) and `en`. URLs: `/ar/...` and `/en/...`; `/` redirects to `/ar`, and a URL without a language (`/about`) redirects to `/ar/about`.
+- Unknown URLs get the bilingual 404 (`NotFoundContent`): inside the site layout via `[locale]/not-found.tsx`, and for paths that match no route via `src/app/global-not-found.tsx` (Next.js `experimental.globalNotFound`). The `[locale]` layout must not call `notFound()` itself: from a root layout Next.js can only show its plain default 404.
 - `<html lang dir>` is set per locale in the `[locale]` layout. Use CSS logical properties (`margin-inline-start`, `inset-inline-end`, …) so layouts flip by themselves. Don't flip the logo, the X, numbers or charts.
 - Use Western digits in both languages. Product names stay in English with a short Arabic explanation.
 - The language switch shows the other language in its own script (English / العربية).
@@ -69,6 +73,8 @@ Every text field is `localized` (Arabic + English, switch language at the top of
 - Section blocks for services/sectors/use cases/FAQs pull the published items from their collection, sorted by `order` (`limit: 0` = all).
 - Frontend renders blocks in `src/components/sections/RenderSections.tsx`. Adding a block = schema in `src/blocks`, component in `src/components/sections`, a case in `RenderSections`, then `pnpm generate:types`.
 - Pages render at request time (`dynamic = 'force-dynamic'`), so dashboard edits show on the next page load.
+- Saving checks links (`#section`, `/page` or a full URL; no `javascript:`), section anchors, page slugs (tidied to `about-us` style), social URLs and the WhatsApp number, with messages in the dashboard's language (`src/fields/validate.ts`). Internal links in rich text can only point at pages.
+- SEO: each page sets its own canonical and hreflang links (`src/lib/seo.ts`). `/robots.txt` and `/sitemap.xml` come from `src/app/robots.ts` and `src/app/sitemap.ts` and use `NEXT_PUBLIC_SERVER_URL`.
 
 ## Live demo
 
@@ -77,6 +83,8 @@ Every text field is `localized` (Arabic + English, switch language at the top of
 ## Contact form
 
 `src/app/(frontend)/[locale]/actions.ts` is a server action: validates input, drops bots via a hidden honeypot field, then creates a `lead` with `overrideAccess`. The public REST API cannot read or write leads. No email is sent yet (no email adapter configured).
+
+On an error the action sends back what the visitor typed, so the form keeps it, and focus moves to the first wrong field. Each IP can send 5 messages per 10 minutes (`src/lib/rateLimit.ts`). The count is kept in memory per server instance, so on Vercel it is a soft limit; move it to a shared store (e.g. Upstash Redis) if the form gets real abuse.
 
 ## Content rules (from the website plan)
 
@@ -91,7 +99,7 @@ Every text field is `localized` (Arabic + English, switch language at the top of
 
 1. Hosted Postgres (e.g. Neon) → `DATABASE_URL=postgresql://…`.
 2. Image storage: local `media/` uploads don't persist on Vercel. Add `@payloadcms/storage-vercel-blob` (or S3) before going live.
-3. Set `PAYLOAD_SECRET` and `NEXT_PUBLIC_SERVER_URL` in Vercel env vars.
+3. Set `PAYLOAD_SECRET` and `NEXT_PUBLIC_SERVER_URL` in Vercel env vars. A production build refuses a missing secret or the `.env.example` value. `NEXT_PUBLIC_SERVER_URL` is used for canonical links, the sitemap and social previews, so set it to the real domain.
 4. Deploy on Vercel, then run `pnpm seed` once against the production database (or enter content by hand).
 5. Fill Site settings: email, WhatsApp number, social links. Replace placeholder images. Review the privacy policy draft.
 6. For Postgres in production, generate migrations (`pnpm payload migrate:create`) instead of relying on dev schema push.
@@ -100,4 +108,4 @@ Every text field is `localized` (Arabic + English, switch language at the top of
 
 - Don't commit `.env`, `*.db` or `media/`.
 - Don't hardcode visible copy in components: add a field in Payload instead. The only fixed strings are screen-reader labels and fallbacks in `src/lib/i18n.ts`.
-- Don't use colours outside the palette above.
+- Don't use colours outside the palette above (the one exception is `--error` for form errors).
