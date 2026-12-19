@@ -9,6 +9,8 @@ import { SectionHead, sectionId } from './SectionHead'
 
 export const UseCases = async ({ block, locale }: { block: UseCasesBlock; locale: Locale }) => {
   const items = await getList('use-cases', locale, block.limit ?? 0)
+  if (!items.length) return null
+  const t = ui[locale]
   return (
     <section id={sectionId(block.anchorId)} className="section section--alt">
       <div className="container">
@@ -21,13 +23,13 @@ export const UseCases = async ({ block, locale }: { block: UseCasesBlock; locale
                 {u.tag ? <span className="tag">{u.tag}</span> : null}
                 <h3>{u.title}</h3>
                 <dl>
-                  <dt>{block.problemLabel}</dt>
+                  <dt>{block.problemLabel || t.problem}</dt>
                   <dd>{u.problem}</dd>
-                  <dt>{block.solutionLabel}</dt>
+                  <dt>{block.solutionLabel || t.solution}</dt>
                   <dd>{u.solution}</dd>
                   {u.result ? (
                     <>
-                      <dt className="accent">{block.resultLabel}</dt>
+                      <dt className="accent">{block.resultLabel || t.result}</dt>
                       <dd>{u.result}</dd>
                     </>
                   ) : null}

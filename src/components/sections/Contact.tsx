@@ -8,6 +8,7 @@ import { SectionHead, sectionId } from './SectionHead'
 
 export const Contact = ({ block, locale, settings, whatsapp }: { block: ContactBlock; locale: Locale; settings: SiteSetting; whatsapp: string | null }) => {
   const l = block.labels ?? {}
+  const t = ui[locale]
   return (
     <section id={sectionId(block.anchorId)} className="section section--alt">
       <div className="container contact">
@@ -24,7 +25,7 @@ export const Contact = ({ block, locale, settings, whatsapp }: { block: ContactB
             {whatsapp ? (
               <li>
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                  {ui[locale].whatsapp}
+                  {t.whatsapp}
                 </a>
               </li>
             ) : null}
@@ -34,16 +35,16 @@ export const Contact = ({ block, locale, settings, whatsapp }: { block: ContactB
         <ContactForm
           locale={locale}
           labels={{
-            name: l.name || 'Name',
-            company: l.company || 'Company',
-            email: l.email || 'Email',
-            phone: l.phone || 'Phone',
-            service: l.service || 'Service',
-            message: l.message || 'Message',
-            submit: l.submit || ui[locale].send,
-            sending: ui[locale].sending,
-            success: l.success || '✓',
-            error: l.error || 'Error',
+            name: l.name || t.formName,
+            company: l.company || t.formCompany,
+            email: l.email || t.formEmail,
+            phone: l.phone || t.formPhone,
+            service: l.service || t.formService,
+            message: l.message || t.formMessage,
+            submit: l.submit || t.send,
+            sending: t.sending,
+            success: l.success || t.formSuccess,
+            error: l.error || t.formError,
           }}
         />
       </div>

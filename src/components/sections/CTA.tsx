@@ -2,7 +2,7 @@ import React from 'react'
 
 import { SmartLink } from '@/components/site/SmartLink'
 import { WhatsAppIcon } from '@/components/site/WhatsAppButton'
-import type { Locale } from '@/lib/i18n'
+import { type Locale, ui } from '@/lib/i18n'
 import type { CTABlock } from '@/payload-types'
 
 import { sectionId } from './SectionHead'
@@ -23,7 +23,7 @@ export const CTA = ({ block, locale, whatsapp }: { block: CTABlock; locale: Loca
           {block.showWhatsApp && whatsapp ? (
             <a href={whatsapp} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={18} />
-              {block.whatsAppLabel}
+              {block.whatsAppLabel || ui[locale].whatsapp}
             </a>
           ) : null}
         </div>
