@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
 import React from 'react'
 
@@ -22,7 +21,6 @@ export const Footer = ({ locale, t, settings, pages }: { locale: Locale; t: UiSt
             <Link href={`/${locale}`} className="site-footer__logo">
               <Logo locale={locale} override={settings.logoOverride} />
             </Link>
-            {settings.tagline ? <p className="site-footer__tagline">{settings.tagline}</p> : null}
             {settings.footerText ? <p className="site-footer__text">{settings.footerText}</p> : null}
           </div>
           <nav className="site-footer__cols" aria-label={t.footerNav}>
@@ -76,9 +74,8 @@ export const Footer = ({ locale, t, settings, pages }: { locale: Locale; t: UiSt
             ) : null}
           </nav>
         </div>
-        <div className="site-footer__mark" aria-hidden="true">
-          <img src={locale === 'ar' ? '/haxm-logo-ar-on-dark.svg' : '/haxm-logo-en-on-dark.svg'} alt="" />
-        </div>
+        {/* The closing line is the tagline, set as the brand kit sets it (see .site-footer__sign). */}
+        {settings.tagline ? <p className="site-footer__sign">{settings.tagline}</p> : null}
         <div className="site-footer__bottom">
           <p>
             © {year} {settings.copyright || settings.siteName || 'HAXM.AI'}

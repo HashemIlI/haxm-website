@@ -29,16 +29,19 @@ const Console = ({ c }: { c: NonNullable<HeroBlock['console']> }) => (
       <div className="console__body">
         {c.question ? <p className="console__msg console__msg--user">{c.question}</p> : null}
         {c.answer ? (
-          <div className="console__msg console__msg--bot">
-            <p>{c.answer}</p>
-            {c.source ? <span className="console__cite">{c.source}</span> : null}
+          // The typing dots sit where the answer is about to appear, then give way to it.
+          <div className="console__reply">
+            <span className="console__typing">
+              <i />
+              <i />
+              <i />
+            </span>
+            <div className="console__msg console__msg--bot">
+              <p>{c.answer}</p>
+              {c.source ? <span className="console__cite">{c.source}</span> : null}
+            </div>
           </div>
         ) : null}
-        <span className="console__typing">
-          <i />
-          <i />
-          <i />
-        </span>
       </div>
       {c.tags?.length ? (
         <div className="console__tags">
@@ -56,6 +59,13 @@ const Console = ({ c }: { c: NonNullable<HeroBlock['console']> }) => (
     ))}
   </div>
 )
+
+/** The kit's animated logo in the colourway for the hero's background (dark letters on light and mint). */
+const animatedLogo = (locale: SectionContext['locale'], theme: SectionContext['theme']) => {
+  const onDark = theme === 'dark'
+  if (locale === 'ar') return onDark ? '/brand/haxm-logo-animated-ar-on-dark.svg' : '/brand/haxm-logo-animated-ar-on-light.svg'
+  return onDark ? '/haxm-logo-animated-en-on-dark.svg' : '/brand/haxm-logo-animated-en-on-light.svg'
+}
 
 export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock; nextAnchor?: string } & SectionContext) => {
   const hasImage = Boolean(block.image && typeof block.image === 'object')
@@ -101,11 +111,7 @@ export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock
         ) : null}
         {visual === 'logo' ? (
           <div className="hero__logo">
-            <img
-              src={locale === 'ar' ? '/brand/haxm-logo-animated-ar-on-dark.svg' : '/haxm-logo-animated-en-on-dark.svg'}
-              alt=""
-              className={locale === 'ar' ? 'hero__logo--ar' : 'hero__logo--en'}
-            />
+            <img src={animatedLogo(locale, theme)} alt="" className={locale === 'ar' ? 'hero__logo--ar' : 'hero__logo--en'} />
           </div>
         ) : null}
       </div>

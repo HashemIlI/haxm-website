@@ -2,7 +2,12 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 
-/** Counts a plain number up when it scrolls into view. Anything else (24/7, 1.5k) is shown as typed. */
+/**
+ * Counts a plain number up when it scrolls into view. Anything else (24/7, 1.5k) is shown as typed.
+ * The page is rendered with the final number (no script, search engines and reduced motion see it).
+ * Only a number still below the fold is reset to 0 and counted when it comes into view, so a number
+ * already on screen never jumps back. Screen readers always get the final number.
+ */
 export const CountUp = ({ value }: { value: string }) => {
   const target = /^\d{1,6}$/.test(value.trim()) ? Number(value.trim()) : null
   const [shown, setShown] = useState(value)
@@ -12,6 +17,8 @@ export const CountUp = ({ value }: { value: string }) => {
     const el = ref.current
     if (target === null || !el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    setShown('0')
     let frame = 0
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -26,7 +33,6 @@ export const CountUp = ({ value }: { value: string }) => {
           setShown(String(Math.round(target * eased)))
           if (p < 1) frame = requestAnimationFrame(tick)
         }
-        setShown('0')
         frame = requestAnimationFrame(tick)
       },
       { threshold: 0.6 },
@@ -35,12 +41,16 @@ export const CountUp = ({ value }: { value: string }) => {
     return () => {
       observer.disconnect()
       cancelAnimationFrame(frame)
+      setShown(value)
     }
-  }, [target])
+  }, [target, value])
 
   return (
-    <span ref={ref} className="tabular">
-      {shown}
+    <span className="tabular">
+      <span ref={ref} aria-hidden="true">
+        {shown}
+      </span>
+      <span className="sr-only">{value}</span>
     </span>
   )
 }

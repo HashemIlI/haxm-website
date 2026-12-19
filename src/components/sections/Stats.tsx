@@ -13,18 +13,19 @@ export const Stats = ({ block, theme }: { block: StatsBlock } & SectionContext) 
     <Section anchor={block.anchorId} theme={theme} className="stats">
       <div className="container">
         {block.title || block.eyebrow ? <SectionHead eyebrow={block.eyebrow} title={block.title} /> : null}
-        <dl className={`stats__grid stats__grid--${Math.min(items.length, 4)}`}>
+        {/* The number comes first, so it is read the way it is seen: "30 min · Free consultation…" */}
+        <ul className={`stats__grid stats__grid--${Math.min(items.length, 4)}`}>
           {items.map((item) => (
-            <div key={item.id} className="stats__item reveal">
-              <dt className="stats__label">{item.label}</dt>
-              <dd className="stats__value">
+            <li key={item.id} className="stats__item reveal">
+              <p className="stats__value">
                 {item.prefix ? <span className="stats__affix">{item.prefix}</span> : null}
                 <CountUp value={item.value} />
                 {item.suffix ? <span className="stats__affix">{item.suffix}</span> : null}
-              </dd>
-            </div>
+              </p>
+              <p className="stats__label">{item.label}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
     </Section>
   )

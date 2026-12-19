@@ -12,7 +12,6 @@ export const CTA = ({ block, locale, t, theme, whatsapp }: { block: CTABlock; wh
   <Section anchor={block.anchorId} theme={theme} className="cta">
     <div className="cta__bg" aria-hidden="true">
       <FlowLines />
-      <span className="cta__mark" />
     </div>
     <div className="container cta__inner">
       {block.eyebrow ? <p className="eyebrow eyebrow--plain">{block.eyebrow}</p> : null}

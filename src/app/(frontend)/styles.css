@@ -5,15 +5,19 @@
  *
  * Every section sets its own palette with .theme-dark, .theme-light or .theme-accent,
  * chosen per section in the dashboard. Components only use the variables below.
+ * Only the brand colours are used; every other shade is a brand colour with transparency
+ * or a mix of two brand colours (color-mix). The one exception is --error.
+ *
+ * Light sections follow the kit: Mint Dark (never plain Mint) for accents on Cloud. Mint Dark is too
+ * light for text on Cloud (2.9:1), so on light sections text stays Graphite and Mint Dark is used
+ * for shapes: icons, bars, the slash in labels and the marker behind [highlighted] words.
  */
 :root {
   --graphite: #101316;
   --graphite-2: #1b2026;
-  --graphite-0: #0b0e10;
   --cloud: #eceff2;
   --mint: #2fd3a1;
   --mint-dark: #0e9f72;
-  --mint-ink: #087553; /* Mint Dark, deepened for small text on Cloud (contrast 4.9:1) */
   --muted-brand: #8a939e;
   /* The one colour outside the brand palette: form errors must not look like Mint. */
   --error: #f2777a;
@@ -38,16 +42,23 @@
 }
 
 /* ---------- Palettes ---------- */
+/*
+ * --accent      shapes in the accent colour: buttons, bars, icons, rings
+ * --accent-ink  text in the accent colour (stays readable: Mint on dark, Graphite elsewhere)
+ * --on-accent   text on an --accent fill
+ * --lead-bg     the one highlighted tile of a group (e.g. the first "Why us" point)
+ */
 .theme-dark,
 .chat,
 .console,
 .site-header,
 .site-footer,
 .announce {
+  color-scheme: dark;
   --bg: var(--graphite);
-  --bg-2: #14181c;
+  --bg-2: color-mix(in srgb, var(--graphite-2) 45%, var(--graphite));
   --surface: var(--graphite-2);
-  --surface-2: #222830;
+  --surface-2: color-mix(in srgb, var(--cloud) 5%, var(--graphite-2));
   --text: var(--cloud);
   --muted: var(--muted-brand);
   --line: rgba(236, 239, 242, 0.08);
@@ -55,25 +66,35 @@
   --accent: var(--mint);
   --accent-ink: var(--mint);
   --on-accent: var(--graphite);
-  --shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+  --ring: rgba(47, 211, 161, 0.24);
+  --lead-bg: var(--mint);
+  --lead-text: var(--graphite);
+  --lead-muted: rgba(16, 19, 22, 0.75);
+  --shadow: 0 30px 80px -40px rgba(16, 19, 22, 0.95);
 }
 .theme-light {
+  color-scheme: light;
   --bg: var(--cloud);
-  --bg-2: #e2e6ea;
-  --surface: #ffffff;
-  --surface-2: #f5f7f8;
+  --bg-2: color-mix(in srgb, var(--graphite) 5%, var(--cloud));
+  --surface: var(--cloud);
+  --surface-2: color-mix(in srgb, var(--graphite) 4%, var(--cloud));
   --text: var(--graphite);
-  --muted: #565f69;
+  --muted: rgba(16, 19, 22, 0.7);
   --line: rgba(16, 19, 22, 0.1);
   --line-2: rgba(16, 19, 22, 0.2);
-  --accent: var(--mint);
-  --accent-ink: var(--mint-ink);
+  --accent: var(--mint-dark);
+  --accent-ink: var(--graphite);
   --on-accent: var(--graphite);
+  --ring: rgba(14, 159, 114, 0.28);
+  --lead-bg: var(--graphite);
+  --lead-text: var(--cloud);
+  --lead-muted: var(--muted-brand);
   --shadow: 0 30px 60px -40px rgba(16, 19, 22, 0.35);
 }
 .theme-accent {
+  color-scheme: light;
   --bg: var(--mint);
-  --bg-2: #29c495;
+  --bg-2: color-mix(in srgb, var(--mint-dark) 22%, var(--mint));
   --surface: rgba(16, 19, 22, 0.08);
   --surface-2: rgba(16, 19, 22, 0.12);
   --text: var(--graphite);
@@ -83,6 +104,10 @@
   --accent: var(--graphite);
   --accent-ink: var(--graphite);
   --on-accent: var(--cloud);
+  --ring: rgba(16, 19, 22, 0.24);
+  --lead-bg: var(--graphite);
+  --lead-text: var(--cloud);
+  --lead-muted: var(--muted-brand);
   --shadow: none;
 }
 
@@ -121,6 +146,7 @@ a {
   outline-offset: 3px;
   border-radius: 4px;
 }
+.theme-light :focus-visible,
 .theme-accent :focus-visible {
   outline-color: var(--graphite);
 }
@@ -282,10 +308,18 @@ p {
   color: var(--accent-ink);
 }
 .theme-dark .hl {
-  background: linear-gradient(100deg, #2fd3a1 10%, #8ff3d2 90%);
+  background: linear-gradient(100deg, var(--mint) 10%, color-mix(in srgb, var(--mint) 55%, var(--cloud)) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+/* On Cloud, Mint Dark text would be too faint to read: the words stay Graphite on a Mint Dark marker. */
+.theme-light .hl {
+  background: linear-gradient(transparent 56%, rgba(14, 159, 114, 0.3) 56%, rgba(14, 159, 114, 0.3) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
 }
 .eyebrow {
   display: inline-flex;
@@ -307,7 +341,7 @@ p {
   color: var(--muted);
 }
 .eyebrow__slash {
-  color: var(--accent-ink);
+  color: var(--accent);
   opacity: 0.8;
 }
 .eyebrow--plain {
@@ -390,11 +424,17 @@ p {
   color: var(--on-accent);
 }
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--accent) 86%, white);
+  background: color-mix(in srgb, var(--accent) 86%, var(--cloud));
+}
+.theme-light .btn--primary {
+  background: var(--graphite);
+  color: var(--cloud);
+}
+.theme-light .btn--primary .btn__arrow {
+  color: var(--mint);
 }
 .theme-light .btn--primary:hover {
-  background: var(--mint-dark);
-  color: var(--cloud);
+  background: var(--graphite-2);
 }
 .btn--line {
   border-color: var(--line-2);
@@ -452,7 +492,7 @@ p {
   height: 46px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent-ink);
+  color: var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   margin-bottom: 18px;
 }
@@ -510,6 +550,7 @@ p {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition: none !important;
   }
@@ -517,7 +558,7 @@ p {
 
 /* ---------- Announcement bar ---------- */
 .announce {
-  background: var(--graphite-0);
+  background: var(--graphite);
   color: var(--cloud);
   border-bottom: 1px solid var(--line);
   font-size: 0.86rem;
@@ -741,6 +782,7 @@ p {
   width: 100%;
   height: 100%;
   opacity: 0.85;
+  color: var(--accent);
 }
 .flow-lines__p {
   stroke-dasharray: 6 10;
@@ -798,14 +840,14 @@ p {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--mint);
+  background: var(--accent);
 }
 .pulse-dot::after {
   content: '';
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid var(--mint);
+  border: 1px solid var(--accent);
   animation: pulse 2.2s var(--ease) infinite;
 }
 @keyframes pulse {
@@ -851,7 +893,7 @@ p {
   gap: 8px;
 }
 .hero__facts svg {
-  color: var(--mint);
+  color: var(--accent);
 }
 .hero__media .media {
   aspect-ratio: 5 / 4;
@@ -909,7 +951,7 @@ p {
 /* ---------- Hero console (product illustration) ---------- */
 .console {
   position: relative;
-  padding: 36px 24px;
+  padding: 64px 24px 48px;
   color: var(--text);
 }
 .console__window {
@@ -919,7 +961,7 @@ p {
   border: 1px solid var(--line-2);
   box-shadow:
     0 0 0 1px rgba(47, 211, 161, 0.05),
-    0 40px 100px -40px rgba(0, 0, 0, 0.9),
+    0 40px 100px -40px rgba(16, 19, 22, 0.95),
     0 0 120px -40px rgba(47, 211, 161, 0.35);
   overflow: hidden;
 }
@@ -1015,8 +1057,15 @@ p {
   border: 1.5px solid currentColor;
   border-radius: 2px;
 }
+.console__reply {
+  display: grid;
+  justify-items: start;
+  align-items: start;
+}
+.console__reply > * {
+  grid-area: 1 / 1;
+}
 .console__typing {
-  align-self: flex-start;
   display: inline-flex;
   gap: 4px;
   padding: 12px 14px;
@@ -1074,7 +1123,7 @@ p {
 }
 .float-card--1 {
   top: 0;
-  inset-inline-start: -8px;
+  inset-inline-start: 40px;
 }
 .float-card--2 {
   bottom: -44px;
@@ -1113,7 +1162,7 @@ p {
 }
 @media (max-width: 640px) {
   .console {
-    padding-inline: 0;
+    padding: 8px 0 0;
   }
   .float-card {
     display: none;
@@ -1140,7 +1189,7 @@ p {
 .marquee {
   overflow: hidden;
   direction: ltr;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--graphite) 10%, var(--graphite) 90%, transparent);
 }
 .marquee__track {
   display: flex;
@@ -1150,13 +1199,24 @@ p {
 .marquee:hover .marquee__track {
   animation-play-state: paused;
 }
+/* A still strip wraps and follows the page direction (the sliding one runs left to right). Dividers
+   sit before each name, and the first one in every row is clipped at the edge. */
 .marquee--still {
   mask-image: none;
+  direction: inherit;
 }
 .marquee--still .marquee__track {
   animation: none;
   width: auto;
+}
+.marquee--still .marquee__group {
   flex-wrap: wrap;
+  row-gap: 12px;
+  margin-inline-start: -1px;
+}
+.marquee--still .marquee__item {
+  border-inline-end: 0;
+  border-inline-start: 1px solid var(--line);
 }
 .marquee__group {
   display: flex;
@@ -1192,6 +1252,30 @@ p {
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+/* With reduced motion the strip stands still and wraps instead of sliding. These rules must come
+   after the ones above, which they override. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+    direction: inherit;
+  }
+  .marquee__track {
+    animation: none;
+    width: auto;
+  }
+  .marquee__group {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    margin-inline-start: -1px;
+  }
+  .marquee__item {
+    border-inline-end: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+  .marquee__group[aria-hidden='true'] {
+    display: none;
   }
 }
 @media (max-width: 640px) {
@@ -1304,6 +1388,8 @@ p {
   display: grid;
   grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--line-2);
 }
 .stats__grid--1 {
@@ -1317,8 +1403,8 @@ p {
 }
 .stats__item {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  flex-direction: column;
+  justify-content: flex-start;
   gap: 10px;
   padding: 32px 28px 8px;
   border-inline-start: 1px solid var(--line-2);
@@ -1342,8 +1428,10 @@ p {
   font-weight: 500;
   color: var(--accent-ink);
   letter-spacing: 0;
+  white-space: nowrap;
 }
 .stats__label {
+  margin: 0;
   color: var(--muted);
   font-size: 0.95rem;
   max-width: 24ch;
@@ -1451,10 +1539,14 @@ p {
   }
   .tabs__tab {
     width: auto;
+    max-width: min(78vw, 300px);
     flex: none;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto minmax(0, 1fr);
     border-bottom: 0;
     padding: 14px 16px;
+  }
+  .tabs__label {
+    font-size: 0.98rem;
   }
   .tabs__meta {
     display: none;
@@ -1707,7 +1799,7 @@ p {
   color: var(--on-accent);
 }
 .timeline__icon {
-  color: var(--accent-ink);
+  color: var(--accent);
   display: inline-grid;
 }
 .timeline__duration {
@@ -1822,24 +1914,15 @@ p {
   margin: 0;
   font-size: 0.9rem;
   color: rgba(236, 239, 242, 0.72);
-  max-height: 0;
-  opacity: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
-  transition:
-    max-height 0.5s var(--ease),
-    opacity 0.4s;
+  transition: color 0.3s;
 }
-.tile:first-child p,
-.tile:hover p,
-.tile:focus-within p {
-  max-height: 6em;
-  opacity: 1;
-}
-@media (hover: none) {
-  .tile p {
-    max-height: 6em;
-    opacity: 1;
-  }
+.tile:hover p {
+  color: var(--cloud);
 }
 @media (max-width: 900px) {
   .tiles {
@@ -1913,13 +1996,17 @@ p {
   margin: 0;
 }
 .bento__point--lead {
-  background: var(--mint);
-  color: var(--graphite);
-  border-color: var(--mint);
+  background: var(--lead-bg);
+  color: var(--lead-text);
+  border-color: var(--lead-bg);
 }
 .bento__point--lead .bento__num,
 .bento__point--lead p {
-  color: rgba(16, 19, 22, 0.75);
+  color: var(--lead-muted);
+}
+.theme-light .bento__point--lead .bento__num,
+.theme-accent .bento__point--lead .bento__num {
+  color: var(--mint);
 }
 .bento__quote {
   grid-column: span 2;
@@ -1929,7 +2016,7 @@ p {
   border: 1px dashed var(--line-2);
 }
 .bento__quote svg {
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 .bento__quote p {
   font-size: clamp(1.1rem, 1.8vw, 1.4rem);
@@ -1979,7 +2066,7 @@ p {
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line-2);
-  color: var(--accent-ink);
+  color: var(--accent);
   margin-bottom: 36px;
 }
 .spec h3 {
@@ -2047,7 +2134,7 @@ p {
   align-items: baseline;
 }
 .checks svg {
-  color: var(--accent-ink);
+  color: var(--accent);
   flex: none;
   transform: translateY(2px);
 }
@@ -2162,20 +2249,17 @@ p {
   pointer-events: none;
 }
 .theme-accent .cta__bg .flow-lines {
-  filter: brightness(0);
-  opacity: 0.22;
+  opacity: 0.3;
 }
-.cta__mark {
+/* A dot grid, like the blueprint frame, fading out towards the edges. */
+.cta__bg::before {
+  content: '';
   position: absolute;
-  width: min(48vw, 560px);
-  aspect-ratio: 1;
-  inset-inline-end: -6%;
-  top: 50%;
-  transform: translateY(-50%) rotate(-8deg);
-  background: currentColor;
-  opacity: 0.07;
-  -webkit-mask: url('/favicon.svg') center / contain no-repeat;
-  mask: url('/favicon.svg') center / contain no-repeat;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--line-2) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, var(--graphite) 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, var(--graphite) 20%, transparent 75%);
 }
 .cta__inner {
   max-width: 900px;
@@ -2392,7 +2476,7 @@ p {
   border-bottom: 1px solid var(--line-2);
 }
 .contact__info svg {
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 .contact__label {
   font-size: 0.85rem;
@@ -2443,8 +2527,8 @@ p {
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--mint);
-  box-shadow: 0 0 0 3px rgba(47, 211, 161, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .field input[aria-invalid='true'],
 .field textarea[aria-invalid='true'] {
@@ -2454,8 +2538,12 @@ p {
   color: var(--error);
   font-size: 0.85rem;
 }
-.theme-light .field__error {
-  color: #b3261e;
+/* On light sections the error colour is too faint for text: the message is Graphite, marked in the error colour. */
+.theme-light .field__error,
+.theme-accent .field__error {
+  color: var(--text);
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--error);
 }
 .form .btn {
   justify-self: start;
@@ -2465,8 +2553,8 @@ p {
   text-align: center;
   font-size: 1.1rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(47, 211, 161, 0.4);
-  background: rgba(47, 211, 161, 0.08);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 .form--done:focus {
   outline: none;
@@ -2554,7 +2642,7 @@ p {
 .site-footer {
   position: relative;
   overflow: hidden;
-  background: var(--graphite-0);
+  background: var(--graphite);
   color: var(--text);
   border-top: 1px solid var(--line);
   padding-top: clamp(64px, 8vw, 104px);
@@ -2567,10 +2655,6 @@ p {
 .site-footer__logo {
   display: inline-flex;
   margin-bottom: 20px;
-}
-.site-footer__tagline {
-  font-weight: 600;
-  margin-bottom: 8px;
 }
 .site-footer__text {
   color: var(--muted);
@@ -2602,17 +2686,28 @@ p {
 .site-footer__muted {
   color: var(--muted);
 }
-.site-footer__mark {
-  margin-top: clamp(40px, 6vw, 72px);
-  max-height: clamp(90px, 16vw, 220px);
-  overflow: hidden;
-  opacity: 0.05;
-  pointer-events: none;
-  user-select: none;
+/*
+ * The closing line: the tagline set the way the brand kit sets it (Reem Kufi in Arabic; Readex Pro,
+ * uppercase and widely spaced, in English), in Muted, the kit's colour for taglines on dark.
+ * The logo itself is never faded, cropped or used as a texture.
+ */
+.site-footer__sign {
+  margin: clamp(48px, 7vw, 88px) 0 0;
+  padding-bottom: clamp(28px, 4vw, 48px);
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
 }
-.site-footer__mark img {
-  width: 100%;
-  height: auto;
+.site-footer__sign:lang(ar) {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7.4vw, 6.4rem);
+  line-height: 1.4;
+}
+.site-footer__sign:lang(en) {
+  font-size: clamp(1.15rem, 3.4vw, 3rem);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
 }
 .site-footer__bottom {
   display: flex;

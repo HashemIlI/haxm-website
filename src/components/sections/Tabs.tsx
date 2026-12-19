@@ -5,7 +5,7 @@ import React, { useId, useRef, useState } from 'react'
 type Item = { key: string; label: React.ReactNode; meta?: React.ReactNode; panel: React.ReactNode }
 
 /**
- * One panel at a time, picked from a list (keyboard: arrows, Home, End).
+ * One panel at a time, picked from a list (keyboard: arrows in reading direction, Home, End).
  * Panels are rendered on the server; without script the first one shows.
  */
 export const Tabs = ({ items, className, label }: { items: Item[]; className?: string; label?: string }) => {
@@ -37,10 +37,14 @@ export const Tabs = ({ items, className, label }: { items: Item[]; className?: s
             className="tabs__tab"
             onClick={() => setActive(i)}
             onKeyDown={(e) => {
-              if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+              // Right-to-left pages read the row of tabs (shown on phones) from the right.
+              const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'
+              const next = rtl ? 'ArrowLeft' : 'ArrowRight'
+              const previous = rtl ? 'ArrowRight' : 'ArrowLeft'
+              if (e.key === 'ArrowDown' || e.key === next) {
                 e.preventDefault()
                 focus(i + 1)
-              } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+              } else if (e.key === 'ArrowUp' || e.key === previous) {
                 e.preventDefault()
                 focus(i - 1)
               } else if (e.key === 'Home') {
