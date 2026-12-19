@@ -31,8 +31,6 @@ type Props = {
   t: UiStrings
   settings: SiteSetting
   whatsapp: string | null
-  /** The background the page starts on (the header is dark). */
-  startTheme?: Theme
 }
 
 /** Sections that sit on the same background as the one before them. */
@@ -41,27 +39,29 @@ const FOLLOWERS = new Set<Block['blockType']>(['logoStrip', 'stats'])
 const UNNUMBERED = new Set<Block['blockType']>(['hero', 'logoStrip', 'stats', 'cta', 'richText'])
 
 /**
- * "Automatic" backgrounds alternate dark and light down the page, so any order
- * set in the dashboard still reads well. A chosen background always wins.
+ * "Automatic" keeps the site dark, as the brand kit asks: sections alternate
+ * Graphite and a slightly lighter Graphite band, so any order set in the
+ * dashboard still reads as separate sections. The header and a page's own
+ * title sit on Graphite, so the first automatic section is the lighter band.
+ * A background chosen in the dashboard always wins.
  */
-const resolveThemes = (blocks: Block[], start: Theme): Theme[] => {
-  let previous: Theme = start === 'light' ? 'dark' : 'light'
+const resolveThemes = (blocks: Block[]): Theme[] => {
+  let previous: Theme = 'dark'
   return blocks.map((b, i) => {
     let theme: Theme
     if (b.theme && b.theme !== 'auto') theme = b.theme
     else if (b.blockType === 'hero') theme = 'dark'
-    else if (b.blockType === 'cta') theme = 'accent'
     else if (i > 0 && FOLLOWERS.has(b.blockType)) theme = previous
-    else theme = previous === 'dark' ? 'light' : 'dark'
+    else theme = previous === 'dark' ? 'raised' : 'dark'
     previous = theme
     return theme
   })
 }
 
 /** Renders sections in the order set in the dashboard, skipping hidden ones. */
-export const RenderSections = ({ sections, locale, t, settings, whatsapp, startTheme = 'dark' }: Props) => {
+export const RenderSections = ({ sections, locale, t, settings, whatsapp }: Props) => {
   const visible = sections.filter((b) => !b.hidden)
-  const themes = resolveThemes(visible, startTheme)
+  const themes = resolveThemes(visible)
   let counter = 0
   return (
     <>

@@ -63,7 +63,6 @@ export default async function ContentPage({ params }: Params) {
           t={t}
           settings={settings}
           whatsapp={whatsappHref(settings.whatsappNumber, settings.whatsappMessage)}
-          startTheme={hasIntro ? 'light' : 'dark'}
         />
       ) : null}
     </>

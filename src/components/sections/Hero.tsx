@@ -7,10 +7,24 @@ import { MediaImage } from '@/components/site/MediaImage'
 import type { HeroBlock } from '@/payload-types'
 
 import { FlowLines } from './FlowLines'
-import { Highlight, Section } from './Section'
+import { Highlight, isDarkTheme, Section } from './Section'
 import type { SectionContext } from './types'
 
-const Console = ({ c }: { c: NonNullable<HeroBlock['console']> }) => (
+type ConsoleTexts = NonNullable<HeroBlock['console']>
+
+const FloatCards = ({ cards }: { cards: ConsoleTexts['sideCards'] }) => (
+  <>
+    {(cards ?? []).map((card, i) => (
+      <div key={card.id} className={`float-card float-card--${i + 1}`}>
+        <span>{card.label}</span>
+        <strong>{card.value}</strong>
+      </div>
+    ))}
+  </>
+)
+
+/** The small cards float around the window, or (with a photo) around the photo: then they are drawn by the hero. */
+const Console = ({ c, withCards = true }: { c: ConsoleTexts; withCards?: boolean }) => (
   // An illustration of the product. The working demo further down the page is the real, accessible version.
   <div className="console" aria-hidden="true">
     <div className="console__window">
@@ -51,18 +65,13 @@ const Console = ({ c }: { c: NonNullable<HeroBlock['console']> }) => (
         </div>
       ) : null}
     </div>
-    {(c.sideCards ?? []).map((card, i) => (
-      <div key={card.id} className={`float-card float-card--${i + 1}`}>
-        <span>{card.label}</span>
-        <strong>{card.value}</strong>
-      </div>
-    ))}
+    {withCards ? <FloatCards cards={c.sideCards} /> : null}
   </div>
 )
 
 /** The kit's animated logo in the colourway for the hero's background (dark letters on light and mint). */
 const animatedLogo = (locale: SectionContext['locale'], theme: SectionContext['theme']) => {
-  const onDark = theme === 'dark'
+  const onDark = isDarkTheme(theme)
   if (locale === 'ar') return onDark ? '/brand/haxm-logo-animated-ar-on-dark.svg' : '/brand/haxm-logo-animated-ar-on-light.svg'
   return onDark ? '/haxm-logo-animated-en-on-dark.svg' : '/brand/haxm-logo-animated-en-on-light.svg'
 }
@@ -70,8 +79,10 @@ const animatedLogo = (locale: SectionContext['locale'], theme: SectionContext['t
 export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock; nextAnchor?: string } & SectionContext) => {
   const hasImage = Boolean(block.image && typeof block.image === 'object')
   const visual = block.visual === 'image' && !hasImage ? 'none' : (block.visual ?? 'console')
+  // With the assistant window, a photo (e.g. people at work) sits behind it.
+  const photoBehind = visual === 'console' && hasImage
   return (
-    <Section anchor={block.anchorId} theme={theme} className={`hero hero--${visual}`}>
+    <Section anchor={block.anchorId} theme={theme} className={`hero hero--${visual}${photoBehind ? ' hero--photo' : ''}`}>
       <div className="hero__bg" aria-hidden="true">
         <FlowLines />
         <span className="hero__glow" />
@@ -103,7 +114,23 @@ export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock
             </ul>
           ) : null}
         </div>
-        {visual === 'console' && block.console ? <Console c={block.console} /> : null}
+        {photoBehind ? (
+          <div className="hero__stage">
+            <div className="hero__photo">
+              <MediaImage media={block.image} size="wide" preload placeholderLabel={t.placeholderBadge} sizes="(max-width: 980px) 100vw, 40vw" />
+            </div>
+            {block.console ? (
+              <>
+                <Console c={block.console} withCards={false} />
+                <div className="hero__cards" aria-hidden="true">
+                  <FloatCards cards={block.console.sideCards} />
+                </div>
+              </>
+            ) : null}
+          </div>
+        ) : visual === 'console' && block.console ? (
+          <Console c={block.console} />
+        ) : null}
         {visual === 'image' ? (
           <div className="hero__media">
             <MediaImage media={block.image} size="wide" preload placeholderLabel={t.placeholderBadge} sizes="(max-width: 900px) 100vw, 50vw" />

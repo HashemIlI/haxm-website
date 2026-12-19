@@ -1,12 +1,19 @@
 import React from 'react'
 
-export type Theme = 'dark' | 'light' | 'accent'
+/**
+ * The background of a section. "raised" is the slightly lighter Graphite band that
+ * "Automatic" puts between dark sections; it is not offered in the dashboard.
+ */
+export type Theme = 'dark' | 'raised' | 'light' | 'accent'
+
+/** Dark and raised sections both use the dark palette (Cloud text, Mint accents). */
+export const isDarkTheme = (theme: Theme) => theme === 'dark' || theme === 'raised'
 
 /** Turns the anchor typed in the dashboard into a safe id. */
 export const sectionId = (anchor?: string | null) => (anchor ? anchor.replace(/[^a-zA-Z0-9-_]/g, '') || undefined : undefined)
 
 /**
- * Every section of the site: its anchor, its background (dark, light or mint)
+ * Every section of the site: its anchor, its background (dark, raised, light or mint)
  * and the thin blueprint frame that lines the content up from top to bottom.
  */
 export const Section = ({

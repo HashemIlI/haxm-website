@@ -6,7 +6,21 @@
 export type Bi = { __bi: true; ar: string; en: string }
 export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
 
-export const CONTENT_VERSION = 2
+/**
+ * 2: second design (new sections, assistant window, footer columns).
+ * 3: a temporary people photo behind the hero's assistant window, where the hero has no picture yet.
+ */
+export const CONTENT_VERSION = 3
+
+/** Version 3: the temporary photo of people at work behind the hero's assistant window. */
+export const heroPhoto = {
+  label: 'Hero photo people at work',
+  alt: t(
+    'صورة مؤقتة لأشخاص في بيئة عمل، تُستبدل بصورة حقيقية لفريقك أو لعملاء في مكتب',
+    'Temporary picture of people at work, to be replaced with a real photo of your team or clients in an office',
+  ),
+  size: { width: 1000, height: 1200 },
+}
 
 export const heroV2 = {
   headline: t('ذكاء [مصمَّم] للأعمال', 'Intelligence [built] for business'),

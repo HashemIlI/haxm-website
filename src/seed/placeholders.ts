@@ -126,12 +126,29 @@ const portrait: Art = (w, h) => `<circle cx="${w / 2}" cy="${h * 0.38}" r="${w *
   <path d="M${w * 0.18} ${h} C ${w * 0.2} ${h * 0.66}, ${w * 0.8} ${h * 0.66}, ${w * 0.82} ${h} Z" fill="#1B2026" stroke="${CLOUD}" stroke-opacity="0.14"/>
   <circle cx="${w / 2}" cy="${h * 0.38}" r="${w * 0.22}" fill="none" stroke="${MINT}" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 10"/>`
 
+/**
+ * Where a photo of people goes (the hero): three figures at a desk in front of office windows.
+ * Drawn shapes only, so it is clearly not a real photo.
+ */
+const people: Art = (w, h) => {
+  const person = (cx: number, hy: number, r: number, opacity: number) =>
+    `<g opacity="${opacity}"><circle cx="${cx}" cy="${hy}" r="${r}" fill="${CLOUD}" fill-opacity="0.13" stroke="${CLOUD}" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M${cx - 1.9 * r} ${h} L ${cx - 1.9 * r} ${hy + 2.4 * r} Q ${cx - 1.9 * r} ${hy + 1.45 * r} ${cx - 1.0 * r} ${hy + 1.4 * r} L ${cx + 1.0 * r} ${hy + 1.4 * r} Q ${cx + 1.9 * r} ${hy + 1.45 * r} ${cx + 1.9 * r} ${hy + 2.4 * r} L ${cx + 1.9 * r} ${h} Z" fill="${CLOUD}" fill-opacity="0.1" stroke="${CLOUD}" stroke-opacity="0.35" stroke-width="2"/></g>`
+  const windows = [0, 1, 2, 3]
+    .map((i) => `<rect x="${w * (0.05 + i * 0.235)}" y="${h * 0.06}" width="${w * 0.2}" height="${h * 0.5}" rx="10" fill="${CLOUD}" fill-opacity="0.04" stroke="${CLOUD}" stroke-opacity="0.12"/>`)
+    .join('')
+  const desk = `<rect x="0" y="${h * 0.8}" width="${w}" height="${h * 0.2}" fill="#101316"/><line x1="0" y1="${h * 0.8}" x2="${w}" y2="${h * 0.8}" stroke="${CLOUD}" stroke-opacity="0.16" stroke-width="2"/>`
+  const laptop = `<path d="M${w * 0.36} ${h * 0.8} L ${w * 0.39} ${h * 0.68} L ${w * 0.61} ${h * 0.68} L ${w * 0.64} ${h * 0.8} Z" fill="#1B2026" stroke="${CLOUD}" stroke-opacity="0.2" stroke-width="2"/><circle cx="${w * 0.5}" cy="${h * 0.74}" r="${w * 0.012}" fill="${MINT}"/>`
+  return windows + person(w * 0.22, h * 0.36, w * 0.07, 0.55) + person(w * 0.79, h * 0.34, w * 0.075, 0.55) + person(w * 0.5, h * 0.4, w * 0.1, 1) + desk + laptop
+}
+
 const pickArt = (label: string, variant: number): Art => {
   const l = label.toLowerCase()
   if (/assistant|support/.test(l)) return chat
   if (/automation|workflow/.test(l)) return nodes
   if (/dashboard|report|operations/.test(l)) return chart
   if (/model|call|audio/.test(l)) return wave
+  if (/people/.test(l)) return people
   if (/founder|photo|team/.test(l)) return portrait
   if (/retail|commerce/.test(l)) return blocks
   if (/utilit|water/.test(l)) return rings

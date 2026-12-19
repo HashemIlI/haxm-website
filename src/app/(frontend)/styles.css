@@ -3,8 +3,9 @@
  * Brand values from the brand kit: Graphite #101316, Graphite 2 #1B2026, Cloud #ECEFF2,
  * Mint #2FD3A1, Mint Dark #0E9F72, Muted #8A939E. Readex Pro for text, Reem Kufi for Arabic display titles.
  *
- * Every section sets its own palette with .theme-dark, .theme-light or .theme-accent,
- * chosen per section in the dashboard. Components only use the variables below.
+ * Every section sets its own palette with .theme-dark, .theme-raised, .theme-light or .theme-accent.
+ * The site is dark: "Automatic" alternates .theme-dark and .theme-raised (a slightly lighter Graphite
+ * band); light and mint only appear where an editor picks them. Components only use the variables below.
  * Only the brand colours are used; every other shade is a brand colour with transparency
  * or a mix of two brand colours (color-mix). The one exception is --error.
  *
@@ -49,6 +50,7 @@
  * --lead-bg     the one highlighted tile of a group (e.g. the first "Why us" point)
  */
 .theme-dark,
+.theme-raised,
 .chat,
 .console,
 .site-header,
@@ -71,6 +73,13 @@
   --lead-text: var(--graphite);
   --lead-muted: rgba(16, 19, 22, 0.75);
   --shadow: 0 30px 80px -40px rgba(16, 19, 22, 0.95);
+}
+/* The lighter Graphite band between dark sections: Graphite 2 mixed into Graphite, cards one step lighter. */
+.theme-raised {
+  --bg: color-mix(in srgb, var(--graphite-2) 58%, var(--graphite));
+  --bg-2: color-mix(in srgb, var(--graphite-2) 85%, var(--graphite));
+  --surface: color-mix(in srgb, var(--cloud) 4%, var(--graphite-2));
+  --surface-2: color-mix(in srgb, var(--cloud) 8%, var(--graphite-2));
 }
 .theme-light {
   color-scheme: light;
@@ -307,7 +316,8 @@ p {
   font-style: normal;
   color: var(--accent-ink);
 }
-.theme-dark .hl {
+.theme-dark .hl,
+.theme-raised .hl {
   background: linear-gradient(100deg, var(--mint) 10%, color-mix(in srgb, var(--mint) 55%, var(--cloud)) 90%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -899,6 +909,91 @@ p {
   aspect-ratio: 5 / 4;
   border: 1px solid var(--line-2);
   box-shadow: var(--shadow);
+}
+/*
+ * A photo of people behind the assistant window: the photo fills the visual column, a compact window
+ * overlaps its lower corner on the text side, the small cards sit on the photo, and a thin offset Mint
+ * frame echoes the blueprint lines. Faces stay in the free upper part of the photo.
+ */
+.hero__stage {
+  position: relative;
+  padding-inline-start: 14%;
+  padding-block-end: 56px;
+}
+.hero__photo {
+  position: relative;
+}
+.hero__photo .media {
+  aspect-ratio: 4 / 5;
+  max-height: min(640px, calc(100svh - var(--header-h) - 150px));
+  width: 100%;
+  border-radius: 28px;
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+}
+/* A Graphite fade at the bottom, where the window sits, so both stay readable. */
+.hero__photo .media::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, rgba(16, 19, 22, 0.55));
+  pointer-events: none;
+}
+.hero__photo::before {
+  content: '';
+  position: absolute;
+  inset-block: 18px -18px;
+  inset-inline: 18px -18px;
+  border: 1px solid rgba(47, 211, 161, 0.35);
+  border-radius: 32px;
+  z-index: -1;
+}
+.hero--photo .console {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: min(380px, 68%);
+  padding: 0;
+  /* A smaller window, so the people in the photo stay in view. */
+  zoom: 0.86;
+}
+.hero__cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__cards .float-card--1 {
+  top: 40%;
+  inset-inline-end: -22px;
+  inset-inline-start: auto;
+}
+.hero__cards .float-card--2 {
+  top: 9%;
+  bottom: auto;
+  inset-inline-start: 2%;
+  inset-inline-end: auto;
+}
+@media (max-width: 980px) {
+  .hero__stage {
+    padding: 0;
+    max-width: 560px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .hero__photo .media {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+  .hero__photo::before,
+  .hero__cards {
+    display: none;
+  }
+  .hero--photo .console {
+    position: relative;
+    width: min(420px, 92%);
+    margin: -88px auto 0;
+    zoom: 1;
+  }
 }
 .hero__logo {
   display: grid;
@@ -2273,6 +2368,16 @@ p {
 }
 .theme-accent .cta__bg .flow-lines {
   opacity: 0.3;
+}
+/* On the dark site the call to action is lit from below by a soft Mint glow. */
+.cta.theme-dark .cta__bg::after,
+.cta.theme-raised .cta__bg::after {
+  content: '';
+  position: absolute;
+  inset-inline: 8%;
+  bottom: -55%;
+  height: 100%;
+  background: radial-gradient(closest-side, rgba(47, 211, 161, 0.24), transparent 75%);
 }
 /* A dot grid, like the blueprint frame, fading out towards the edges. */
 .cta__bg::before {

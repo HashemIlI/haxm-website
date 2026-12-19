@@ -1,11 +1,15 @@
 /**
- * Brings a site that was seeded with the first design up to the second one, without
- * touching anything an editor has changed:
- *   - adds the new "Logo strip" and "Numbers" sections, once;
+ * Brings a seeded site up to the current content version, without touching anything an
+ * editor has changed. Each step runs once, for sites below its version:
+ *   version 2 (second design):
+ *   - adds the new "Logo strip" and "Numbers" sections;
  *   - fills new fields only where they are still empty (hero assistant window,
  *     footer columns, announcement bar, extra buttons);
  *   - colours a word in section titles only where the old seeded title is unchanged;
- *   - redraws the temporary placeholder pictures (never real uploads).
+ *   version 3:
+ *   - puts a temporary people photo behind the hero's assistant window, only where the
+ *     hero shows the window and has no picture yet;
+ *   every upgrade redraws the temporary placeholder pictures (never real uploads).
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
  * Site settings > contentVersion has reached CONTENT_VERSION.
  *
@@ -20,6 +24,7 @@ import {
   CONTENT_VERSION,
   ctaSecondary,
   faqButton,
+  heroPhoto,
   heroV2,
   logoStripBlock,
   servicesOutcomeLabel,
@@ -92,6 +97,29 @@ const upgradeSettings = async (payload: Payload) => {
   }
 }
 
+/** Version 3: a temporary people photo for every hero that shows the assistant window without a picture. */
+const addHeroPhoto = async (payload: Payload) => {
+  const ar = await payload.findGlobal({ slug: 'homepage', locale: 'ar', depth: 0 })
+  const en = await payload.findGlobal({ slug: 'homepage', locale: 'en', depth: 0 })
+  const needsPhoto = (b: Row) => b.blockType === 'hero' && empty(b.image) && (empty(b.visual) || b.visual === 'console')
+  const arSections = (ar.sections ?? []) as Row[]
+  if (!arSections.some(needsPhoto)) return false
+  const data = await placeholderPNG(heroPhoto.label, heroPhoto.size)
+  const photo = await payload.create({
+    collection: 'media',
+    locale: 'ar',
+    data: { alt: heroPhoto.alt.ar, isPlaceholder: true },
+    file: { data, mimetype: 'image/png', name: `placeholder-${heroPhoto.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`, size: data.length },
+    depth: 0,
+  })
+  await payload.update({ collection: 'media', id: photo.id, locale: 'en', data: { alt: heroPhoto.alt.en }, depth: 0 })
+  const withPhoto = (sections: Row[]) => sections.map((b) => (needsPhoto(b) ? { ...b, image: photo.id } : b))
+  await payload.updateGlobal({ slug: 'homepage', locale: 'ar', data: { sections: withPhoto(arSections) } as never, depth: 0 })
+  const saved = await payload.findGlobal({ slug: 'homepage', locale: 'ar', depth: 0 })
+  await payload.updateGlobal({ slug: 'homepage', locale: 'en', data: { sections: withIds(saved.sections, withPhoto((en.sections ?? []) as Row[])) } as never, depth: 0 })
+  return true
+}
+
 const redrawPlaceholders = async (payload: Payload) => {
   const res = await payload.find({ collection: 'media', where: { isPlaceholder: { equals: true } }, limit: 100, depth: 0, pagination: false })
   let variant = 0
@@ -125,11 +153,18 @@ const run = async () => {
     process.exit(0)
   }
   payload.logger.info(`Upgrading content from version ${version} to ${CONTENT_VERSION}…`)
-  await upgradeHomepage(payload)
-  await upgradeSettings(payload)
+  if (version < 2) {
+    await upgradeHomepage(payload)
+    await upgradeSettings(payload)
+    payload.logger.info('Version 2: new sections and empty fields filled.')
+  }
+  if (version < 3) {
+    const added = await addHeroPhoto(payload)
+    payload.logger.info(added ? 'Version 3: temporary people photo added to the hero.' : 'Version 3: the hero already has a picture.')
+  }
   const redrawn = await redrawPlaceholders(payload)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
-  payload.logger.info(`Done: new sections and empty fields filled, ${redrawn} placeholder pictures redrawn.`)
+  payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)
   process.exit(0)
 }
 

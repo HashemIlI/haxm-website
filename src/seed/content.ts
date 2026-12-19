@@ -9,6 +9,7 @@ import {
   CONTENT_VERSION,
   ctaSecondary,
   faqButton,
+  heroPhoto,
   heroV2,
   logoStripBlock,
   servicesOutcomeLabel,
@@ -41,6 +42,7 @@ export const content = async (image: ImageFn) => {
     ucOps: await image('Unified operations report', t('تقرير تشغيلي موحد', 'Unified operations report')),
     ucCalls: await image('Call review', t('مراجعة المكالمات الصوتية', 'Call review')),
     founder: await image('Founder photo', t('صورة المؤسس', 'Founder photo'), { width: 1000, height: 1200 }),
+    heroPhoto: await image(heroPhoto.label, heroPhoto.alt, heroPhoto.size),
   }
 
   const services = [
@@ -235,6 +237,7 @@ export const content = async (image: ImageFn) => {
         primary: { label: t('احجز استشارة مجانية', 'Book a free consultation'), href: '#contact' },
         secondary: { label: t('جرّب الديمو', 'Try the live demo'), href: '#demo' },
         visual: heroV2.visual,
+        image: img.heroPhoto,
         showScrollCue: heroV2.showScrollCue,
         console: heroV2.console,
         highlights: [
