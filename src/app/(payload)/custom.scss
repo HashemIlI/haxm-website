@@ -1,0 +1,9 @@
+// HAXM.AI admin accents (brand kit colours)
+:root {
+  --theme-success-500: #2fd3a1;
+}
+html[data-theme='dark'] {
+  --theme-bg: #101316;
+  --theme-elevation-0: #101316;
+  --theme-elevation-50: #1b2026;
+}

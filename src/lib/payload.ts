@@ -1,0 +1,57 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+
+import type { Locale } from './i18n'
+
+export const getPayloadClient = cache(async () => getPayload({ config }))
+
+export const getSettings = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient()
+  return payload.findGlobal({ slug: 'site-settings', locale, depth: 1 })
+})
+
+export const getHomepage = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient()
+  return payload.findGlobal({ slug: 'homepage', locale, depth: 1 })
+})
+
+type ListSlug = 'services' | 'sectors' | 'use-cases' | 'faqs'
+
+export const getList = cache(async <S extends ListSlug>(slug: S, locale: Locale, limit = 0) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: slug,
+    locale,
+    depth: 1,
+    sort: 'order',
+    limit: limit > 0 ? limit : 100,
+    pagination: false,
+    where: { published: { not_equals: false } },
+  })
+  return res.docs
+})
+
+export const getPage = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'pages',
+    locale,
+    depth: 1,
+    limit: 1,
+    where: { and: [{ slug: { equals: slug } }, { published: { not_equals: false } }] },
+  })
+  return res.docs[0] ?? null
+})
+
+export const getFooterPages = cache(async (locale: Locale) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'pages',
+    locale,
+    depth: 0,
+    limit: 10,
+    where: { and: [{ showInFooter: { equals: true } }, { published: { not_equals: false } }] },
+  })
+  return res.docs
+})

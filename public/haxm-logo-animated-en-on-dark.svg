@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -2 67 14" role="img" aria-label="HAXM.AI"><title>HAXM.AI</title><style>
+.hx-xt,.hx-xb,.hx-ll,.hx-lr{animation-duration:4.2s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.hx-xt{animation-name:hx-xt}.hx-xb{animation-name:hx-xb}.hx-ll{animation-name:hx-ll}.hx-lr{animation-name:hx-lr}
+.hx-xc,.hx-dt{transform-box:fill-box;transform-origin:center;animation-duration:4.2s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+.hx-xc{animation-name:hx-xc}.hx-dt{animation-name:hx-dt}
+@keyframes hx-xt{0%{transform:translateY(-6px);opacity:0}14%{transform:translateY(0);opacity:1}88%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes hx-xb{0%{transform:translateY(6px);opacity:0}14%{transform:translateY(0);opacity:1}88%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes hx-xc{0%,14%{transform:scale(0);opacity:1}19%{transform:scale(1.4)}24%{transform:scale(1)}88%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes hx-dt{0%,38%{transform:scale(0);opacity:1}42%{transform:scale(1.6)}46%{transform:scale(1)}88%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes hx-ll{0%,22%{transform:translateX(-4px);opacity:0}36%{transform:translateX(0);opacity:1}88%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@keyframes hx-lr{0%,22%{transform:translateX(4px);opacity:0}36%{transform:translateX(0);opacity:1}88%{transform:translateX(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hx-xt,.hx-xb,.hx-xc,.hx-dt,.hx-ll,.hx-lr{animation:none}}
+</style><g class="hx-ll"><path d="M0 10L2 10L2 6L7 6L7 10L9 10L9 0L7 0L7 4L2 4L2 0L0 0ZM13 10L13 6L18 6L18 10L20 10L20 0L18 0L13 0L11 0L11 10ZM13 4L13 2L18 2L18 4Z" fill="#ECEFF2" fill-rule="evenodd"/></g><g class="hx-lr"><path d="M44 2.64L44 10L46 10L46 0L44 0L43.4 0L40 4.49L36.6 0L36 0L34 0L34 10L36 10L36 2.64L38.7 6.2L41.3 6.2ZM54 10L54 6L59 6L59 10L61 10L61 0L59 0L54 0L52 0L52 10ZM54 4L54 2L59 2L59 4ZM65 10L65 0L63 0L63 10Z" fill="#ECEFF2" fill-rule="evenodd"/></g><path class="hx-dt" d="M48 10L50 10L50 8L48 8Z" fill="#2FD3A1"/><g transform="translate(22 0)"><path class="hx-xt" d="M0 0L3.4 4.59L3.4 3.4L6.6 3.4L6.6 4.59L10 0L7.4 0L5 3.24L2.6 0Z" fill="#2FD3A1"/><path class="hx-xb" d="M0 10L2.6 10L5 6.76L7.4 10L10 10L6.6 5.41L6.6 6.6L3.4 6.6L3.4 5.41Z" fill="#2FD3A1"/><path class="hx-xc" d="M6 4L6 6L4 6L4 4Z" fill="#ECEFF2"/></g></svg>
