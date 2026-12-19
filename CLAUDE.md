@@ -97,12 +97,13 @@ On an error the action sends back what the visitor typed, so the form keeps it, 
 
 ## Production checklist
 
-1. Hosted Postgres (e.g. Neon) → `DATABASE_URL=postgresql://…`.
-2. Image storage: local `media/` uploads don't persist on Vercel. Add `@payloadcms/storage-vercel-blob` (or S3) before going live.
-3. Set `PAYLOAD_SECRET` and `NEXT_PUBLIC_SERVER_URL` in Vercel env vars. A production build refuses a missing secret or the `.env.example` value. `NEXT_PUBLIC_SERVER_URL` is used for canonical links, the sitemap and social previews, so set it to the real domain.
-4. Deploy on Vercel, then run `pnpm seed` once against the production database (or enter content by hand).
+On Vercel the `vercel-build` script runs instead of `build` (`scripts/vercel-build.mjs`): it checks `DATABASE_URL` is Postgres, runs `payload migrate`, seeds only if the site is empty, then `next build`.
+
+1. Database: Vercel project > Storage > Create Database > Neon (Free), connected to the project. It sets `DATABASE_URL`.
+2. Images: a Vercel Blob store connected to the project sets `BLOB_READ_WRITE_TOKEN`; uploads then go to Blob (`@payloadcms/storage-vercel-blob`). Without the token they stay in `./media` (local dev).
+3. Env vars: `PAYLOAD_SECRET` (long random string). `NEXT_PUBLIC_SERVER_URL` once the real domain is known.
+4. Schema changes: after editing collections/globals/blocks, run `DATABASE_URL=postgresql://u:p@localhost/x pnpm migrate:create <name>` (works offline) and commit `src/migrations`.
 5. Fill Site settings: email, WhatsApp number, social links. Replace placeholder images. Review the privacy policy draft.
-6. For Postgres in production, generate migrations (`pnpm payload migrate:create`) instead of relying on dev schema push.
 
 ## Don'ts
 

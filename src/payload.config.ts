@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { LinkFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
@@ -79,8 +80,21 @@ export default buildConfig({
   secret: secret || 'dev-only-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: isPostgres
-    ? postgresAdapter({ pool: { connectionString: databaseURL } })
-    : sqliteAdapter({ client: { url: databaseURL } }),
+    ? postgresAdapter({
+        pool: { connectionString: databaseURL },
+        // Production schema changes go through migrations (src/migrations), run by `pnpm vercel-build`.
+        migrationDir: path.resolve(dirname, 'migrations'),
+      })
+    : // Local dev uses schema push; keep SQLite apart from the Postgres migrations.
+      sqliteAdapter({ client: { url: databaseURL }, migrationDir: path.resolve(dirname, 'migrations-sqlite') }),
   sharp,
-  plugins: [],
+  plugins: [
+    // Uploads go to Vercel Blob when its token is set (Vercel's disk is not kept between requests).
+    // Locally, without the token, uploads stay in ./media.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+    }),
+  ],
 })
