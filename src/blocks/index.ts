@@ -17,7 +17,13 @@ const button = (name: string, label: { en: string; ar: string }): Field => ({
           name: 'href',
           type: 'text',
           validate: validateHref,
-          admin: { width: '50%', description: '#contact, #demo, a page like /about, or a full https:// link' },
+          admin: {
+            width: '50%',
+            description: {
+              en: '#contact, #demo, a page like /about, or a full https:// link',
+              ar: '\u200E#contact\u200F أو \u200E#demo\u200F، أو صفحة مثل \u200E/about\u200F، أو رابط كامل يبدأ بـ \u200Ehttps://',
+            },
+          },
         },
       ],
     },
@@ -31,7 +37,12 @@ const limitField: Field = {
   type: 'number',
   defaultValue: 0,
   min: 0,
-  admin: { description: '0 shows all published items, sorted by their order.' },
+  admin: {
+    description: {
+      en: '0 shows all published items, sorted by their order.',
+      ar: '0 يعرض كل العناصر المنشورة مرتبة حسب ترتيبها.',
+    },
+  },
 }
 
 export const HeroBlock: Block = {
@@ -49,7 +60,7 @@ export const HeroBlock: Block = {
       name: 'highlights',
       type: 'array',
       maxRows: 4,
-      admin: { description: 'Short facts under the buttons, e.g. "Arabic-first".' },
+      admin: { description: { en: 'Short facts under the buttons, e.g. "Arabic-first".', ar: 'معلومات قصيرة تحت الأزرار، مثل: العربية أولًا.' } },
       fields: [{ name: 'text', type: 'text', localized: true, required: true }],
     },
     {
@@ -70,7 +81,7 @@ export const HeroBlock: Block = {
       relationTo: 'media',
       admin: {
         condition: (_, sibling) => sibling?.visual === 'image',
-        description: 'e.g. a real product screenshot or a team photo.',
+        description: { en: 'e.g. a real product screenshot or a team photo.', ar: 'مثل لقطة شاشة حقيقية من منتج أو صورة للفريق.' },
       },
     },
     {
@@ -79,11 +90,19 @@ export const HeroBlock: Block = {
       label: { en: 'Assistant window', ar: 'نافذة المساعد' },
       admin: {
         condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console',
-        description: 'The illustrated chat beside the headline. Every word here is yours to change.',
+        description: {
+          en: 'The illustrated chat beside the headline. Every word here is yours to change.',
+          ar: 'المحادثة المرسومة بجانب العنوان. كل كلمة فيها قابلة للتعديل.',
+        },
       },
       fields: [
         { name: 'title', type: 'text', localized: true },
-        { name: 'status', type: 'text', localized: true, admin: { description: 'Small label in the top corner, e.g. "Online".' } },
+        {
+          name: 'status',
+          type: 'text',
+          localized: true,
+          admin: { description: { en: 'Small label in the top corner, e.g. "Online".', ar: 'نص صغير في أعلى النافذة، مثل: متصل.' } },
+        },
         { name: 'question', type: 'text', localized: true },
         { name: 'answer', type: 'textarea', localized: true },
         { name: 'source', type: 'text', localized: true },
@@ -97,10 +116,10 @@ export const HeroBlock: Block = {
           name: 'sideCards',
           type: 'array',
           maxRows: 2,
-          admin: { description: 'Small cards floating around the window.' },
+          admin: { description: { en: 'Small cards floating around the window.', ar: 'بطاقات صغيرة تطفو حول النافذة.' } },
           fields: [
-            { name: 'label', type: 'text', localized: true, required: true },
-            { name: 'value', type: 'text', localized: true, required: true },
+            { name: 'label', type: 'text', localized: true, required: true, label: { en: 'Small text', ar: 'النص الصغير' } },
+            { name: 'value', type: 'text', localized: true, required: true, label: { en: 'Main text', ar: 'النص الرئيسي' } },
           ],
         },
       ],
@@ -111,7 +130,7 @@ export const HeroBlock: Block = {
       name: 'showScrollCue',
       type: 'checkbox',
       defaultValue: true,
-      admin: { description: 'A small arrow at the bottom that invites visitors to scroll.' },
+      admin: { description: { en: 'A small arrow at the bottom that invites visitors to scroll.', ar: 'سهم صغير في الأسفل يدعو الزائر للتمرير.' } },
     },
   ],
 }
@@ -125,6 +144,8 @@ export const ProblemBlock: Block = {
     {
       name: 'items',
       type: 'array',
+      label: { en: 'Problems', ar: 'المشكلات' },
+      labels: { singular: { en: 'Problem', ar: 'مشكلة' }, plural: { en: 'Problems', ar: 'المشكلات' } },
       minRows: 1,
       maxRows: 6,
       fields: [
@@ -152,7 +173,12 @@ export const ServicesBlock: Block = {
         { label: { en: 'Cards', ar: 'بطاقات' }, value: 'cards' },
       ],
     },
-    { name: 'outcomeLabel', type: 'text', localized: true, admin: { description: 'e.g. "What you get".' } },
+    {
+      name: 'outcomeLabel',
+      type: 'text',
+      localized: true,
+      admin: { description: { en: 'e.g. "What you get". Empty uses the interface text.', ar: 'مثل: ما الذي تحصل عليه. إذا تُرك فارغًا يُستخدم نص الواجهة.' } },
+    },
   ],
 }
 
@@ -166,25 +192,47 @@ export const LiveDemoBlock: Block = {
       name: 'companyName',
       type: 'text',
       localized: true,
-      admin: { description: 'The fictional company the demo answers for.' },
+      admin: { description: { en: 'The fictional company the demo answers for.', ar: 'الشركة الخيالية التي يجيب الديمو باسمها.' } },
     },
     { name: 'disclaimer', type: 'text', localized: true },
     { name: 'inputPlaceholder', type: 'text', localized: true },
     { name: 'greeting', type: 'textarea', localized: true },
-    { name: 'fallbackAnswer', type: 'textarea', localized: true, admin: { description: 'Used when no question matches.' } },
+    {
+      name: 'fallbackAnswer',
+      type: 'textarea',
+      localized: true,
+      admin: { description: { en: 'Used when no question matches.', ar: 'يظهر عندما لا يطابق السؤال أي إجابة.' } },
+    },
     {
       name: 'knowledge',
       type: 'array',
-      labels: { singular: 'Answer', plural: 'Answers' },
       admin: {
-        description:
-          'Scripted answers. The demo matches the visitor’s words against the keywords and shows the answer with its source. Swap for a real API later.',
+        description: {
+          en: 'Scripted answers. The demo matches the visitor’s words against the keywords and shows the answer with its source. Swap for a real API later.',
+          ar: 'إجابات مكتوبة مسبقًا. يطابق الديمو كلمات الزائر مع الكلمات المفتاحية ويعرض الإجابة مع مصدرها. يمكن ربطه لاحقًا بمساعد حقيقي.',
+        },
       },
       fields: [
-        { name: 'question', type: 'text', localized: true, required: true, admin: { description: 'Shown as a suggestion chip.' } },
-        { name: 'keywords', type: 'text', localized: true, admin: { description: 'Comma separated words that trigger this answer.' } },
+        {
+          name: 'question',
+          type: 'text',
+          localized: true,
+          required: true,
+          admin: { description: { en: 'Shown as a suggestion chip.', ar: 'يظهر كاقتراح يضغط عليه الزائر.' } },
+        },
+        {
+          name: 'keywords',
+          type: 'text',
+          localized: true,
+          admin: { description: { en: 'Comma separated words that trigger this answer.', ar: 'كلمات تفصل بينها فواصل، تُظهر هذه الإجابة.' } },
+        },
         { name: 'answer', type: 'textarea', localized: true, required: true },
-        { name: 'source', type: 'text', localized: true, admin: { description: 'e.g. Returns policy, page 2' } },
+        {
+          name: 'source',
+          type: 'text',
+          localized: true,
+          admin: { description: { en: 'e.g. Returns policy, page 2', ar: 'مثل: سياسة الاسترجاع، صفحة 2' } },
+        },
       ],
     },
   ],
@@ -205,7 +253,12 @@ export const HowWeWorkBlock: Block = {
         iconField,
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'description', type: 'textarea', localized: true },
-        { name: 'duration', type: 'text', localized: true, admin: { description: 'Optional, e.g. "Week 1".' } },
+        {
+          name: 'duration',
+          type: 'text',
+          localized: true,
+          admin: { description: { en: 'Optional, e.g. "Week 1".', ar: 'اختياري، مثل: الأسبوع الأول.' } },
+        },
       ],
     },
   ],
@@ -276,10 +329,20 @@ export const WhyUsBlock: Block = {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Optional, e.g. the founder photo.' },
+      admin: { description: { en: 'Optional, e.g. the founder photo.', ar: 'اختيارية، مثل صورة المؤسس.' } },
     },
-    { name: 'imageCaption', type: 'text', localized: true, admin: { description: 'e.g. the founder’s name and role.' } },
-    { name: 'quote', type: 'textarea', localized: true, admin: { description: 'Optional short quote shown in a highlighted tile.' } },
+    {
+      name: 'imageCaption',
+      type: 'text',
+      localized: true,
+      admin: { description: { en: 'e.g. the founder’s name and role.', ar: 'مثل اسم المؤسس ومنصبه.' } },
+    },
+    {
+      name: 'quote',
+      type: 'textarea',
+      localized: true,
+      admin: { description: { en: 'Optional short quote shown in a highlighted tile.', ar: 'اقتباس قصير اختياري يظهر في مربع مميز.' } },
+    },
   ],
 }
 
@@ -321,7 +384,9 @@ export const CTABlock: Block = {
       name: 'showWhatsApp',
       type: 'checkbox',
       defaultValue: true,
-      admin: { description: 'Adds a WhatsApp button using the number in Site settings.' },
+      admin: {
+        description: { en: 'Adds a WhatsApp button using the number in Site settings.', ar: 'يضيف زر واتساب بالرقم المحفوظ في إعدادات الموقع.' },
+      },
     },
     { name: 'whatsAppLabel', type: 'text', localized: true },
   ],
@@ -336,7 +401,12 @@ export const ContactBlock: Block = {
     {
       name: 'infoLabels',
       type: 'group',
-      admin: { description: 'Labels beside your email, WhatsApp and location (set in Site settings > Contact).' },
+      admin: {
+        description: {
+          en: 'Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.',
+          ar: 'العناوين بجانب بريدك وواتساب والمكان (تُضبط في إعدادات الموقع > التواصل). إذا تُركت فارغة تُستخدم نصوص الواجهة.',
+        },
+      },
       fields: [
         {
           type: 'row',
@@ -351,6 +421,12 @@ export const ContactBlock: Block = {
     {
       name: 'labels',
       type: 'group',
+      admin: {
+        description: {
+          en: 'The form’s field names, button and messages. Empty uses the interface texts.',
+          ar: 'أسماء حقول النموذج والزر والرسائل. إذا تُركت فارغة تُستخدم نصوص الواجهة.',
+        },
+      },
       fields: [
         {
           type: 'row',
@@ -386,7 +462,18 @@ const linkFields: Field[] = [
     type: 'row',
     fields: [
       { name: 'label', type: 'text', localized: true, admin: { width: '50%' } },
-      { name: 'href', type: 'text', validate: validateHref, admin: { width: '50%', description: '#contact, /about or https://…' } },
+      {
+        name: 'href',
+        type: 'text',
+        validate: validateHref,
+        admin: {
+          width: '50%',
+          description: {
+            en: '#contact, /about or https://…. With no text, the link reads “Learn more”.',
+            ar: '\u200E#contact\u200F أو \u200E/about\u200F أو \u200Ehttps://…\u200F. بدون نص يظهر الرابط باسم «اعرف أكثر».',
+          },
+        },
+      },
     ],
   },
 ]
@@ -402,19 +489,37 @@ export const StatsBlock: Block = {
     {
       name: 'items',
       type: 'array',
+      label: { en: 'Numbers', ar: 'الأرقام' },
+      labels: { singular: { en: 'Number', ar: 'رقم' }, plural: { en: 'Numbers', ar: 'الأرقام' } },
       minRows: 1,
       maxRows: 6,
-      admin: { description: 'Use only true numbers. A plain number counts up when it scrolls into view.' },
+      admin: {
+        description: {
+          en: 'Use only true numbers. A plain number counts up when it scrolls into view.',
+          ar: 'استخدم أرقامًا حقيقية فقط. الرقم البسيط يعدّ تصاعديًا عند ظهوره.',
+        },
+      },
       fields: [
         {
           type: 'row',
           fields: [
             { name: 'prefix', type: 'text', localized: true, admin: { width: '20%' } },
-            { name: 'value', type: 'text', required: true, admin: { width: '30%', description: 'e.g. 30 or 24/7' } },
-            { name: 'suffix', type: 'text', localized: true, admin: { width: '20%', description: 'e.g. min' } },
+            {
+              name: 'value',
+              type: 'text',
+              required: true,
+              label: { en: 'Number', ar: 'الرقم' },
+              admin: { width: '30%', description: { en: 'e.g. 30 or 24/7', ar: 'مثل 30 أو 24/7' } },
+            },
+            {
+              name: 'suffix',
+              type: 'text',
+              localized: true,
+              admin: { width: '20%', description: { en: 'e.g. min', ar: 'مثل: دقيقة' } },
+            },
           ],
         },
-        { name: 'label', type: 'text', localized: true, required: true },
+        { name: 'label', type: 'text', localized: true, required: true, label: { en: 'Caption', ar: 'الوصف' } },
       ],
     },
   ],
@@ -426,12 +531,29 @@ export const LogoStripBlock: Block = {
   labels: { singular: { en: 'Logo strip', ar: 'شريط الشعارات' }, plural: { en: 'Logo strip', ar: 'شريط الشعارات' } },
   fields: [
     anchorRow('logos'),
-    { name: 'title', type: 'text', localized: true, admin: { description: 'e.g. "Tools we build with" or, once you have them, "Trusted by".' } },
+    {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      admin: {
+        description: {
+          en: 'e.g. "Tools we build with" or, once you have them, "Trusted by".',
+          ar: 'مثل: التقنيات التي نبني بها، أو لاحقًا عندما يكون لديك عملاء: يثق بنا.',
+        },
+      },
+    },
     {
       name: 'items',
       type: 'array',
+      label: { en: 'Logos', ar: 'الشعارات' },
+      labels: { singular: { en: 'Logo', ar: 'شعار' }, plural: { en: 'Logos', ar: 'الشعارات' } },
       minRows: 1,
-      admin: { description: 'A logo picture, or just a name. Add real client logos only with their permission.' },
+      admin: {
+        description: {
+          en: 'A logo picture, or just a name. Add real client logos only with their permission.',
+          ar: 'صورة شعار أو اسم فقط. لا تضف شعارات عملاء حقيقيين إلا بإذنهم.',
+        },
+      },
       fields: [
         {
           type: 'row',
@@ -442,7 +564,12 @@ export const LogoStripBlock: Block = {
         },
       ],
     },
-    { name: 'scroll', type: 'checkbox', defaultValue: true, admin: { description: 'Slide the logos slowly. Untick to show them still.' } },
+    {
+      name: 'scroll',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: { en: 'Slide the logos slowly. Untick to show them still.', ar: 'تتحرك الشعارات ببطء. أزل العلامة لعرضها ثابتة.' } },
+    },
   ],
 }
 
@@ -477,12 +604,19 @@ export const FeatureGridBlock: Block = {
     {
       name: 'items',
       type: 'array',
+      label: { en: 'Cards', ar: 'البطاقات' },
+      labels: { singular: { en: 'Card', ar: 'بطاقة' }, plural: { en: 'Cards', ar: 'البطاقات' } },
       minRows: 1,
       fields: [
         iconField,
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'description', type: 'textarea', localized: true },
-        { name: 'image', type: 'upload', relationTo: 'media' },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: { en: 'Optional. Shown instead of the icon.', ar: 'اختيارية. تظهر بدل الأيقونة.' } },
+        },
         { name: 'link', type: 'group', fields: linkFields },
       ],
     },
@@ -524,8 +658,10 @@ export const TestimonialsBlock: Block = {
     {
       name: 'items',
       type: 'array',
+      label: { en: 'Quotes', ar: 'الاقتباسات' },
+      labels: { singular: { en: 'Quote', ar: 'اقتباس' }, plural: { en: 'Quotes', ar: 'الاقتباسات' } },
       minRows: 1,
-      admin: { description: 'Real quotes only, with the client’s permission.' },
+      admin: { description: { en: 'Real quotes only, with the client’s permission.', ar: 'اقتباسات حقيقية فقط، وبإذن العميل.' } },
       fields: [
         { name: 'quote', type: 'textarea', localized: true, required: true },
         {

@@ -42,7 +42,7 @@ export const Services = async ({ block, locale, t, theme, index }: { block: Serv
         {block.layout === 'cards' ? (
           <div className="card-grid card-grid--2">
             {services.map((s) => (
-              <article key={s.id} className="card reveal">
+              <article key={s.id} className={`card reveal ${s.size === 'wide' ? 'card--wide' : ''}`}>
                 <Detail s={s} outcomeLabel={outcomeLabel} placeholder={t.placeholderBadge} />
               </article>
             ))}

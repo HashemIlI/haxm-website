@@ -8,7 +8,10 @@ export const Homepage: GlobalConfig = {
   label: { en: 'Homepage', ar: 'الصفحة الرئيسية' },
   admin: {
     group: { en: 'Site', ar: 'الموقع' },
-    description: 'Drag sections to reorder them, tick "Hide this section" to hide one, and edit every text in Arabic and English (switch language at the top).',
+    description: {
+      en: 'Drag sections to reorder them, tick "Hide this section" to hide one, and edit every text in Arabic and English (switch language at the top).',
+      ar: 'اسحب الأقسام لتغيير ترتيبها، وضع علامة على «إخفاء هذا القسم» لإخفاء أحدها، وعدّل كل نص بالعربية والإنجليزية (بدّل اللغة من الأعلى).',
+    },
   },
   access: { read: anyone },
   fields: [

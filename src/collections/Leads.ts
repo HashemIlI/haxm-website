@@ -36,7 +36,7 @@ export const Leads: CollectionConfig = {
         { name: 'phone', type: 'text', admin: { width: '50%' } },
       ],
     },
-    { name: 'service', type: 'text', admin: { description: 'What they are interested in.' } },
+    { name: 'service', type: 'text', admin: { description: { en: 'What they are interested in.', ar: 'ما يهتم به العميل.' } } },
     { name: 'message', type: 'textarea', required: true },
     {
       name: 'status',
@@ -51,6 +51,6 @@ export const Leads: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'locale', type: 'text', admin: { position: 'sidebar', readOnly: true } },
-    { name: 'notes', type: 'textarea', admin: { description: 'Private notes for your team.' } },
+    { name: 'notes', type: 'textarea', admin: { description: { en: 'Private notes for your team.', ar: 'ملاحظات خاصة بفريقك.' } } },
   ],
 }

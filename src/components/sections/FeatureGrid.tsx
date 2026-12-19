@@ -27,9 +27,9 @@ export const FeatureGrid = ({ block, locale, t, theme, index }: { block: Feature
               )}
               <h3>{item.title}</h3>
               {item.description ? <p>{item.description}</p> : null}
-              {item.link?.label ? (
+              {item.link?.href ? (
                 <SmartLink href={item.link.href} locale={locale} className="text-link">
-                  {item.link.label}
+                  {item.link.label || t.learnMore}
                   <ArrowRight size={16} className="flip-rtl" aria-hidden="true" />
                 </SmartLink>
               ) : null}

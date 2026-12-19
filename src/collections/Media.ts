@@ -13,13 +13,24 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
       localized: true,
-      admin: { description: 'Describe the image for screen readers, in both languages.' },
+      admin: {
+        description: {
+          en: 'Describe the image for screen readers, in both languages.',
+          ar: 'صف الصورة لقارئات الشاشة، باللغتين.',
+        },
+      },
     },
     {
       name: 'isPlaceholder',
       type: 'checkbox',
       defaultValue: false,
-      admin: { position: 'sidebar', description: 'Ticked for the temporary images. Replace them with real ones.' },
+      admin: {
+        position: 'sidebar',
+        description: {
+          en: 'Ticked for the temporary images. Replace them with real ones.',
+          ar: 'محددة للصور المؤقتة. استبدلها بصور حقيقية.',
+        },
+      },
     },
   ],
   upload: {

@@ -54,9 +54,7 @@ const ar = {
   locationLabel: 'المكان',
   contactColumn: 'تواصل',
   pagesColumn: 'الشركة',
-  builtOn: 'مبني على',
   outcome: 'النتيجة',
-  step: 'الخطوة',
   sources: 'ملفات الشركة',
 }
 
@@ -102,9 +100,7 @@ const en: UiStrings = {
   locationLabel: 'Location',
   contactColumn: 'Contact',
   pagesColumn: 'Company',
-  builtOn: 'Built on',
   outcome: 'Outcome',
-  step: 'Step',
   sources: 'Company files',
 }
 

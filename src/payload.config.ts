@@ -18,6 +18,7 @@ import { Sectors } from './collections/Sectors'
 import { Services } from './collections/Services'
 import { UseCases } from './collections/UseCases'
 import { Users } from './collections/Users'
+import { adminLabels } from './fields/adminLabels'
 import { Homepage } from './globals/Homepage'
 import { SiteSettings } from './globals/SiteSettings'
 import { revalidateSite } from './lib/revalidate'
@@ -111,5 +112,7 @@ export default buildConfig({
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
+    // Arabic and English names for every field that sets no label of its own.
+    adminLabels,
   ],
 })

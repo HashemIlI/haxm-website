@@ -1608,6 +1608,29 @@ p {
   padding-inline-start: 14px;
   border-inline-start: 2px solid var(--accent);
 }
+/* In the cards layout a card is narrow: text in one column. A wide card takes the full row and
+   puts the picture beside the text. */
+.card .service__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.card .service__outcome,
+.card .service__proof {
+  grid-column: 1;
+  grid-row: auto;
+}
+.card .service__outcome {
+  margin-top: 12px;
+}
+.card-grid > .card--wide {
+  grid-column: 1 / -1;
+}
+@media (min-width: 901px) {
+  .card--wide .service {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+  }
+}
 @media (max-width: 760px) {
   .service__body {
     grid-template-columns: 1fr;

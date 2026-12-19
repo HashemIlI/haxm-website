@@ -45,10 +45,10 @@ export const anchorRow = (anchor: string): Field => ({
   ],
 })
 
-/** How to colour words in a title. Shown under every title field. */
+/** How to highlight words in a title. Shown under every title field. */
 export const highlightHelp = {
-  en: 'Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".',
-  ar: 'ضع [أقواسًا مربعة] حول الكلمات لتلوينها بالأخضر، مثل: ذكاء [مصمَّم] للأعمال',
+  en: 'Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".',
+  ar: 'ضع [أقواسًا مربعة] حول الكلمات لإبرازها باللون النعناعي، مثل: ذكاء [مصمَّم] للأعمال',
 }
 
 /**
@@ -57,7 +57,7 @@ export const highlightHelp = {
  */
 export const sectionHeader = (defaults: { anchor: string }): Field[] => [
   anchorRow(defaults.anchor),
-  { name: 'eyebrow', type: 'text', localized: true, admin: { description: 'Small label above the title.' } },
+  { name: 'eyebrow', type: 'text', localized: true, admin: { description: { en: 'Small label above the title.', ar: 'نص صغير فوق العنوان.' } } },
   { name: 'title', type: 'text', localized: true, required: true, admin: { description: highlightHelp } },
   { name: 'intro', type: 'textarea', localized: true },
 ]
@@ -66,12 +66,12 @@ export const orderField: Field = {
   name: 'order',
   type: 'number',
   defaultValue: 0,
-  admin: { position: 'sidebar', description: 'Lower numbers show first.' },
+  admin: { position: 'sidebar', description: { en: 'Lower numbers show first.', ar: 'الأرقام الأصغر تظهر أولًا.' } },
 }
 
 export const publishedField: Field = {
   name: 'published',
   type: 'checkbox',
   defaultValue: true,
-  admin: { position: 'sidebar', description: 'Untick to hide it from the site.' },
+  admin: { position: 'sidebar', description: { en: 'Untick to hide it from the site.', ar: 'أزل العلامة لإخفائه من الموقع.' } },
 }

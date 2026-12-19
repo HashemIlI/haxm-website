@@ -151,7 +151,7 @@ export interface Service {
    */
   outcome?: string | null;
   /**
-   * A project that shows you have built this, e.g. SupportFlow AI.
+   * A project that shows you have built this, e.g. "Built on our work on SupportFlow AI".
    */
   proof?: string | null;
   icon?:
@@ -183,6 +183,9 @@ export interface Service {
       )
     | null;
   image?: (number | null) | Media;
+  /**
+   * For the Cards layout of the Services section: a wide card takes the full row.
+   */
   size?: ('normal' | 'wide') | null;
   /**
    * Lower numbers show first.
@@ -336,7 +339,7 @@ export interface Faq {
   createdAt: string;
 }
 /**
- * Extra pages such as About and Privacy. Each page lives at /ar/<slug> and /en/<slug>.
+ * Extra pages such as About and Privacy. A page with the address "about" opens at /ar/about and /en/about.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -397,6 +400,9 @@ export interface Page {
    * Hide the page title, e.g. when the page starts with a Hero section.
    */
   hideTitle?: boolean | null;
+  /**
+   * Listed in the footer when "List pages in the footer" is on in Site settings.
+   */
   showInFooter?: boolean | null;
   seo?: {
     metaTitle?: string | null;
@@ -426,7 +432,7 @@ export interface HeroBlock {
   hidden?: boolean | null;
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   headline: string;
   subheadline?: string | null;
@@ -551,7 +557,7 @@ export interface ProblemBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -610,7 +616,7 @@ export interface StatsBlock {
   hidden?: boolean | null;
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title?: string | null;
   /**
@@ -654,7 +660,7 @@ export interface ServicesBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -664,7 +670,7 @@ export interface ServicesBlock {
   limit?: number | null;
   layout?: ('tabs' | 'cards') | null;
   /**
-   * e.g. "What you get".
+   * e.g. "What you get". Empty uses the interface text.
    */
   outcomeLabel?: string | null;
   id?: string | null;
@@ -690,7 +696,7 @@ export interface LiveDemoBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -749,7 +755,7 @@ export interface HowWeWorkBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -815,7 +821,7 @@ export interface SectorsBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -847,7 +853,7 @@ export interface UseCasesBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -882,7 +888,7 @@ export interface WhyUsBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -928,7 +934,7 @@ export interface TrustBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -990,7 +996,7 @@ export interface FeatureGridBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -1028,11 +1034,14 @@ export interface FeatureGridBlock {
           | null;
         title: string;
         description?: string | null;
+        /**
+         * Optional. Shown instead of the icon.
+         */
         image?: (number | null) | Media;
         link?: {
           label?: string | null;
           /**
-           * #contact, /about or https://…
+           * #contact, /about or https://…. With no text, the link reads “Learn more”.
            */
           href?: string | null;
         };
@@ -1062,7 +1071,7 @@ export interface ImageTextBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -1119,7 +1128,7 @@ export interface TestimonialsBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -1156,7 +1165,7 @@ export interface RichTextBlock {
   hidden?: boolean | null;
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title?: string | null;
   body?: {
@@ -1197,7 +1206,7 @@ export interface FAQBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -1235,7 +1244,7 @@ export interface CTABlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
@@ -1281,18 +1290,21 @@ export interface ContactBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to colour them mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
    */
   title: string;
   intro?: string | null;
   /**
-   * Labels beside your email, WhatsApp and location (set in Site settings > Contact).
+   * Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.
    */
   infoLabels?: {
     email?: string | null;
     whatsapp?: string | null;
     location?: string | null;
   };
+  /**
+   * The form’s field names, button and messages. Empty uses the interface texts.
+   */
   labels?: {
     name?: string | null;
     company?: string | null;
@@ -2181,7 +2193,13 @@ export interface Homepage {
  */
 export interface SiteSetting {
   id: number;
+  /**
+   * Used after page titles in the browser tab, in shared links and in the copyright line.
+   */
   siteName?: string | null;
+  /**
+   * Shown large at the end of the footer, as a sign-off.
+   */
   tagline?: string | null;
   /**
    * Leave empty to use the official brand-kit logo (English logo on English pages, Arabic logo on Arabic pages).
@@ -2258,7 +2276,13 @@ export interface SiteSetting {
    * Also list the pages marked "Show in footer" (About, Privacy…).
    */
   showPagesInFooter?: boolean | null;
+  /**
+   * Empty uses the interface text.
+   */
   pagesColumnTitle?: string | null;
+  /**
+   * Empty uses the interface text.
+   */
   contactColumnTitle?: string | null;
   /**
    * Small links on the last line, e.g. Privacy, Terms.
@@ -2280,7 +2304,7 @@ export interface SiteSetting {
   metaTitle?: string | null;
   metaDescription?: string | null;
   /**
-   * Leave empty to use the brand-kit og-image.png.
+   * Shown when a link to the site is shared. Leave empty to use the brand-kit og-image.png.
    */
   ogImage?: (number | null) | Media;
   uiTexts?: {
@@ -2323,9 +2347,7 @@ export interface SiteSetting {
     locationLabel?: string | null;
     contactColumn?: string | null;
     pagesColumn?: string | null;
-    builtOn?: string | null;
     outcome?: string | null;
-    step?: string | null;
     sources?: string | null;
   };
   /**
@@ -2484,9 +2506,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         locationLabel?: T;
         contactColumn?: T;
         pagesColumn?: T;
-        builtOn?: T;
         outcome?: T;
-        step?: T;
         sources?: T;
       };
   contentVersion?: T;
