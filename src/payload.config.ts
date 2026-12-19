@@ -1,6 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { LinkFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
 import path from 'path'
@@ -27,8 +27,10 @@ const dirname = path.dirname(filename)
 const databaseURL = process.env.DATABASE_URL || 'file:./haxm.db'
 const isPostgres = /^postgres(ql)?:\/\//.test(databaseURL)
 
-if (!process.env.PAYLOAD_SECRET && process.env.NODE_ENV === 'production') {
-  throw new Error('PAYLOAD_SECRET is missing. Copy .env.example to .env and set it.')
+// The secret signs admin logins. In production it must be set, and not left at the .env.example value.
+const secret = process.env.PAYLOAD_SECRET
+if (process.env.NODE_ENV === 'production' && (!secret || secret === 'change-me-to-a-long-random-string')) {
+  throw new Error('PAYLOAD_SECRET is missing or still the .env.example value. Set it to a long random string (openssl rand -hex 32).')
 }
 
 export default buildConfig({
@@ -69,8 +71,12 @@ export default buildConfig({
     ...g,
     hooks: { ...g.hooks, afterChange: [...(g.hooks?.afterChange ?? []), revalidateSite] },
   })),
-  editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || 'dev-only-secret-change-me',
+  editor: lexicalEditor({
+    // Internal links may only point at pages, the only documents with their own URL (/ar/<slug>).
+    features: ({ defaultFeatures }) =>
+      defaultFeatures.map((feature) => (feature.key === 'link' ? LinkFeature({ enabledCollections: ['pages'] }) : feature)),
+  }),
+  secret: secret || 'dev-only-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: isPostgres
     ? postgresAdapter({ pool: { connectionString: databaseURL } })

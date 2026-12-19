@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { anyone } from '../access'
 import { publishedField } from '../fields/sectionHeader'
+import { formatSlug, validateSlug } from '../fields/validate'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -21,7 +22,12 @@ export const Pages: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
-      admin: { position: 'sidebar', description: 'English, lowercase, dashes. e.g. about, privacy' },
+      validate: validateSlug,
+      hooks: { beforeValidate: [formatSlug] },
+      admin: {
+        position: 'sidebar',
+        description: { en: 'English, lowercase, dashes. e.g. about, privacy', ar: 'بالإنجليزية وحروف صغيرة وشرطات، مثل about أو privacy' },
+      },
     },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
     { name: 'content', type: 'richText', localized: true },

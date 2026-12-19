@@ -1,6 +1,8 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone } from '../access'
+import { validateHref, validateWebUrl, validateWhatsApp } from '../fields/validate'
+import { socialPlatforms } from '../lib/social'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -12,7 +14,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'tabs',
       tabs: [
         {
-          label: 'Brand',
+          label: { en: 'Brand', ar: 'الهوية' },
           fields: [
             { name: 'siteName', type: 'text', localized: true, defaultValue: 'HAXM.AI' },
             { name: 'tagline', type: 'text', localized: true },
@@ -28,7 +30,7 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
-          label: 'Navigation',
+          label: { en: 'Navigation', ar: 'القائمة' },
           fields: [
             {
               name: 'navLinks',
@@ -40,7 +42,13 @@ export const SiteSettings: GlobalConfig = {
                   type: 'row',
                   fields: [
                     { name: 'label', type: 'text', localized: true, required: true, admin: { width: '50%' } },
-                    { name: 'href', type: 'text', required: true, admin: { width: '50%', description: '#services or /about' } },
+                    {
+                      name: 'href',
+                      type: 'text',
+                      required: true,
+                      validate: validateHref,
+                      admin: { width: '50%', description: '#services or /about' },
+                    },
                   ],
                 },
               ],
@@ -53,7 +61,7 @@ export const SiteSettings: GlobalConfig = {
                   type: 'row',
                   fields: [
                     { name: 'label', type: 'text', localized: true, admin: { width: '50%' } },
-                    { name: 'href', type: 'text', admin: { width: '50%' } },
+                    { name: 'href', type: 'text', validate: validateHref, admin: { width: '50%', description: '#contact or /about' } },
                   ],
                 },
               ],
@@ -61,12 +69,13 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
-          label: 'Contact',
+          label: { en: 'Contact', ar: 'التواصل' },
           fields: [
             { name: 'email', type: 'email' },
             {
               name: 'whatsappNumber',
               type: 'text',
+              validate: validateWhatsApp,
               admin: { description: 'International format, digits only, e.g. 9665XXXXXXXX. Leave empty to hide WhatsApp.' },
             },
             { name: 'whatsappMessage', type: 'text', localized: true, admin: { description: 'Prefilled message.' } },
@@ -83,10 +92,10 @@ export const SiteSettings: GlobalConfig = {
                       name: 'platform',
                       type: 'select',
                       required: true,
-                      options: ['linkedin', 'x', 'github', 'instagram', 'youtube', 'facebook'].map((v) => ({ label: v, value: v })),
+                      options: Object.entries(socialPlatforms).map(([value, label]) => ({ label, value })),
                       admin: { width: '30%' },
                     },
-                    { name: 'url', type: 'text', required: true, admin: { width: '70%' } },
+                    { name: 'url', type: 'text', required: true, validate: validateWebUrl, admin: { width: '70%' } },
                   ],
                 },
               ],
@@ -94,14 +103,14 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
-          label: 'Footer',
+          label: { en: 'Footer', ar: 'التذييل' },
           fields: [
             { name: 'footerText', type: 'textarea', localized: true },
             { name: 'copyright', type: 'text', localized: true, admin: { description: 'The year is added automatically.' } },
           ],
         },
         {
-          label: 'SEO',
+          label: { en: 'SEO', ar: 'محركات البحث' },
           fields: [
             { name: 'metaTitle', type: 'text', localized: true },
             { name: 'metaDescription', type: 'textarea', localized: true },

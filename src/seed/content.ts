@@ -193,9 +193,8 @@ export const content = async (image: ImageFn) => {
       { label: t('الأسئلة', 'FAQ'), href: '#faq' },
     ],
     headerCta: { label: t('احجز استشارة', 'Book a consultation'), href: '#contact' },
-    // Fill these from the dashboard: Site settings > Contact
-    email: null,
-    whatsappNumber: null,
+    // Email, WhatsApp number and social links are filled in the dashboard (Site settings > Contact).
+    // They are left out here so `pnpm seed:force` never wipes them.
     whatsappMessage: t('مرحبًا، أريد أن أعرف أكثر عن حلول هاكزم.', 'Hi, I’d like to know more about HAXM.AI.'),
     showFloatingWhatsApp: true,
     location: t('الرياض، المملكة العربية السعودية · القاهرة، مصر', 'Riyadh, Saudi Arabia · Cairo, Egypt'),

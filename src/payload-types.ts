@@ -765,6 +765,9 @@ export interface Homepage {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
+  /**
+   * Used in links like /ar#services. English letters, numbers and dashes only.
+   */
   anchorId?: string | null;
   hidden?: boolean | null;
   eyebrow?: string | null;
@@ -811,7 +814,7 @@ export interface HeroBlock {
  */
 export interface ProblemBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -866,7 +869,7 @@ export interface ProblemBlock {
  */
 export interface ServicesBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -890,7 +893,7 @@ export interface ServicesBlock {
  */
 export interface LiveDemoBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -942,7 +945,7 @@ export interface LiveDemoBlock {
  */
 export interface HowWeWorkBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -997,7 +1000,7 @@ export interface HowWeWorkBlock {
  */
 export interface SectorsBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1021,7 +1024,7 @@ export interface SectorsBlock {
  */
 export interface UseCasesBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1048,7 +1051,7 @@ export interface UseCasesBlock {
  */
 export interface WhyUsBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1079,7 +1082,7 @@ export interface WhyUsBlock {
  */
 export interface TrustBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1134,7 +1137,7 @@ export interface TrustBlock {
  */
 export interface FAQBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1158,7 +1161,7 @@ export interface FAQBlock {
  */
 export interface CTABlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1190,7 +1193,7 @@ export interface CTABlock {
  */
 export interface ContactBlock {
   /**
-   * Used in links like /ar#services. Letters, numbers and dashes only.
+   * Used in links like /ar#services. English letters, numbers and dashes only.
    */
   anchorId?: string | null;
   hidden?: boolean | null;
@@ -1242,6 +1245,9 @@ export interface SiteSetting {
     | null;
   headerCta?: {
     label?: string | null;
+    /**
+     * #contact or /about
+     */
     href?: string | null;
   };
   email?: string | null;

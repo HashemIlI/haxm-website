@@ -1,20 +1,22 @@
-import type { Block } from 'payload'
+import type { Block, Field } from 'payload'
 
-import { sectionHeader } from '../fields/sectionHeader'
+import { anchorRow, sectionHeader } from '../fields/sectionHeader'
 import { iconField } from '../fields/icon'
+import { validateHref } from '../fields/validate'
 
-const button = (name: string, label: string) => ({
+const button = (name: string, label: { en: string; ar: string }): Field => ({
   name,
-  type: 'group' as const,
+  type: 'group',
   label,
   fields: [
     {
-      type: 'row' as const,
+      type: 'row',
       fields: [
-        { name: 'label', type: 'text' as const, localized: true, admin: { width: '50%' } },
+        { name: 'label', type: 'text', localized: true, admin: { width: '50%' } },
         {
           name: 'href',
-          type: 'text' as const,
+          type: 'text',
+          validate: validateHref,
           admin: { width: '50%', description: '#contact, #demo, a page like /about, or a full https:// link' },
         },
       ],
@@ -22,30 +24,27 @@ const button = (name: string, label: string) => ({
   ],
 })
 
-const limitField = {
+const mainButton = { en: 'Main button', ar: 'الزر الرئيسي' }
+
+const limitField: Field = {
   name: 'limit',
-  type: 'number' as const,
+  type: 'number',
   defaultValue: 0,
+  min: 0,
   admin: { description: '0 shows all published items, sorted by their order.' },
 }
 
 export const HeroBlock: Block = {
   slug: 'hero',
   interfaceName: 'HeroBlock',
-  labels: { singular: 'Hero', plural: 'Hero' },
+  labels: { singular: { en: 'Hero', ar: 'الواجهة' }, plural: { en: 'Hero', ar: 'الواجهة' } },
   fields: [
-    {
-      type: 'row',
-      fields: [
-        { name: 'anchorId', type: 'text', defaultValue: 'top', admin: { width: '50%' } },
-        { name: 'hidden', type: 'checkbox', label: 'Hide this section', defaultValue: false, admin: { width: '50%' } },
-      ],
-    },
+    anchorRow('top'),
     { name: 'eyebrow', type: 'text', localized: true },
     { name: 'headline', type: 'text', localized: true, required: true },
     { name: 'subheadline', type: 'textarea', localized: true },
-    button('primary', 'Main button'),
-    button('secondary', 'Second button'),
+    button('primary', mainButton),
+    button('secondary', { en: 'Second button', ar: 'الزر الثاني' }),
     {
       name: 'showAnimatedLogo',
       type: 'checkbox',
@@ -71,7 +70,7 @@ export const HeroBlock: Block = {
 export const ProblemBlock: Block = {
   slug: 'problem',
   interfaceName: 'ProblemBlock',
-  labels: { singular: 'Problem', plural: 'Problem' },
+  labels: { singular: { en: 'Problem', ar: 'المشكلة' }, plural: { en: 'Problem', ar: 'المشكلة' } },
   fields: [
     ...sectionHeader({ anchor: 'problem' }),
     {
@@ -91,14 +90,14 @@ export const ProblemBlock: Block = {
 export const ServicesBlock: Block = {
   slug: 'services',
   interfaceName: 'ServicesBlock',
-  labels: { singular: 'Services', plural: 'Services' },
+  labels: { singular: { en: 'Services', ar: 'الخدمات' }, plural: { en: 'Services', ar: 'الخدمات' } },
   fields: [...sectionHeader({ anchor: 'services' }), limitField],
 }
 
 export const LiveDemoBlock: Block = {
   slug: 'liveDemo',
   interfaceName: 'LiveDemoBlock',
-  labels: { singular: 'Live demo', plural: 'Live demo' },
+  labels: { singular: { en: 'Live demo', ar: 'الديمو' }, plural: { en: 'Live demo', ar: 'الديمو' } },
   fields: [
     ...sectionHeader({ anchor: 'demo' }),
     {
@@ -132,7 +131,7 @@ export const LiveDemoBlock: Block = {
 export const HowWeWorkBlock: Block = {
   slug: 'howWeWork',
   interfaceName: 'HowWeWorkBlock',
-  labels: { singular: 'How we work', plural: 'How we work' },
+  labels: { singular: { en: 'How we work', ar: 'طريقة العمل' }, plural: { en: 'How we work', ar: 'طريقة العمل' } },
   fields: [
     ...sectionHeader({ anchor: 'how-we-work' }),
     {
@@ -152,14 +151,14 @@ export const HowWeWorkBlock: Block = {
 export const SectorsBlock: Block = {
   slug: 'sectors',
   interfaceName: 'SectorsBlock',
-  labels: { singular: 'Sectors', plural: 'Sectors' },
+  labels: { singular: { en: 'Sectors', ar: 'القطاعات' }, plural: { en: 'Sectors', ar: 'القطاعات' } },
   fields: [...sectionHeader({ anchor: 'sectors' }), limitField],
 }
 
 export const UseCasesBlock: Block = {
   slug: 'useCases',
   interfaceName: 'UseCasesBlock',
-  labels: { singular: 'Use cases', plural: 'Use cases' },
+  labels: { singular: { en: 'Use cases', ar: 'حالات الاستخدام' }, plural: { en: 'Use cases', ar: 'حالات الاستخدام' } },
   fields: [
     ...sectionHeader({ anchor: 'use-cases' }),
     limitField,
@@ -177,7 +176,7 @@ export const UseCasesBlock: Block = {
 export const WhyUsBlock: Block = {
   slug: 'whyUs',
   interfaceName: 'WhyUsBlock',
-  labels: { singular: 'Why HAXM.AI', plural: 'Why HAXM.AI' },
+  labels: { singular: { en: 'Why HAXM.AI', ar: 'لماذا هاكزم' }, plural: { en: 'Why HAXM.AI', ar: 'لماذا هاكزم' } },
   fields: [
     ...sectionHeader({ anchor: 'why-us' }),
     {
@@ -201,7 +200,7 @@ export const WhyUsBlock: Block = {
 export const TrustBlock: Block = {
   slug: 'trust',
   interfaceName: 'TrustBlock',
-  labels: { singular: 'Data & trust', plural: 'Data & trust' },
+  labels: { singular: { en: 'Data & trust', ar: 'البيانات والثقة' }, plural: { en: 'Data & trust', ar: 'البيانات والثقة' } },
   fields: [
     ...sectionHeader({ anchor: 'trust' }),
     {
@@ -220,17 +219,17 @@ export const TrustBlock: Block = {
 export const FAQBlock: Block = {
   slug: 'faq',
   interfaceName: 'FAQBlock',
-  labels: { singular: 'FAQ', plural: 'FAQ' },
+  labels: { singular: { en: 'FAQ', ar: 'الأسئلة الشائعة' }, plural: { en: 'FAQ', ar: 'الأسئلة الشائعة' } },
   fields: [...sectionHeader({ anchor: 'faq' }), limitField],
 }
 
 export const CTABlock: Block = {
   slug: 'cta',
   interfaceName: 'CTABlock',
-  labels: { singular: 'Final call to action', plural: 'Final call to action' },
+  labels: { singular: { en: 'Final call to action', ar: 'الدعوة الختامية' }, plural: { en: 'Final call to action', ar: 'الدعوة الختامية' } },
   fields: [
     ...sectionHeader({ anchor: 'cta' }),
-    button('primary', 'Main button'),
+    button('primary', mainButton),
     {
       name: 'showWhatsApp',
       type: 'checkbox',
@@ -244,7 +243,7 @@ export const CTABlock: Block = {
 export const ContactBlock: Block = {
   slug: 'contact',
   interfaceName: 'ContactBlock',
-  labels: { singular: 'Contact form', plural: 'Contact form' },
+  labels: { singular: { en: 'Contact form', ar: 'نموذج التواصل' }, plural: { en: 'Contact form', ar: 'نموذج التواصل' } },
   fields: [
     ...sectionHeader({ anchor: 'contact' }),
     {

@@ -2,11 +2,14 @@
  * Seeds the CMS with the first version of the HAXM.AI content (Arabic + English)
  * and clearly marked placeholder images.
  *
- *   pnpm seed         -> only if the homepage is still empty
- *   pnpm seed:force   -> wipes seeded content (services, sectors, use cases, FAQs,
- *                        about/privacy pages, placeholder images) and seeds again
+ *   pnpm seed         -> only into an empty site (no homepage sections, services,
+ *                        sectors, use cases, FAQs or about/privacy pages yet)
+ *   pnpm seed:force   -> deletes ALL services, sectors, use cases and FAQs, the
+ *                        about/privacy pages and the placeholder images, seeds them
+ *                        again and rewrites the homepage and site settings text.
+ *                        Email, WhatsApp number and social links are kept.
  *
- * It never creates a user: open /admin and create the first admin yourself.
+ * It never touches users or leads, and never creates a user: open /admin and create the first admin yourself.
  */
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
@@ -63,14 +66,23 @@ const run = async () => {
   const payload = await getPayload({ config })
   const force = process.env.SEED_FORCE === '1'
 
-  const home = await payload.findGlobal({ slug: 'homepage', depth: 0 })
-  if (home.sections?.length && !force) {
-    payload.logger.info('Homepage already has content. Run `pnpm seed:force` to replace the seeded content.')
-    process.exit(0)
+  if (!force) {
+    // Seeding twice would duplicate the collections and fail on the unique page slugs halfway through.
+    const home = await payload.findGlobal({ slug: 'homepage', depth: 0 })
+    const counts = await Promise.all([
+      ...(['services', 'sectors', 'use-cases', 'faqs'] as const).map((collection) => payload.count({ collection })),
+      payload.count({ collection: 'pages', where: { slug: { in: ['about', 'privacy'] } } }),
+    ])
+    if (home.sections?.length || counts.some((c) => c.totalDocs > 0)) {
+      payload.logger.info(
+        'The site already has content, so nothing was seeded. `pnpm seed:force` deletes all services, sectors, use cases and FAQs, the about/privacy pages and the placeholder images, then seeds again.',
+      )
+      process.exit(0)
+    }
   }
 
   if (force) {
-    payload.logger.info('Removing previously seeded content…')
+    payload.logger.info('Deleting all services, sectors, use cases and FAQs, the about/privacy pages and the placeholder images…')
     for (const collection of ['services', 'sectors', 'use-cases', 'faqs'] as const) {
       await payload.delete({ collection, where: { id: { exists: true } } })
     }

@@ -1,0 +1,74 @@
+import type { FieldHook, PayloadRequest, TextFieldSingleValidation } from 'payload'
+import { text } from 'payload/shared'
+
+/** A validation message in the language the dashboard is shown in. */
+const say = (req: PayloadRequest, en: string, ar: string) => (req.i18n?.language === 'ar' ? ar : en)
+
+/** Section anchors become HTML ids and links like /ar#services. */
+export const validateAnchor: TextFieldSingleValidation = (value, args) => {
+  const base = text(value, args)
+  if (base !== true || !value) return base
+  return (
+    /^[A-Za-z][A-Za-z0-9_-]*$/.test(value) ||
+    say(
+      args.req,
+      'Use English letters, numbers and dashes, starting with a letter (e.g. services).',
+      'استخدم حروفًا إنجليزية وأرقامًا وشرطات، وابدأ بحرف (مثل services).',
+    )
+  )
+}
+
+/** Links typed in the dashboard: #section, /page, or a full https://, mailto: or tel: link. */
+export const validateHref: TextFieldSingleValidation = (value, args) => {
+  const base = text(value, args)
+  if (base !== true || !value) return base
+  const v = value.trim()
+  if (/\s/.test(v) || /^(javascript|data|vbscript):/i.test(v)) {
+    return say(
+      args.req,
+      'Enter #section, /page, or a full link such as https://… (no spaces).',
+      'اكتب \u200E#section أو \u200E/page أو رابطًا كاملًا مثل https://… (بدون مسافات).',
+    )
+  }
+  return true
+}
+
+/** Links to other websites (social profiles). */
+export const validateWebUrl: TextFieldSingleValidation = (value, args) => {
+  const base = text(value, args)
+  if (base !== true || !value) return base
+  return /^https?:\/\/\S+$/i.test(value.trim()) || say(args.req, 'Enter a full link starting with https://', 'اكتب رابطًا كاملًا يبدأ بـ https://')
+}
+
+/** WhatsApp numbers in international format: 8 to 15 digits (spaces, dashes and + are ignored). */
+export const validateWhatsApp: TextFieldSingleValidation = (value, args) => {
+  const base = text(value, args)
+  if (base !== true || !value) return base
+  const digits = value.replace(/[\s()+-]/g, '')
+  return (
+    /^\d{8,15}$/.test(digits) ||
+    say(args.req, 'Use the international format, digits only, e.g. 9665XXXXXXXX.', 'استخدم الصيغة الدولية بالأرقام فقط، مثل 9665XXXXXXXX.')
+  )
+}
+
+/** 'About Us ' -> 'about-us'. Page slugs are English, lowercase, with dashes. */
+export const slugify = (value: string) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+
+/** Tidies the slug before it is checked. If nothing usable is left (e.g. Arabic only), the original stays so the editor sees why. */
+export const formatSlug: FieldHook = ({ value }) => (typeof value === 'string' ? slugify(value) || value : value)
+
+export const validateSlug: TextFieldSingleValidation = (value, args) => {
+  const base = text(value, args)
+  if (base !== true) return base
+  return (
+    (typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) ||
+    say(args.req, 'Use English letters, numbers and dashes, e.g. about or privacy.', 'استخدم حروفًا إنجليزية وأرقامًا وشرطات، مثل about أو privacy.')
+  )
+}
