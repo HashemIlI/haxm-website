@@ -94,6 +94,11 @@ export default buildConfig({
         pool: { connectionString: databaseURL },
         // Production schema changes go through migrations (src/migrations), run by `pnpm vercel-build`.
         migrationDir: path.resolve(dirname, 'migrations'),
+        // Never push the schema to Postgres. Without this, any script run without NODE_ENV=production
+        // (the seed and upgrade steps of vercel-build, or `pnpm dev` pointed at the live database) would
+        // change the tables directly: on a build server that stops at a data-loss prompt, and elsewhere
+        // it marks the database as pushed, so later `payload migrate` runs ask for confirmation.
+        push: false,
       })
     : // Local dev uses schema push; keep SQLite apart from the Postgres migrations.
       sqliteAdapter({ client: { url: databaseURL }, migrationDir: path.resolve(dirname, 'migrations-sqlite') }),
