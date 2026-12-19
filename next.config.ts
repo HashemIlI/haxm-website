@@ -8,7 +8,12 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }],
+    // Payload media URLs never carry a query string; `search: ''` refuses any other variant.
+    localPatterns: [{ pathname: '/api/media/file/**', search: '' }],
+  },
+  experimental: {
+    // Branded 404 (src/app/global-not-found.tsx) for URLs outside /ar and /en.
+    globalNotFound: true,
   },
   // Arabic is the default language.
   async redirects() {

@@ -1,27 +1,31 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { redirect } from 'next/navigation'
 import React from 'react'
 
 import { RenderSections } from '@/components/sections/RenderSections'
 import { isLocale, ui } from '@/lib/i18n'
-import { whatsappHref } from '@/lib/links'
+import { whatsappHref, withDefaultLocale } from '@/lib/links'
+import { asMedia } from '@/lib/media'
 import { getHomepage, getSettings } from '@/lib/payload'
+import { alternatesFor, openGraphFor } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
-  const home = await getHomepage(locale)
-  const og = home.seo?.ogImage && typeof home.seo.ogImage === 'object' ? home.seo.ogImage.url : undefined
+  const [home, settings] = await Promise.all([getHomepage(locale), getSettings(locale)])
+  const og = asMedia(home.seo?.ogImage)?.url
   return {
     ...(home.seo?.metaTitle ? { title: { absolute: home.seo.metaTitle } } : {}),
     ...(home.seo?.metaDescription ? { description: home.seo.metaDescription } : {}),
-    ...(og ? { openGraph: { images: [og] } } : {}),
+    alternates: alternatesFor(locale),
+    ...(og ? { openGraph: openGraphFor(locale, settings, og) } : {}),
   }
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  if (!isLocale(locale)) notFound()
+  // /about -> /ar/about (an unknown page there shows the site's 404)
+  if (!isLocale(locale)) redirect(withDefaultLocale(locale))
 
   const [home, settings] = await Promise.all([getHomepage(locale), getSettings(locale)])
   const whatsapp = whatsappHref(settings.whatsappNumber, settings.whatsappMessage)

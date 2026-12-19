@@ -1,19 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Readex_Pro, Reem_Kufi } from 'next/font/google'
-import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { WhatsAppFloat } from '@/components/site/WhatsAppButton'
-import { dirFor, isLocale, locales, ui } from '@/lib/i18n'
+import { fontVariables } from '@/lib/fonts'
+import { defaultLocale, dirFor, isLocale, locales, ui } from '@/lib/i18n'
 import { whatsappHref } from '@/lib/links'
 import { getFooterPages, getSettings } from '@/lib/payload'
+import { openGraphFor, siteUrl } from '@/lib/seo'
 
 import '../styles.css'
-
-const readex = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-body', display: 'swap' })
-const kufi = Reem_Kufi({ subsets: ['arabic', 'latin'], variable: '--font-kufi', display: 'swap' })
 
 // Content comes from Payload on every request, so dashboard edits show at once.
 export const dynamic = 'force-dynamic'
@@ -28,11 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const s = await getSettings(locale)
-  const og = s.ogImage && typeof s.ogImage === 'object' && s.ogImage.url ? s.ogImage.url : '/og-image.png'
-  const title = s.metaTitle || 'HAXM.AI — Intelligence Built for Business'
   return {
-    metadataBase: process.env.NEXT_PUBLIC_SERVER_URL ? new URL(process.env.NEXT_PUBLIC_SERVER_URL) : undefined,
-    title: { default: title, template: `%s · ${s.siteName || 'HAXM.AI'}` },
+    metadataBase: new URL(siteUrl()),
+    title: { default: s.metaTitle || ui[locale].siteTitle, template: `%s · ${s.siteName || 'HAXM.AI'}` },
     description: s.metaDescription || undefined,
     icons: {
       icon: [
@@ -42,20 +37,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       apple: '/apple-touch-icon.png',
     },
     manifest: '/site.webmanifest',
-    openGraph: { images: [og], locale: locale === 'ar' ? 'ar_SA' : 'en_US', siteName: 'HAXM.AI' },
-    alternates: { languages: { ar: '/ar', en: '/en' } },
+    openGraph: openGraphFor(locale, s),
+    // Canonical and hreflang links are set by each page, which knows its own path.
   }
 }
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
-  const { locale } = await params
-  if (!isLocale(locale)) notFound()
+  const { locale: requested } = await params
+  // A URL without a language (/about) is redirected by its page to /ar/about. Meanwhile the layout renders
+  // in Arabic instead of calling notFound(): from the root layout Next.js can only show its plain default 404.
+  const locale = isLocale(requested) ? requested : defaultLocale
 
   const [settings, pages] = await Promise.all([getSettings(locale), getFooterPages(locale)])
   const wa = settings.showFloatingWhatsApp ? whatsappHref(settings.whatsappNumber, settings.whatsappMessage) : null
 
   return (
-    <html lang={locale} dir={dirFor(locale)} className={`${readex.variable} ${kufi.variable}`}>
+    // data-scroll-behavior: keep smooth scrolling for #anchors, but jump instantly on page changes (Next.js 16).
+    <html lang={locale} dir={dirFor(locale)} className={fontVariables} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">
           {ui[locale].skip}

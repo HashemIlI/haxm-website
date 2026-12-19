@@ -49,7 +49,7 @@ export const Hero = ({ block, locale }: { block: HeroBlock; locale: Locale }) =>
         </div>
         {hasImage ? (
           <div className="hero__media">
-            <MediaImage media={block.image} size="wide" priority placeholderLabel={ui[locale].placeholderBadge} />
+            <MediaImage media={block.image} size="wide" preload placeholderLabel={ui[locale].placeholderBadge} />
           </div>
         ) : null}
       </div>

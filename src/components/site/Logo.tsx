@@ -2,6 +2,7 @@
 import React from 'react'
 
 import type { Locale } from '@/lib/i18n'
+import { asMedia, toLocalMediaUrl } from '@/lib/media'
 import type { Media } from '@/payload-types'
 
 /**
@@ -9,8 +10,11 @@ import type { Media } from '@/payload-types'
  * EN logo is 65x10 units, AR logo 38.9x14 units.
  */
 export const Logo = ({ locale, override, height }: { locale: Locale; override?: number | Media | null; height?: number }) => {
-  if (override && typeof override === 'object' && override.url) {
-    return <img src={override.url.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, '')} alt={override.alt || 'HAXM.AI'} className="logo" style={{ height: height ?? 32 }} />
+  const custom = asMedia(override)
+  if (custom?.url) {
+    const h = height ?? 32
+    const w = custom.width && custom.height ? Math.round((h * custom.width) / custom.height) : undefined
+    return <img src={toLocalMediaUrl(custom.url)} alt={custom.alt || 'HAXM.AI'} className="logo" width={w} height={h} style={{ height: h }} />
   }
   if (locale === 'ar') {
     const h = height ?? 36
