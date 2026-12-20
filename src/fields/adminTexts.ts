@@ -49,8 +49,8 @@ export const adminTexts = {
     ar: 'كل قسم في الصفحة الرئيسية صف مستقل: اضغط عليه لفتحه، واسحبه لتغيير مكانه، وضع علامة على «إخفاء هذا القسم» لإزالته من الموقع دون حذفه.',
   },
   tipPhotos: {
-    en: 'Use your own photos, or stock photos whose licence allows commercial use of the people shown. Write the alt text in both languages.',
-    ar: 'استخدم صورك الخاصة، أو صورًا من مواقع الصور التي تسمح رخصتها بالاستخدام التجاري للأشخاص الظاهرين فيها. واكتب وصف الصورة باللغتين.',
+    en: 'Pictures can be made with AI, people included, or be your own photos. Don’t present an AI picture as a real person such as the founder, and keep text out of pictures. Write the alt text in both languages.',
+    ar: 'يمكن أن تكون الصور مولّدة بالذكاء الاصطناعي، بما فيها صور الأشخاص، أو من صورك الخاصة. لا تُقدَّم صورة مولّدة على أنها شخص حقيقي مثل المؤسس، ولا توضع كتابة داخل الصور. واكتب وصف الصورة باللغتين.',
   },
   editServices: { en: 'Edit the services', ar: 'تعديل الخدمات' },
   editSectors: { en: 'Edit the sectors', ar: 'تعديل القطاعات' },

@@ -134,8 +134,8 @@ export const Services: CollectionConfig = {
               admin: {
                 initCollapsed: true,
                 description: {
-                  en: 'The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. Abstract pictures, or real screenshots with sample data.',
-                  ar: 'الصورة الأولى تظهر بعد «ماذا تحصل عليه»، والباقي بعد الأمثلة، والصورة المنفردة بعرض الصفحة كاملًا. صور فنية، أو لقطات شاشة حقيقية ببيانات تجريبية.',
+                  en: 'The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. AI pictures (people at work or 3D art in the brand colours, with no text in them), or real screenshots with sample data.',
+                  ar: 'الصورة الأولى تظهر بعد «ماذا تحصل عليه»، والباقي بعد الأمثلة، والصورة المنفردة بعرض الصفحة كاملًا. صور مولّدة بالذكاء الاصطناعي (أشخاص في العمل أو تصميم ثلاثي الأبعاد بألوان الهوية، دون كتابة فيها)، أو لقطات شاشة حقيقية ببيانات تجريبية.',
                 },
               },
               fields: [

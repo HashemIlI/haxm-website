@@ -324,7 +324,7 @@ export interface HeroBlock {
       }[]
     | null;
   /**
-   * A real photo of people at work, e.g. your team or professionals in a Gulf office; a portrait photo works best. The assistant window sits over it. Use your own photos or stock photos licensed for commercial use, never AI-generated people.
+   * A photo of people at work, e.g. professionals in a Gulf office; a portrait photo works best. The assistant window sits over its lower part, so keep faces in the upper part. It can be made with AI or be one of your own photos, with no text in it.
    */
   image?: (number | null) | Media;
   /**
@@ -1335,7 +1335,7 @@ export interface Service {
       }[]
     | null;
   /**
-   * The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. Abstract pictures, or real screenshots with sample data.
+   * The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. AI pictures (people at work or 3D art in the brand colours, with no text in them), or real screenshots with sample data.
    */
   gallery?:
     | {

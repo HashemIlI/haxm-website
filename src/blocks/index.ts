@@ -189,8 +189,8 @@ export const HeroBlock = section({
                 // An empty choice shows the assistant window, as on the site.
                 condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console' || sibling?.visual === 'image',
                 description: {
-                  en: 'A real photo of people at work, e.g. your team or professionals in a Gulf office; a portrait photo works best. The assistant window sits over it. Use your own photos or stock photos licensed for commercial use, never AI-generated people.',
-                  ar: 'صورة حقيقية لأشخاص في العمل، مثل فريقك أو موظفين في مكتب خليجي، ويفضّل أن تكون طولية. تظهر نافذة المساعد فوقها. استخدم صورك أو صورًا مرخّصة للاستخدام التجاري، ولا تستخدم صور أشخاص مولّدة بالذكاء الاصطناعي.',
+                  en: 'A photo of people at work, e.g. professionals in a Gulf office; a portrait photo works best. The assistant window sits over its lower part, so keep faces in the upper part. It can be made with AI or be one of your own photos, with no text in it.',
+                  ar: 'صورة لأشخاص في العمل، مثل موظفين في مكتب خليجي، ويفضّل أن تكون طولية. تظهر نافذة المساعد فوق جزئها السفلي، فالأفضل أن تكون الوجوه في الجزء العلوي. يمكن أن تكون مولّدة بالذكاء الاصطناعي أو من صورك، دون أي كتابة فيها.',
                 },
               },
             },
