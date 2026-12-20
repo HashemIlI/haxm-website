@@ -9,13 +9,13 @@ import type { ImageTextBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const ImageText = ({ block, locale, t, theme, index }: { block: ImageTextBlock } & SectionContext) => {
+export const ImageText = ({ block, locale, t, theme }: { block: ImageTextBlock } & SectionContext) => {
   const hasImage = Boolean(block.image && typeof block.image === 'object')
   return (
     <Section anchor={block.anchorId} theme={theme} className="image-text">
       <div className={`container image-text__inner ${hasImage ? '' : 'image-text__inner--solo'} ${block.imageSide === 'start' ? 'image-text__inner--start' : ''}`}>
         <div className="image-text__copy">
-          <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} />
+          <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
           <RichTextContent data={block.body} locale={locale} />
           {block.bullets?.length ? (
             <ul className="checks">

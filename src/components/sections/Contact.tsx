@@ -13,7 +13,6 @@ export const Contact = ({
   locale,
   t,
   theme,
-  index,
   settings,
   whatsapp,
 }: { block: ContactBlock; settings: SiteSetting; whatsapp: string | null } & SectionContext) => {
@@ -23,7 +22,7 @@ export const Contact = ({
     <Section anchor={block.anchorId} theme={theme} className="contact">
       <div className="container split">
         <div className="split__side">
-          <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} />
+          <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
           <ul className="contact__info">
             {settings.email ? (
               <li>

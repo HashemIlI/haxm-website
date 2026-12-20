@@ -6,13 +6,13 @@ import type { TestimonialsBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const Testimonials = ({ block, theme, index }: { block: TestimonialsBlock } & SectionContext) => {
+export const Testimonials = ({ block, theme }: { block: TestimonialsBlock } & SectionContext) => {
   const items = block.items ?? []
   if (!items.length) return null
   return (
     <Section anchor={block.anchorId} theme={theme} className="quotes">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
         <div className={`card-grid card-grid--${Math.min(items.length, 3)}`}>
           {items.map((q) => (
             <figure key={q.id} className="card quote reveal">

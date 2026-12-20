@@ -47,7 +47,7 @@ export default async function ServicesPage({ params }: Params) {
 
   return (
     <>
-      <Section theme="dark" className="svc-index-hero">
+      <Section theme="light" className="svc-index-hero">
         <div className="svc-hero__bg" aria-hidden="true">
           <FlowLines />
           <span className="svc-hero__glow" />
@@ -87,7 +87,7 @@ export default async function ServicesPage({ params }: Params) {
       </Section>
 
       {services.length ? (
-        <Section theme="raised" className="svc-catalog">
+        <Section theme="tint" className="svc-catalog">
           <div className="container">
             <ol className="svc-rows">
               {services.map((s, i) => {
@@ -136,7 +136,7 @@ export default async function ServicesPage({ params }: Params) {
       ) : null}
 
       {page?.content ? (
-        <Section theme="dark" className="page svc-index-text">
+        <Section theme="light" className="page svc-index-text">
           <div className="container container--narrow">
             <RichTextContent data={page.content} locale={locale} />
           </div>
@@ -150,7 +150,7 @@ export default async function ServicesPage({ params }: Params) {
           t={t}
           settings={settings}
           whatsapp={whatsappHref(settings.whatsappNumber, settings.whatsappMessage)}
-          after={page.content ? 'dark' : 'raised'}
+          after={page.content ? 'light' : 'tint'}
         />
       ) : null}
     </>

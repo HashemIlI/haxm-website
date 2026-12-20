@@ -46,7 +46,7 @@ const Detail = ({ s, outcomeLabel, locale, t }: { s: Service; outcomeLabel: stri
   )
 }
 
-export const Services = async ({ block, locale, t, theme, index }: { block: ServicesBlock } & SectionContext) => {
+export const Services = async ({ block, locale, t, theme }: { block: ServicesBlock } & SectionContext) => {
   const services = await getList('services', locale, block.limit ?? 0)
   if (!services.length) return null
   const outcomeLabel = block.outcomeLabel || t.outcome
@@ -54,7 +54,7 @@ export const Services = async ({ block, locale, t, theme, index }: { block: Serv
   return (
     <Section anchor={block.anchorId} theme={theme} className="services">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
         {layout === 'cards' ? (
           <div className="card-grid card-grid--2">
             {services.map((s) => (

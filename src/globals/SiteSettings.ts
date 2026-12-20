@@ -127,8 +127,8 @@ export const SiteSettings: GlobalConfig = {
               relationTo: 'media',
               admin: {
                 description: {
-                  en: 'Leave empty to use the official brand-kit logo (English logo on English pages, Arabic logo on Arabic pages).',
-                  ar: 'اتركه فارغًا لاستخدام الشعار الرسمي من دليل الهوية (الشعار الإنجليزي في الصفحات الإنجليزية والعربي في العربية).',
+                  en: 'Leave empty to use the official brand-kit logo: English on English pages, Arabic on Arabic pages, dark letters in the light header and light letters in the dark footer. An uploaded logo shows in both places, so pick one that reads on light and on dark.',
+                  ar: 'اتركه فارغًا لاستخدام الشعار الرسمي من دليل الهوية: الإنجليزي في الصفحات الإنجليزية والعربي في العربية، بحروف داكنة في رأس الصفحة الفاتح وفاتحة في التذييل الداكن. الشعار المرفوع يظهر في المكانين، فاختر شعارًا يُقرأ على الفاتح والداكن.',
                 },
               },
             },

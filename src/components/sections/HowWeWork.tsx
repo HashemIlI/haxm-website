@@ -6,12 +6,12 @@ import type { HowWeWorkBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const HowWeWork = ({ block, theme, index }: { block: HowWeWorkBlock } & SectionContext) => {
+export const HowWeWork = ({ block, theme }: { block: HowWeWorkBlock } & SectionContext) => {
   const steps = block.steps ?? []
   return (
     <Section anchor={block.anchorId} theme={theme} className="process">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
         <ol className={`timeline timeline--${Math.min(steps.length, 6)}`}>
           {steps.map((step, i) => (
             <li key={step.id} className="timeline__step reveal">

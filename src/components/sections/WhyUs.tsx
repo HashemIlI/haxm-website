@@ -7,13 +7,13 @@ import type { WhyUsBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const WhyUs = ({ block, t, theme, index }: { block: WhyUsBlock } & SectionContext) => {
+export const WhyUs = ({ block, t, theme }: { block: WhyUsBlock } & SectionContext) => {
   const hasImage = Boolean(block.image && typeof block.image === 'object')
   const points = block.points ?? []
   return (
     <Section anchor={block.anchorId} theme={theme} className="why">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
         <div className={`bento ${hasImage ? 'bento--image' : ''}`}>
           {hasImage ? (
             <figure className="bento__cell bento__image reveal">

@@ -222,7 +222,7 @@ export interface Page {
 export interface Media {
   id: number;
   /**
-   * Describe the image for screen readers, in both languages.
+   * Describe the image for screen readers, in both languages. When you replace a temporary picture, rewrite this for the new one.
    */
   alt: string;
   /**
@@ -274,7 +274,7 @@ export interface HeroBlock {
   hidden?: boolean | null;
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   headline: string;
   subheadline?: string | null;
@@ -358,7 +358,7 @@ export interface HeroBlock {
   };
   showAnimatedLogo?: boolean | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -397,7 +397,7 @@ export interface LogoStripBlock {
    */
   scroll?: boolean | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -422,7 +422,7 @@ export interface ProblemBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -467,7 +467,7 @@ export interface ProblemBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -489,7 +489,7 @@ export interface StatsBlock {
   hidden?: boolean | null;
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title?: string | null;
   /**
@@ -511,7 +511,7 @@ export interface StatsBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -536,7 +536,7 @@ export interface ServicesBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -550,7 +550,7 @@ export interface ServicesBlock {
    */
   outcomeLabel?: string | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -575,7 +575,7 @@ export interface LiveDemoBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -612,7 +612,7 @@ export interface LiveDemoBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -637,7 +637,7 @@ export interface HowWeWorkBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -686,7 +686,7 @@ export interface HowWeWorkBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -711,7 +711,7 @@ export interface SectorsBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -721,7 +721,7 @@ export interface SectorsBlock {
   limit?: number | null;
   layout?: ('tiles' | 'list') | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -746,7 +746,7 @@ export interface UseCasesBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -759,7 +759,7 @@ export interface UseCasesBlock {
   resultLabel?: string | null;
   layout?: ('tabs' | 'cards') | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -784,7 +784,7 @@ export interface WhyUsBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -808,7 +808,7 @@ export interface WhyUsBlock {
    */
   quote?: string | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -833,7 +833,7 @@ export interface TrustBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -878,7 +878,7 @@ export interface TrustBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -903,7 +903,7 @@ export interface FeatureGridBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -961,7 +961,7 @@ export interface FeatureGridBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -986,7 +986,7 @@ export interface ImageTextBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -1021,7 +1021,7 @@ export interface ImageTextBlock {
     href?: string | null;
   };
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -1046,7 +1046,7 @@ export interface TestimonialsBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -1064,7 +1064,7 @@ export interface TestimonialsBlock {
       }[]
     | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -1086,7 +1086,7 @@ export interface RichTextBlock {
   hidden?: boolean | null;
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title?: string | null;
   body?: {
@@ -1105,7 +1105,7 @@ export interface RichTextBlock {
     [k: string]: unknown;
   } | null;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -1130,7 +1130,7 @@ export interface FAQBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -1146,7 +1146,7 @@ export interface FAQBlock {
     href?: string | null;
   };
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -1171,7 +1171,7 @@ export interface CTABlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -1199,7 +1199,7 @@ export interface CTABlock {
    */
   image?: (number | null) | Media;
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -1224,7 +1224,7 @@ export interface ContactBlock {
    */
   eyebrow?: string | null;
   /**
-   * Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   title: string;
   intro?: string | null;
@@ -1251,7 +1251,7 @@ export interface ContactBlock {
     error?: string | null;
   };
   /**
-   * Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.
+   * Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.
    */
   theme?: ('auto' | 'dark' | 'light' | 'accent') | null;
   /**
@@ -1288,7 +1288,7 @@ export interface Service {
    */
   image?: (number | null) | Media;
   /**
-   * Big title at the top of the page. Empty uses the service name. Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".
+   * Big title at the top of the page. Empty uses the service name. Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.
    */
   headline?: string | null;
   /**
@@ -2458,7 +2458,7 @@ export interface SiteSetting {
    */
   tagline?: string | null;
   /**
-   * Leave empty to use the official brand-kit logo (English logo on English pages, Arabic logo on Arabic pages).
+   * Leave empty to use the official brand-kit logo: English on English pages, Arabic on Arabic pages, dark letters in the light header and light letters in the dark footer. An uploaded logo shows in both places, so pick one that reads on light and on dark.
    */
   logoOverride?: (number | null) | Media;
   /**

@@ -39,11 +39,7 @@ export default async function ContentPage({ params }: Params) {
   return (
     <>
       {hasIntro ? (
-        <article className="section theme-dark page">
-          <span className="frame" aria-hidden="true">
-            <i />
-            <i />
-          </span>
+        <article className="section theme-light page">
           <div className="container container--narrow">
             {!page.hideTitle ? (
               <header className="page__head">

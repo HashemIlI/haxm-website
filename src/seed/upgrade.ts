@@ -17,7 +17,11 @@
  *     picture, and moves the people photo into its own section;
  *   - adds the services page, points the menu and footer at it, gives every temporary
  *     picture its code (H01, S01-A, T01…) and updates seeded texts that spoke of four services;
- *   every upgrade redraws the temporary placeholder pictures (never real uploads).
+ *   version 5 (daytime design):
+ *   - nothing to change in the content: the step is the redraw below, which now draws the
+ *     temporary pictures in light colours (the call-to-action backdrop stays dark);
+ *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
+ *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
  * Site settings > contentVersion has reached CONTENT_VERSION.
  *
@@ -495,6 +499,7 @@ const run = async () => {
     payload.logger.info(added ? 'Version 3: temporary people photo added to the hero.' : 'Version 3: the hero already has a picture.')
   }
   const fresh = version < 4 ? await upgradeV4(payload) : new Set<number>()
+  if (version < 5) payload.logger.info('Version 5: daytime design, the temporary pictures are redrawn in light colours.')
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)

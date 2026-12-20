@@ -19,7 +19,7 @@ export const Footer = ({ locale, t, settings, pages }: { locale: Locale; t: UiSt
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <Link href={`/${locale}`} className="site-footer__logo">
-              <Logo locale={locale} override={settings.logoOverride} />
+              <Logo locale={locale} override={settings.logoOverride} on="dark" />
             </Link>
             {settings.footerText ? <p className="site-footer__text">{settings.footerText}</p> : null}
           </div>

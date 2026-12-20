@@ -6,10 +6,10 @@ import type { TrustBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const Trust = ({ block, theme, index }: { block: TrustBlock } & SectionContext) => (
+export const Trust = ({ block, theme }: { block: TrustBlock } & SectionContext) => (
   <Section anchor={block.anchorId} theme={theme} className="trust">
     <div className="container">
-      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
       <div className="specs">
         {(block.points ?? []).map((p) => (
           <article key={p.id} className="spec reveal">

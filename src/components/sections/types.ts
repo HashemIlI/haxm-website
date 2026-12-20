@@ -7,5 +7,4 @@ export type SectionContext = {
   locale: Locale
   t: UiStrings
   theme: Theme
-  index?: number
 }

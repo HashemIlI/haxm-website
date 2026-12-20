@@ -32,7 +32,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   if (!home.sections?.length) {
     return (
-      <section className="section theme-dark">
+      <section className="section theme-light">
         <div className="container">
           <p className="lead">{t.emptyHomepage}</p>
         </div>

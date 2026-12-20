@@ -36,7 +36,7 @@ const Console = ({ c, withCards = true }: { c: ConsoleTexts; withCards?: boolean
           <i />
         </span>
         <span className="console__title">
-          <img src="/haxm-mark-on-dark.svg" alt="" width={16} height={16} />
+          <img src="/haxm-mark-on-light.svg" alt="" width={16} height={16} />
           {c.title}
         </span>
         {c.status ? <span className="console__status">{c.status}</span> : null}

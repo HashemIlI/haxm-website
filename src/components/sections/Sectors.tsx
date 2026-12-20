@@ -8,13 +8,13 @@ import type { SectorsBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const Sectors = async ({ block, locale, t, theme, index }: { block: SectorsBlock } & SectionContext) => {
+export const Sectors = async ({ block, locale, t, theme }: { block: SectorsBlock } & SectionContext) => {
   const sectors = await getList('sectors', locale, block.limit ?? 0)
   if (!sectors.length) return null
   return (
     <Section anchor={block.anchorId} theme={theme} className="sectors">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
         {block.layout === 'list' ? (
           <ol className="rows rows--grid">
             {sectors.map((s, i) => (

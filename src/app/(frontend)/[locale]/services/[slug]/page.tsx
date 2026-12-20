@@ -6,7 +6,7 @@ import React from 'react'
 
 import { ContactForm } from '@/components/sections/ContactForm'
 import { FlowLines } from '@/components/sections/FlowLines'
-import { Highlight, plain, Section, SectionHead, type Theme } from '@/components/sections/Section'
+import { Eyebrow, Highlight, nextTheme, plain, Section, SectionHead, type Theme } from '@/components/sections/Section'
 import { pad, ServiceCard } from '@/components/services/ServiceCard'
 import { Breadcrumb } from '@/components/site/Breadcrumb'
 import { Icon } from '@/components/site/Icon'
@@ -35,10 +35,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 }
 
-/** Below the hero the sections alternate the two dark backgrounds, as on the homepage. */
+/** Below the light hero the sections alternate the tint and Cloud, as on the homepage. */
 const alternate = () => {
-  let previous: Theme = 'dark'
-  return (): Theme => (previous = previous === 'dark' ? 'raised' : 'dark')
+  let previous: Theme = 'light'
+  return (): Theme => (previous = nextTheme(previous))
 }
 
 /** A band of pictures: the first runs the full width, the rest go in pairs, and one left over runs the full width too. */
@@ -129,7 +129,7 @@ export default async function ServicePage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <Section theme="dark" className="svc-hero">
+      <Section theme="light" className="svc-hero">
         <div className="svc-hero__bg" aria-hidden="true">
           <FlowLines />
           <span className="svc-hero__glow" />
@@ -141,13 +141,7 @@ export default async function ServicePage({ params }: Params) {
           />
           <div className="svc-hero__inner">
             <div className="svc-hero__copy">
-              <p className="eyebrow">
-                <span className="eyebrow__num">{pad(num)}</span>
-                <span className="eyebrow__slash" aria-hidden="true">
-                  /
-                </span>
-                <span>{t.serviceLabel}</span>
-              </p>
+              <Eyebrow text={`${t.serviceLabel} ${pad(num)}`} />
               <h1 className="svc-hero__title">
                 <Highlight text={service.headline || service.title} />
               </h1>

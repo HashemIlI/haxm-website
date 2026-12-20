@@ -10,7 +10,7 @@ import { defaultLocale, dirFor } from '@/lib/i18n'
 import './(frontend)/styles.css'
 
 export const metadata: Metadata = { title: '404 · HAXM.AI' }
-export const viewport: Viewport = { themeColor: '#101316', colorScheme: 'dark' }
+export const viewport: Viewport = { themeColor: '#eceff2', colorScheme: 'light' }
 
 /**
  * 404 for addresses outside /ar and /en (e.g. /about or /foo/bar). The app has two

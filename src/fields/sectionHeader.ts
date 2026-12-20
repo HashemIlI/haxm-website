@@ -34,7 +34,7 @@ export const sectionSettings = (anchor: string): Field => ({
           label: { en: 'Background', ar: 'الخلفية' },
           defaultValue: 'auto',
           options: [
-            { label: { en: 'Automatic (dark)', ar: 'تلقائي (داكن)' }, value: 'auto' },
+            { label: { en: 'Automatic (light)', ar: 'تلقائي (فاتح)' }, value: 'auto' },
             { label: { en: 'Dark (Graphite)', ar: 'داكن' }, value: 'dark' },
             { label: { en: 'Light (Cloud)', ar: 'فاتح' }, value: 'light' },
             { label: { en: 'Mint', ar: 'نعناعي' }, value: 'accent' },
@@ -42,8 +42,8 @@ export const sectionSettings = (anchor: string): Field => ({
           admin: {
             width: '50%',
             description: {
-              en: 'Automatic keeps the site dark, with a slightly lighter band every other section. Light and Mint are for a section that must stand out.',
-              ar: 'التلقائي يُبقي الموقع داكنًا، مع شريط أفتح قليلًا بين قسم وآخر. الفاتح والنعناعي لقسم تريد إبرازه فقط.',
+              en: 'Automatic keeps the site light, with a soft mint band every other section and the closing call to action in Graphite. Dark and Mint are for a section that must stand out.',
+              ar: 'التلقائي يُبقي الموقع فاتحًا، مع شريط نعناعي خفيف بين قسم وآخر، ودعوة الختام بالرمادي الداكن. الداكن والنعناعي لقسم تريد إبرازه فقط.',
             },
           },
         },
@@ -67,8 +67,8 @@ export const sectionSettings = (anchor: string): Field => ({
 
 /** How to highlight words in a title. Shown under every title field. */
 export const highlightHelp = {
-  en: 'Put [square brackets] around words to highlight them in mint, e.g. "Intelligence [built] for business".',
-  ar: 'ضع [أقواسًا مربعة] حول الكلمات لإبرازها باللون النعناعي، مثل: ذكاء [مصمَّم] للأعمال',
+  en: 'Put [square brackets] around words to highlight them, e.g. "Intelligence [built] for business": a mint underline on light sections, mint letters on dark ones.',
+  ar: 'ضع [أقواسًا مربعة] حول الكلمات لإبرازها، مثل: ذكاء [مصمَّم] للأعمال. تظهر بخط نعناعي تحتها في الأقسام الفاتحة، وبحروف نعناعية في الداكنة.',
 }
 
 /** The heading most sections start with (every text in Arabic and English). */

@@ -687,7 +687,7 @@ export const heroArt: ImageSlot = {
   slot: 'H01',
   label: 'hero core',
   alt: art('نواة ضوئية بلون النعناع تحيط بها حلقات زجاجية', 'a mint light core with glass rings around it'),
-  size: { width: 1200, height: 1200 },
+  size: { width: 1200, height: 1500 },
 }
 
 export const orbitTags = [

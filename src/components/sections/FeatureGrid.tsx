@@ -9,10 +9,10 @@ import type { FeatureGridBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const FeatureGrid = ({ block, locale, t, theme, index }: { block: FeatureGridBlock } & SectionContext) => (
+export const FeatureGrid = ({ block, locale, t, theme }: { block: FeatureGridBlock } & SectionContext) => (
   <Section anchor={block.anchorId} theme={theme} className="features">
     <div className="container">
-      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
       <div className={`card-grid card-grid--${block.columns ?? '3'} ${block.style === 'lines' ? 'card-grid--lines' : ''}`}>
         {(block.items ?? []).map((item) => {
           const hasImage = Boolean(item.image && typeof item.image === 'object')

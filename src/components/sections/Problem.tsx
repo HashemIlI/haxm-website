@@ -6,11 +6,11 @@ import type { ProblemBlock } from '@/payload-types'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const Problem = ({ block, theme, index }: { block: ProblemBlock } & SectionContext) => (
+export const Problem = ({ block, theme }: { block: ProblemBlock } & SectionContext) => (
   <Section anchor={block.anchorId} theme={theme} className="problem">
     <div className="container split">
       <div className="split__side">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} />
       </div>
       <ol className="rows">
         {(block.items ?? []).map((item, i) => (

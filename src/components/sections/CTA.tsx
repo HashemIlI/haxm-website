@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '@/components/site/WhatsAppButton'
 import type { CTABlock } from '@/payload-types'
 
 import { FlowLines } from './FlowLines'
-import { Highlight, Section } from './Section'
+import { Eyebrow, Highlight, Section } from './Section'
 import type { SectionContext } from './types'
 
 export const CTA = ({ block, locale, t, theme, whatsapp }: { block: CTABlock; whatsapp: string | null } & SectionContext) => (
@@ -16,7 +16,7 @@ export const CTA = ({ block, locale, t, theme, whatsapp }: { block: CTABlock; wh
       <FlowLines />
     </div>
     <div className="container cta__inner">
-      {block.eyebrow ? <p className="eyebrow eyebrow--plain">{block.eyebrow}</p> : null}
+      <Eyebrow text={block.eyebrow} />
       <h2 className="cta__title">
         <Highlight text={block.title} />
       </h2>

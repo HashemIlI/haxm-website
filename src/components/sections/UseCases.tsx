@@ -47,7 +47,7 @@ const Case = ({ u, l }: { u: UseCase; l: Labels }) => (
   </div>
 )
 
-export const UseCases = async ({ block, locale, t, theme, index }: { block: UseCasesBlock } & SectionContext) => {
+export const UseCases = async ({ block, locale, t, theme }: { block: UseCasesBlock } & SectionContext) => {
   const items = await getList('use-cases', locale, block.limit ?? 0)
   if (!items.length) return null
   const l: Labels = {
@@ -59,7 +59,7 @@ export const UseCases = async ({ block, locale, t, theme, index }: { block: UseC
   return (
     <Section anchor={block.anchorId} theme={theme} className="use-cases">
       <div className="container">
-        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split" />
+        <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split" />
         {block.layout === 'cards' ? (
           <div className="card-grid card-grid--1">
             {items.map((u) => (

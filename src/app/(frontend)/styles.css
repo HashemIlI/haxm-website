@@ -3,15 +3,17 @@
  * Brand values from the brand kit: Graphite #101316, Graphite 2 #1B2026, Cloud #ECEFF2,
  * Mint #2FD3A1, Mint Dark #0E9F72, Muted #8A939E. Readex Pro for text, Reem Kufi for Arabic display titles.
  *
- * Every section sets its own palette with .theme-dark, .theme-raised, .theme-light or .theme-accent.
- * The site is dark: "Automatic" alternates .theme-dark and .theme-raised (a slightly lighter Graphite
- * band); light and mint only appear where an editor picks them. Components only use the variables below.
+ * Every section sets its own palette with .theme-light, .theme-tint, .theme-dark or .theme-accent.
+ * The site is light (daytime): "Automatic" alternates .theme-light (Cloud) and .theme-tint (a pale
+ * mint-grey band); the call to action and the footer are the dark bands at the end of the page.
+ * Dark and mint sections appear where an editor picks them. Components only use the variables below.
  * Only the brand colours are used; every other shade is a brand colour with transparency
  * or a mix of two brand colours (color-mix). The one exception is --error.
  *
- * Light sections follow the kit: Mint Dark (never plain Mint) for accents on Cloud. Mint Dark is too
- * light for text on Cloud (2.9:1), so on light sections text stays Graphite and Mint Dark is used
- * for shapes: icons, bars, the slash in labels and the marker behind [highlighted] words.
+ * Light sections follow the kit: Mint Dark (never plain Mint) for accents on Cloud. Plain Mint Dark is
+ * too light for text on Cloud (2.9:1), so on light sections it is used for shapes (icons, lines,
+ * the marker under [highlighted] words), titles stay Graphite, and small labels and links use
+ * --accent-ink: Mint Dark mixed with Graphite (5.9:1 on Cloud).
  */
 :root {
   --graphite: #101316;
@@ -22,13 +24,20 @@
   --muted-brand: #8a939e;
   /* The one colour outside the brand palette: form errors must not look like Mint. */
   --error: #f2777a;
+  /* Mint Dark deepened with Graphite: mint-coloured text that stays readable on Cloud and the tint. */
+  --mint-ink: color-mix(in srgb, var(--mint-dark) 60%, var(--graphite));
+  /* The pale band between light sections: Cloud with a touch of Mint Dark. */
+  --tint-bg: color-mix(in srgb, var(--mint-dark) 6%, var(--cloud));
 
-  --radius: 16px;
-  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
   --container: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
-  --section-y: clamp(80px, 11vw, 144px);
+  --section-y: clamp(80px, 10vw, 136px);
   --header-h: 76px;
+  /* How far the slanted top edge of a band rises (see the slanted bands under Sections). */
+  --slant: clamp(28px, 4.5vw, 72px);
 
   /* Logo sizes respect the kit: wordmark >= 96px wide, clear space = X height */
   --logo-h: 24px;
@@ -45,15 +54,51 @@
 /* ---------- Palettes ---------- */
 /*
  * --accent      shapes in the accent colour: buttons, bars, icons, rings
- * --accent-ink  text in the accent colour (stays readable: Mint on dark, Graphite elsewhere)
+ * --accent-ink  text in the accent colour (stays readable: Mint on dark, deep mint on light)
  * --on-accent   text on an --accent fill
  * --lead-bg     the one highlighted tile of a group (e.g. the first "Why us" point)
+ * --card-shadow the soft shadow under cards on light backgrounds
  */
-.theme-dark,
-.theme-raised,
-.chat,
-.console,
+:root,
+.theme-light,
+.theme-tint,
 .site-header,
+.chat,
+.console {
+  color-scheme: light;
+  --bg: var(--cloud);
+  --bg-2: color-mix(in srgb, var(--graphite) 4%, var(--cloud));
+  --surface: var(--cloud);
+  --surface-2: color-mix(in srgb, var(--graphite) 4%, var(--cloud));
+  --text: var(--graphite);
+  --muted: rgba(16, 19, 22, 0.7);
+  --line: rgba(16, 19, 22, 0.1);
+  --line-2: rgba(16, 19, 22, 0.2);
+  --accent: var(--mint-dark);
+  --accent-ink: var(--mint-ink);
+  --on-accent: var(--graphite);
+  --ring: rgba(14, 159, 114, 0.28);
+  --lead-bg: var(--graphite);
+  --lead-text: var(--cloud);
+  --lead-muted: var(--muted-brand);
+  --shadow: 0 30px 60px -40px rgba(16, 19, 22, 0.35);
+  --card-shadow: 0 1px 2px rgba(16, 19, 22, 0.04), 0 18px 40px -28px rgba(16, 19, 22, 0.28);
+  /* The main button: Graphite on light backgrounds, as the kit asks, with a Mint arrow. */
+  --btn-bg: var(--graphite);
+  --btn-text: var(--cloud);
+  --btn-hover: var(--graphite-2);
+  --btn-arrow: var(--mint);
+  /* Soft light behind a hero or a call to action. */
+  --glow: rgba(14, 159, 114, 0.14);
+}
+/* The pale band between light sections. Cards on it are plain Cloud. */
+.theme-tint {
+  --bg: var(--tint-bg);
+  --bg-2: color-mix(in srgb, var(--mint-dark) 10%, var(--cloud));
+  --surface: var(--cloud);
+  --surface-2: color-mix(in srgb, var(--mint-dark) 3%, var(--cloud));
+}
+.theme-dark,
 .site-footer,
 .announce {
   color-scheme: dark;
@@ -73,32 +118,12 @@
   --lead-text: var(--graphite);
   --lead-muted: rgba(16, 19, 22, 0.75);
   --shadow: 0 30px 80px -40px rgba(16, 19, 22, 0.95);
-}
-/* The lighter Graphite band between dark sections: Graphite 2 mixed into Graphite, cards one step lighter. */
-.theme-raised {
-  --bg: color-mix(in srgb, var(--graphite-2) 58%, var(--graphite));
-  --bg-2: color-mix(in srgb, var(--graphite-2) 85%, var(--graphite));
-  --surface: color-mix(in srgb, var(--cloud) 4%, var(--graphite-2));
-  --surface-2: color-mix(in srgb, var(--cloud) 8%, var(--graphite-2));
-}
-.theme-light {
-  color-scheme: light;
-  --bg: var(--cloud);
-  --bg-2: color-mix(in srgb, var(--graphite) 5%, var(--cloud));
-  --surface: var(--cloud);
-  --surface-2: color-mix(in srgb, var(--graphite) 4%, var(--cloud));
-  --text: var(--graphite);
-  --muted: rgba(16, 19, 22, 0.7);
-  --line: rgba(16, 19, 22, 0.1);
-  --line-2: rgba(16, 19, 22, 0.2);
-  --accent: var(--mint-dark);
-  --accent-ink: var(--graphite);
-  --on-accent: var(--graphite);
-  --ring: rgba(14, 159, 114, 0.28);
-  --lead-bg: var(--graphite);
-  --lead-text: var(--cloud);
-  --lead-muted: var(--muted-brand);
-  --shadow: 0 30px 60px -40px rgba(16, 19, 22, 0.35);
+  --card-shadow: none;
+  --btn-bg: var(--mint);
+  --btn-text: var(--graphite);
+  --btn-hover: color-mix(in srgb, var(--mint) 86%, var(--cloud));
+  --btn-arrow: currentColor;
+  --glow: rgba(47, 211, 161, 0.16);
 }
 .theme-accent {
   color-scheme: light;
@@ -118,6 +143,11 @@
   --lead-text: var(--cloud);
   --lead-muted: var(--muted-brand);
   --shadow: none;
+  --card-shadow: none;
+  --btn-bg: var(--graphite);
+  --btn-text: var(--cloud);
+  --btn-hover: var(--graphite-2);
+  --btn-arrow: var(--mint);
 }
 
 /* ---------- Base ---------- */
@@ -133,8 +163,8 @@ html {
 }
 body {
   margin: 0;
-  background: var(--graphite);
-  color: var(--cloud);
+  background: var(--cloud);
+  color: var(--graphite);
   font-family: var(--font-text);
   font-size: 17px;
   line-height: 1.7;
@@ -151,12 +181,17 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--graphite);
   outline-offset: 3px;
   border-radius: 4px;
 }
-.theme-light :focus-visible,
-.theme-accent :focus-visible {
+.theme-dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--mint);
+}
+/* The demo chat is a light window wherever it sits. */
+.chat :focus-visible,
+.console :focus-visible {
   outline-color: var(--graphite);
 }
 h1,
@@ -237,7 +272,7 @@ p {
   width: auto;
 }
 
-/* ---------- Sections and the blueprint frame ---------- */
+/* ---------- Sections ---------- */
 .section {
   position: relative;
   background: var(--bg);
@@ -245,53 +280,46 @@ p {
   padding-block: var(--section-y);
   isolation: isolate;
 }
-.section + .section {
+/* Two dark sections in a row keep a hairline between them; light bands are told apart by their colour. */
+.theme-dark + .theme-dark {
   border-top: 1px solid var(--line);
 }
-.frame {
-  position: absolute;
-  inset-block: 0;
-  inset-inline: 0;
-  margin-inline: auto;
-  width: calc(min(100% - 2 * var(--gutter), var(--container)) + 56px);
-  border-inline: 1px dashed var(--line);
-  pointer-events: none;
-  z-index: -1;
+/*
+ * A band whose top edge slants up towards the start side: the first tinted band of a page and the
+ * dark call to action. The slant is a corner of the section above, drawn in its colour inside this
+ * band's top padding, so it never covers any content.
+ */
+.theme-light + .section {
+  --prev-bg: var(--cloud);
 }
-.frame i {
-  position: absolute;
-  top: -6px;
-  width: 11px;
-  height: 11px;
+.theme-tint + .section {
+  --prev-bg: var(--tint-bg);
 }
-.frame i:first-child {
-  inset-inline-start: -6px;
+.theme-dark + .section {
+  --prev-bg: var(--graphite);
 }
-.frame i:last-child {
-  inset-inline-end: -6px;
+.theme-accent + .section {
+  --prev-bg: var(--mint);
 }
-.frame i::before,
-.frame i::after {
+.section + .theme-tint:not(.theme-tint ~ .theme-tint),
+.section + .cta.theme-dark {
+  padding-top: calc(var(--section-y) + var(--slant) * 0.6);
+}
+.section + .theme-tint:not(.theme-tint ~ .theme-tint)::before,
+.section + .cta.theme-dark::before {
   content: '';
   position: absolute;
-  background: var(--line-2);
+  top: -1px;
+  inset-inline: 0;
+  height: calc(var(--slant) + 1px);
+  background: var(--prev-bg, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+  z-index: 0;
 }
-.frame i::before {
-  inset-inline-start: 5px;
-  top: 0;
-  width: 1px;
-  height: 11px;
-}
-.frame i::after {
-  top: 5px;
-  inset-inline-start: 0;
-  width: 11px;
-  height: 1px;
-}
-@media (max-width: 760px) {
-  .frame {
-    display: none;
-  }
+[dir='rtl'] .section + .theme-tint:not(.theme-tint ~ .theme-tint)::before,
+[dir='rtl'] .section + .cta.theme-dark::before {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
 /* ---------- Titles ---------- */
@@ -308,7 +336,8 @@ p {
   line-height: 1.35;
 }
 .section-title {
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.15;
   margin: 0;
   text-wrap: balance;
 }
@@ -316,16 +345,17 @@ p {
   font-style: normal;
   color: var(--accent-ink);
 }
-.theme-dark .hl,
-.theme-raised .hl {
+.theme-dark .hl {
   background: linear-gradient(100deg, var(--mint) 10%, color-mix(in srgb, var(--mint) 55%, var(--cloud)) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-/* On Cloud, Mint Dark text would be too faint to read: the words stay Graphite on a Mint Dark marker. */
-.theme-light .hl {
-  background: linear-gradient(transparent 56%, rgba(14, 159, 114, 0.3) 56%, rgba(14, 159, 114, 0.3) 90%, transparent 90%);
+/* On Cloud, Mint Dark text would be too faint to read: the words stay Graphite over a Mint Dark stroke. */
+.theme-light .hl,
+.theme-tint .hl {
+  color: var(--text);
+  background: linear-gradient(transparent 72%, rgba(14, 159, 114, 0.38) 72%, rgba(14, 159, 114, 0.38) 90%, transparent 90%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding-inline: 0.08em;
@@ -334,29 +364,24 @@ p {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
-  margin: 0 0 18px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  gap: 0.7em;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--accent-ink);
 }
 :lang(en) .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
 }
-.eyebrow__num {
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-.eyebrow__slash {
-  color: var(--accent);
-  opacity: 0.8;
-}
-.eyebrow--plain {
-  color: inherit;
-  opacity: 0.8;
+.eyebrow__line {
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: none;
 }
 .lead {
   color: var(--muted);
@@ -406,8 +431,8 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.6em;
-  padding: 0.85em 1.35em;
-  border-radius: var(--radius-sm);
+  padding: 0.85em 1.5em;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
@@ -430,29 +455,23 @@ p {
   transform: scaleX(-1) translateX(3px);
 }
 .btn--primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+.btn--primary .btn__arrow {
+  color: var(--btn-arrow);
 }
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--accent) 86%, var(--cloud));
-}
-.theme-light .btn--primary {
-  background: var(--graphite);
-  color: var(--cloud);
-}
-.theme-light .btn--primary .btn__arrow {
-  color: var(--mint);
-}
-.theme-light .btn--primary:hover {
-  background: var(--graphite-2);
+  background: var(--btn-hover);
 }
 .btn--line {
-  border-color: var(--line-2);
+  border-color: color-mix(in srgb, var(--text) 40%, transparent);
   color: var(--text);
   background: transparent;
 }
 .btn--line:hover {
   border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
 }
 .btn--dark {
   background: var(--graphite);
@@ -611,17 +630,19 @@ p {
   top: 0;
   z-index: 50;
   color: var(--text);
-  background: rgba(16, 19, 22, 0.6);
-  backdrop-filter: saturate(140%) blur(14px);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  background: rgba(236, 239, 242, 0.78);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid transparent;
   transition:
     background-color 0.3s,
-    border-color 0.3s;
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 .site-header.is-scrolled {
-  background: rgba(16, 19, 22, 0.88);
+  background: rgba(236, 239, 242, 0.94);
   border-bottom-color: var(--line);
+  box-shadow: 0 10px 30px -24px rgba(16, 19, 22, 0.35);
 }
 .site-header__inner {
   display: flex;
@@ -648,8 +669,9 @@ p {
 }
 .site-nav ul a {
   position: relative;
-  font-size: 0.93rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text) 78%, transparent);
   transition: color 0.2s;
 }
 .site-nav ul a::after {
@@ -657,8 +679,9 @@ p {
   position: absolute;
   inset-inline: 0;
   bottom: -6px;
-  height: 1px;
-  background: var(--mint);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: var(--origin, left);
   transition: transform 0.3s var(--ease);
@@ -681,10 +704,11 @@ p {
   display: inline-flex;
   align-items: center;
   height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
+  font-weight: 500;
   color: var(--text);
 }
 .lang-switch:hover {
@@ -694,8 +718,8 @@ p {
   display: none;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  border-radius: var(--radius-pill);
   background: transparent;
   position: relative;
   cursor: pointer;
@@ -704,7 +728,7 @@ p {
   position: absolute;
   inset-inline: 12px;
   height: 1.5px;
-  background: var(--cloud);
+  background: var(--text);
   transition: transform 0.3s var(--ease);
 }
 .site-header__toggle span:first-child {
@@ -730,8 +754,9 @@ p {
     align-items: stretch;
     gap: 24px;
     padding: 24px var(--gutter) 32px;
-    background: var(--graphite);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px -30px rgba(16, 19, 22, 0.4);
     transform: translateY(-8px);
     opacity: 0;
     visibility: hidden;
@@ -784,7 +809,7 @@ p {
   max-height: 980px;
   inset-inline-end: -18vw;
   top: -30%;
-  background: radial-gradient(closest-side, rgba(47, 211, 161, 0.16), transparent 70%);
+  background: radial-gradient(closest-side, var(--glow), transparent 70%);
 }
 .flow-lines {
   position: absolute;
@@ -793,6 +818,11 @@ p {
   height: 100%;
   opacity: 0.85;
   color: var(--accent);
+}
+/* On light backgrounds the lines stay faint, so they never cross the text. */
+.theme-light .flow-lines,
+.theme-tint .flow-lines {
+  opacity: 0.35;
 }
 .flow-lines__p {
   stroke-dasharray: 6 10;
@@ -842,8 +872,9 @@ p {
   border: 1px solid var(--line-2);
   border-radius: 999px;
   font-size: 0.85rem;
+  font-weight: 500;
   color: var(--text);
-  background: rgba(236, 239, 242, 0.03);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
 .pulse-dot {
   position: relative;
@@ -871,7 +902,7 @@ p {
   }
 }
 .hero__title {
-  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
   margin: 0 0 24px;
@@ -912,8 +943,8 @@ p {
 }
 /*
  * A photo of people behind the assistant window: the photo fills the visual column, a compact window
- * overlaps its lower corner on the text side, the small cards sit on the photo, and a thin offset Mint
- * frame echoes the blueprint lines. Faces stay in the free upper part of the photo.
+ * overlaps its lower corner on the text side, the small cards sit on the photo, and a thin offset frame
+ * in the accent colour sits behind it. Faces stay in the free upper part of the photo.
  */
 .hero__stage {
   position: relative;
@@ -931,20 +962,12 @@ p {
   border: 1px solid var(--line-2);
   box-shadow: var(--shadow);
 }
-/* A Graphite fade at the bottom, where the window sits, so both stay readable. */
-.hero__photo .media::after {
-  content: '';
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(transparent, rgba(16, 19, 22, 0.55));
-  pointer-events: none;
-}
 .hero__photo::before {
   content: '';
   position: absolute;
   inset-block: 18px -18px;
   inset-inline: 18px -18px;
-  border: 1px solid rgba(47, 211, 161, 0.35);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 32px;
   z-index: -1;
 }
@@ -1052,12 +1075,11 @@ p {
 .console__window {
   position: relative;
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(27, 32, 38, 0.92), rgba(16, 19, 22, 0.96));
+  background: var(--surface);
   border: 1px solid var(--line-2);
   box-shadow:
-    0 0 0 1px rgba(47, 211, 161, 0.05),
-    0 40px 100px -40px rgba(16, 19, 22, 0.95),
-    0 0 120px -40px rgba(47, 211, 161, 0.35);
+    var(--card-shadow),
+    0 40px 90px -40px rgba(16, 19, 22, 0.45);
   overflow: hidden;
 }
 .console__bar {
@@ -1076,7 +1098,7 @@ p {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(236, 239, 242, 0.14);
+  background: var(--line-2);
 }
 .console__title {
   display: inline-flex;
@@ -1090,7 +1112,8 @@ p {
   align-items: center;
   gap: 6px;
   font-size: 0.78rem;
-  color: var(--mint);
+  font-weight: 500;
+  color: var(--accent-ink);
 }
 .console__status::before {
   content: '';
@@ -1120,16 +1143,17 @@ p {
 .console__msg p {
   margin: 0;
 }
+/* As in the demo chat: the visitor in a soft Mint Dark tint, the assistant in grey. */
 .console__msg--user {
   align-self: flex-end;
-  background: var(--mint);
-  color: var(--graphite);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--text);
   border-end-end-radius: 4px;
   animation-delay: 0.4s;
 }
 .console__msg--bot {
   align-self: flex-start;
-  background: var(--surface-2);
+  background: var(--bg-2);
   border: 1px solid var(--line);
   border-end-start-radius: 4px;
   animation-delay: 2.1s;
@@ -1141,8 +1165,8 @@ p {
   margin-top: 10px;
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(47, 211, 161, 0.35);
-  color: var(--mint);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent-ink);
   font-size: 0.76rem;
 }
 .console__cite::before {
@@ -1203,10 +1227,10 @@ p {
   gap: 2px;
   padding: 12px 16px;
   border-radius: 14px;
-  background: rgba(27, 32, 38, 0.9);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   border: 1px solid var(--line-2);
   backdrop-filter: blur(10px);
-  box-shadow: var(--shadow);
+  box-shadow: var(--card-shadow), var(--shadow);
   font-size: 0.78rem;
   color: var(--muted);
   animation: float 7s ease-in-out infinite;
@@ -1226,7 +1250,7 @@ p {
   animation-delay: -3.5s;
 }
 .float-card--2 strong {
-  color: var(--mint);
+  color: var(--accent-ink);
 }
 @keyframes msg-in {
   to {
@@ -1963,26 +1987,34 @@ p {
 }
 
 /* ---------- Sector tiles ---------- */
+/* Picture cards in an even grid: the photo on top with a small folded corner, then the text. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 280px;
-  gap: 16px;
+  gap: 20px;
 }
 .tile {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius);
-  background: var(--graphite-2);
-  color: var(--cloud);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
-.tile:first-child {
-  grid-column: span 2;
-  grid-row: span 2;
+.tile:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 34px 60px -38px rgba(16, 19, 22, 0.45);
 }
-.tile__media {
-  position: absolute;
-  inset: 0;
+.tile__media.media {
+  aspect-ratio: 16 / 10;
   border-radius: 0;
 }
 .tile__media img {
@@ -1991,70 +2023,73 @@ p {
 .tile:hover .tile__media img {
   transform: scale(1.05);
 }
-.tile__shade {
+.tile::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 19, 22, 0.05) 20%, rgba(16, 19, 22, 0.92) 100%);
+  top: 0;
+  inset-inline-start: 0;
+  width: 36px;
+  height: 36px;
+  background: color-mix(in srgb, var(--accent) 38%, var(--cloud));
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
+}
+[dir='rtl'] .tile::after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.tile__shade {
+  display: none;
 }
 .tile__body {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px 24px;
 }
 .tile__top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 .tile__icon {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(47, 211, 161, 0.16);
-  color: var(--mint);
-  backdrop-filter: blur(6px);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
 }
 .tile__num {
-  font-size: 0.8rem;
-  color: rgba(236, 239, 242, 0.6);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
 }
 .tile h3 {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 1.15rem;
-}
-.tile:first-child h3 {
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 700;
 }
 .tile p {
   margin: 0;
-  font-size: 0.9rem;
-  color: rgba(236, 239, 242, 0.72);
+  font-size: 0.95rem;
+  color: var(--muted);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
-  transition: color 0.3s;
-}
-.tile:hover p {
-  color: var(--cloud);
 }
 @media (max-width: 900px) {
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 240px;
   }
 }
 @media (max-width: 560px) {
   .tiles {
     grid-template-columns: 1fr;
-  }
-  .tile:first-child {
-    grid-column: auto;
-    grid-row: span 1;
   }
 }
 
@@ -2123,6 +2158,7 @@ p {
   color: var(--lead-muted);
 }
 .theme-light .bento__point--lead .bento__num,
+.theme-tint .bento__point--lead .bento__num,
 .theme-accent .bento__point--lead .bento__num {
   color: var(--mint);
 }
@@ -2369,9 +2405,8 @@ p {
 .theme-accent .cta__bg .flow-lines {
   opacity: 0.3;
 }
-/* On the dark site the call to action is lit from below by a soft Mint glow. */
-.cta.theme-dark .cta__bg::after,
-.cta.theme-raised .cta__bg::after {
+/* The dark call to action is lit from below by a soft Mint glow. */
+.cta.theme-dark .cta__bg::after {
   content: '';
   position: absolute;
   inset-inline: 8%;
@@ -2423,10 +2458,10 @@ p {
 .chat {
   border-radius: 20px;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line-2);
-  box-shadow: 0 40px 90px -50px rgba(16, 19, 22, 0.7);
+  box-shadow: var(--card-shadow), 0 40px 80px -50px rgba(16, 19, 22, 0.4);
 }
 .chat__header {
   display: flex;
@@ -2480,9 +2515,9 @@ p {
   flex: none;
 }
 .chat__sources li.is-active {
-  color: var(--mint);
-  background: rgba(47, 211, 161, 0.08);
-  border-color: rgba(47, 211, 161, 0.3);
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .chat__main {
   display: flex;
@@ -2510,15 +2545,16 @@ p {
 .chat__msg p {
   margin: 0;
 }
+/* The visitor's message in a soft Mint Dark tint, the assistant's in grey. */
 .chat__msg--user {
   align-self: flex-end;
-  background: var(--mint);
-  color: var(--graphite);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--text);
   border-end-end-radius: 4px;
 }
 .chat__msg--bot {
   align-self: flex-start;
-  background: var(--surface);
+  background: var(--bg-2);
   border: 1px solid var(--line);
   border-end-start-radius: 4px;
 }
@@ -2526,7 +2562,8 @@ p {
   display: inline-block;
   margin-top: 8px;
   font-size: 0.78rem;
-  color: var(--mint);
+  font-weight: 500;
+  color: var(--accent-ink);
 }
 .chat__typing {
   color: var(--muted);
@@ -2552,8 +2589,8 @@ p {
     color 0.2s;
 }
 .chip:hover:not(:disabled) {
-  border-color: var(--mint);
-  color: var(--mint);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 .chip:disabled {
   opacity: 0.5;
@@ -2577,7 +2614,8 @@ p {
 }
 .chat__form input:focus {
   outline: none;
-  border-color: var(--mint);
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 @media (max-width: 760px) {
   .chat__layout {
@@ -2668,6 +2706,7 @@ p {
 }
 /* On light sections the error colour is too faint for text: the message is Graphite, marked in the error colour. */
 .theme-light .field__error,
+.theme-tint .field__error,
 .theme-accent .field__error {
   color: var(--text);
   padding-inline-start: 10px;
@@ -2751,7 +2790,7 @@ p {
   font-size: clamp(5rem, 16vw, 10rem);
   line-height: 1;
   margin-bottom: 24px;
-  background: linear-gradient(180deg, var(--cloud), rgba(236, 239, 242, 0.2));
+  background: linear-gradient(180deg, var(--text) 35%, color-mix(in srgb, var(--text) 15%, transparent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2877,9 +2916,12 @@ p {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--mint);
-  color: var(--graphite);
-  box-shadow: 0 12px 30px -10px rgba(47, 211, 161, 0.6);
+  /* Graphite with a Mint icon and ring: it reads on the light bands and on the dark ones alike. */
+  background: var(--graphite);
+  color: var(--mint);
+  box-shadow:
+    0 0 0 1px rgba(47, 211, 161, 0.55),
+    0 14px 30px -12px rgba(16, 19, 22, 0.55);
   transition: transform 0.2s;
 }
 .wa-float:hover {
@@ -2928,46 +2970,54 @@ p {
  * the tags drift at its edge. On phones the tags line up under the picture.
  */
 .hero--orbit .hero__inner {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 }
+/*
+ * The hero picture: a tall rounded photo (made for people at work) with a thin offset Mint Dark frame,
+ * faint rings turning behind it, and the services floating at its edges as links.
+ */
 .orbit {
   position: relative;
-  width: min(100%, 600px);
+  width: min(100%, 520px);
   margin-inline: auto;
 }
 .orbit__stage {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
+  max-height: min(660px, calc(100svh - var(--header-h) - 150px));
+  margin-inline: auto;
 }
 .orbit__stage::before {
   content: '';
   position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(47, 211, 161, 0.28), transparent 72%);
-  filter: blur(30px);
+  inset-block: 22px -22px;
+  inset-inline: 22px -22px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  border-radius: 34px;
+  z-index: -1;
 }
 .orbit__ring {
   position: absolute;
+  inset: -14%;
   border-radius: 50%;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--line);
   pointer-events: none;
+  z-index: -2;
 }
 .orbit__ring--1 {
-  inset: 1%;
-  border-color: var(--line);
+  inset: -24%;
 }
 .orbit__ring--2 {
-  inset: 9%;
   border-style: dashed;
-  animation: orbit-spin 90s linear infinite;
+  border-color: var(--line-2);
+  animation: orbit-spin 120s linear infinite;
 }
 .orbit__ring--3 {
-  inset: 19%;
-  border-color: rgba(47, 211, 161, 0.3);
-  animation: orbit-spin 60s linear infinite reverse;
+  inset: -4%;
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: orbit-spin 80s linear infinite reverse;
 }
-/* A small Mint light travelling on each turning ring. */
+/* A small Mint Dark light travelling on each turning ring. */
 .orbit__ring--2::after,
 .orbit__ring--3::after {
   content: '';
@@ -2978,8 +3028,7 @@ p {
   height: 8px;
   margin-top: -4px;
   border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 14px 2px rgba(47, 211, 161, 0.7);
+  background: var(--accent);
 }
 .orbit__ring--3::after {
   top: 14%;
@@ -2994,35 +3043,25 @@ p {
 }
 .orbit__core {
   position: absolute;
-  inset: 6%;
-  border-radius: 50%;
-  -webkit-mask-image: radial-gradient(closest-side, var(--graphite) 64%, transparent 100%);
-  mask-image: radial-gradient(closest-side, var(--graphite) 64%, transparent 100%);
+  inset: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -48px rgba(16, 19, 22, 0.55);
+  background: var(--surface-2);
 }
 .orbit__art,
 .orbit__art.media {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background: none;
-}
-/* The placeholder badge sits inside the round picture, where the mask keeps it visible. */
-.orbit__art .media__badge {
-  top: 50%;
-  inset-inline-end: 50%;
-  transform: translate(50%, -50%);
-}
-[dir='rtl'] .orbit__art .media__badge {
-  transform: translate(-50%, -50%);
+  border-radius: inherit;
 }
 .orbit__orb {
   position: absolute;
-  inset: 24%;
-  border-radius: 50%;
+  inset: 0;
   background:
-    radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--mint) 70%, var(--cloud)) 0, transparent 38%),
-    radial-gradient(closest-side, rgba(47, 211, 161, 0.55), rgba(47, 211, 161, 0.08) 70%, transparent);
-  box-shadow: 0 0 120px 20px rgba(47, 211, 161, 0.2);
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 45%),
+    radial-gradient(circle at 75% 80%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 50%),
+    var(--surface-2);
 }
 .orbit__tags {
   position: absolute;
@@ -3042,60 +3081,73 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--graphite-2) 78%, transparent);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(236, 239, 242, 0.94);
   backdrop-filter: blur(10px);
   font-size: 0.9rem;
+  font-weight: 500;
   white-space: nowrap;
   color: var(--text);
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 36px -20px rgba(16, 19, 22, 0.45);
   transition:
     border-color 0.25s var(--ease),
-    color 0.25s var(--ease);
+    color 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
 .orbit__tag > a::before,
 .orbit__tag > span::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 10px rgba(47, 211, 161, 0.8);
+  background: var(--accent);
 }
 .orbit__tag > a:hover {
   border-color: var(--accent);
   color: var(--accent-ink);
+  transform: translateY(-2px);
 }
 .orbit__tag--1 {
-  top: 10%;
-  inset-inline-start: 0;
+  top: 7%;
+  inset-inline-start: -16%;
 }
 .orbit__tag--2 {
-  top: 24%;
-  inset-inline-end: -4%;
+  top: 22%;
+  inset-inline-end: -14%;
   animation-delay: -2.5s;
 }
 .orbit__tag--3 {
-  top: 50%;
-  inset-inline-start: -6%;
+  top: 45%;
+  inset-inline-start: -20%;
   animation-delay: -5s;
 }
 .orbit__tag--4 {
-  top: 64%;
-  inset-inline-end: -2%;
+  top: 60%;
+  inset-inline-end: -16%;
   animation-delay: -1.5s;
 }
 .orbit__tag--5 {
-  bottom: 6%;
-  inset-inline-start: 14%;
+  bottom: 7%;
+  inset-inline-start: -10%;
   animation-delay: -4s;
 }
 .orbit__tag--6 {
-  top: 0;
-  inset-inline-end: 22%;
+  bottom: -3%;
+  inset-inline-end: 8%;
   animation-delay: -6s;
+}
+@media (max-width: 1180px) {
+  .orbit__tag--1,
+  .orbit__tag--3,
+  .orbit__tag--5 {
+    inset-inline-start: -6%;
+  }
+  .orbit__tag--2,
+  .orbit__tag--4 {
+    inset-inline-end: -6%;
+  }
 }
 @media (max-width: 980px) {
   .hero--orbit .hero__inner {
@@ -3104,13 +3156,21 @@ p {
   .orbit {
     width: min(100%, 460px);
   }
+  .orbit__stage {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+  .orbit__stage::before {
+    inset-block: 14px -14px;
+    inset-inline: 14px -14px;
+  }
   .orbit__tags {
     position: static;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 34px;
   }
   .orbit__tag {
     position: static;
@@ -3149,14 +3209,16 @@ p {
   grid-auto-flow: dense;
   gap: 20px;
 }
+/* A card with its picture set inside a thin margin, the icon at the picture's edge, then the text. */
 .svc-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 22px;
+  padding: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
-  overflow: hidden;
+  box-shadow: var(--card-shadow);
   transition:
     transform 0.35s var(--ease),
     border-color 0.35s var(--ease),
@@ -3167,20 +3229,10 @@ p {
 }
 .svc-card__media .media {
   aspect-ratio: 16 / 10;
-  border-radius: 0;
+  border-radius: calc(var(--radius) - 6px);
 }
 .svc-card__media .media img {
   transition: transform 0.8s var(--ease);
-}
-/* The picture fades into the card, so title and picture read as one piece. */
-.svc-card__media::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 45%;
-  background: linear-gradient(transparent, var(--surface));
-  pointer-events: none;
 }
 .svc-card__body {
   position: relative;
@@ -3188,35 +3240,41 @@ p {
   flex-direction: column;
   gap: 10px;
   flex: 1;
-  margin-top: -30px;
-  padding: 0 24px 24px;
+  padding: 26px 12px 12px;
 }
 .svc-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+/* The icon sits on the picture's lower edge, at the end side. */
+.svc-card__body > .svc-card__top .svc-card__icon {
+  position: absolute;
+  top: -24px;
+  inset-inline-end: 16px;
+}
 .svc-card__icon {
   display: inline-grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--graphite) 70%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border: 3px solid var(--surface);
   color: var(--accent);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -14px rgba(16, 19, 22, 0.45);
 }
 .svc-card__num {
   font-size: 0.85rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: var(--accent-ink);
 }
 .svc-card__title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  line-height: 1.4;
-  margin: 6px 0 0;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 2px 0 0;
 }
 .svc-card__summary {
   margin: 0;
@@ -3261,7 +3319,7 @@ p {
 .svc-row--link:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 30px 70px -36px rgba(47, 211, 161, 0.35);
+  box-shadow: 0 34px 60px -38px rgba(16, 19, 22, 0.45);
 }
 .svc-card--link:hover .media img,
 .svc-row--link:hover .media img {
@@ -3291,21 +3349,17 @@ p {
     min-height: 300px;
     aspect-ratio: auto;
   }
-  .svc-card--wide .svc-card__media::after {
-    inset-block: 0;
-    inset-inline: auto 0;
-    width: 45%;
-    height: auto;
-    background: linear-gradient(to right, transparent, var(--surface));
-  }
-  [dir='rtl'] .svc-card--wide .svc-card__media::after {
-    background: linear-gradient(to left, transparent, var(--surface));
-  }
   .svc-card--wide .svc-card__body {
     flex: 1;
     justify-content: center;
     margin: 0;
-    padding: 32px;
+    padding: 24px 28px;
+  }
+  /* Beside the picture the icon simply leads the text. */
+  .svc-card--wide .svc-card__body > .svc-card__top .svc-card__icon {
+    position: static;
+    border-color: transparent;
+    box-shadow: none;
   }
   .svc-card--wide .svc-card__title {
     font-size: clamp(1.4rem, 2vw, 1.75rem);
@@ -3349,7 +3403,7 @@ p {
   max-height: 920px;
   inset-inline-end: -16vw;
   top: -30%;
-  background: radial-gradient(closest-side, rgba(47, 211, 161, 0.16), transparent 70%);
+  background: radial-gradient(closest-side, var(--glow), transparent 70%);
 }
 .svc-index-hero,
 .svc-hero {
@@ -3394,8 +3448,9 @@ p {
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--cloud) 3%, transparent);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
   font-size: 0.88rem;
+  font-weight: 500;
   transition:
     border-color 0.25s var(--ease),
     background-color 0.25s var(--ease);
@@ -3432,10 +3487,11 @@ p {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 56px);
   align-items: center;
-  padding: clamp(14px, 1.6vw, 18px);
-  border-radius: 26px;
+  padding: clamp(12px, 1.4vw, 16px);
+  border-radius: calc(var(--radius) + 4px);
   background: var(--surface);
   border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
   transition:
     transform 0.35s var(--ease),
     border-color 0.35s var(--ease),
@@ -3471,7 +3527,7 @@ p {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(47, 211, 161, 0.7);
+  -webkit-text-stroke: 1.2px color-mix(in srgb, var(--accent) 75%, transparent);
 }
 .svc-row__title {
   font-family: var(--font-display);
@@ -3531,10 +3587,8 @@ p {
 .svc-hero__frame .media {
   aspect-ratio: 16 / 11;
   border-radius: 28px;
-  border: 1px solid var(--line-2);
-  box-shadow:
-    var(--shadow),
-    0 0 120px -30px rgba(47, 211, 161, 0.35);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 80px -48px rgba(16, 19, 22, 0.55);
 }
 /* The floating tags sit near the top corners: the picture code goes to the bottom. */
 .svc-hero__frame .media__badge {
@@ -3548,7 +3602,7 @@ p {
   position: absolute;
   inset-block: 16px -16px;
   inset-inline: 16px -16px;
-  border: 1px solid rgba(47, 211, 161, 0.35);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 42%, transparent);
   border-radius: 32px;
   z-index: -1;
 }
@@ -3562,9 +3616,9 @@ p {
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: var(--mint);
-  color: var(--graphite);
-  box-shadow: 0 20px 40px -18px rgba(47, 211, 161, 0.7);
+  background: var(--graphite);
+  color: var(--mint);
+  box-shadow: 0 20px 40px -18px rgba(16, 19, 22, 0.6);
   animation: float 7s ease-in-out infinite;
 }
 .svc-hero__tags {
@@ -3580,22 +3634,24 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 9px 16px;
   border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: color-mix(in srgb, var(--graphite) 78%, transparent);
+  border: 1px solid var(--line);
+  background: rgba(236, 239, 242, 0.94);
+  color: var(--graphite);
   backdrop-filter: blur(10px);
   font-size: 0.86rem;
+  font-weight: 500;
   white-space: nowrap;
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 36px -20px rgba(16, 19, 22, 0.45);
   animation: float 6s ease-in-out infinite;
 }
 .svc-tag::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--mint);
+  background: var(--mint-dark);
 }
 .svc-tag--1 {
   top: 12%;
@@ -3842,7 +3898,7 @@ p {
   inset-inline: 10%;
   bottom: -60%;
   height: 100%;
-  background: radial-gradient(closest-side, rgba(47, 211, 161, 0.2), transparent 75%);
+  background: radial-gradient(closest-side, var(--glow), transparent 75%);
 }
 .svc-request .split__side .lead {
   margin-top: 20px;

@@ -88,7 +88,7 @@ export const DemoChat = ({ companyName, greeting, placeholder, fallback, knowled
           <i />
           <i />
         </span>
-        <img src="/haxm-mark-on-dark.svg" alt="" width={18} height={18} />
+        <img src="/haxm-mark-on-light.svg" alt="" width={18} height={18} />
         <span>{companyName}</span>
       </div>
       <div className="chat__layout">

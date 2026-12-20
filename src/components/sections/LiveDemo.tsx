@@ -6,10 +6,10 @@ import { DemoChat } from './DemoChat'
 import { Section, SectionHead } from './Section'
 import type { SectionContext } from './types'
 
-export const LiveDemo = ({ block, t, theme, index }: { block: LiveDemoBlock } & SectionContext) => (
+export const LiveDemo = ({ block, t, theme }: { block: LiveDemoBlock } & SectionContext) => (
   <Section anchor={block.anchorId} theme={theme} className="demo">
     <div className="container">
-      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} index={index} align="split">
+      <SectionHead eyebrow={block.eyebrow} title={block.title} intro={block.intro} align="split">
         {block.disclaimer ? <p className="demo__disclaimer">{block.disclaimer}</p> : null}
       </SectionHead>
       <DemoChat

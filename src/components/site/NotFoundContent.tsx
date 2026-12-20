@@ -5,7 +5,7 @@ import { dirFor, type Locale, locales, ui, type UiStrings } from '@/lib/i18n'
 
 /** 404 message in both languages: a not-found page is not told which language the visitor wanted. */
 export const NotFoundContent = ({ texts }: { texts?: Partial<Record<Locale, UiStrings>> }) => (
-  <section className="section theme-dark not-found">
+  <section className="section theme-light not-found">
     <div className="container container--narrow">
       <h1 className="not-found__code">404</h1>
       {locales.map((l) => (

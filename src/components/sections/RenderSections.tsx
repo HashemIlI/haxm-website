@@ -15,7 +15,7 @@ import { LogoStrip } from './LogoStrip'
 import { Problem } from './Problem'
 import { RichTextSection } from './RichTextSection'
 import { Sectors } from './Sectors'
-import { sectionId, type Theme } from './Section'
+import { nextTheme, sectionId, type Theme } from './Section'
 import { Services } from './Services'
 import { Stats } from './Stats'
 import { Testimonials } from './Testimonials'
@@ -37,24 +37,24 @@ type Props = {
 
 /** Sections that sit on the same background as the one before them. */
 const FOLLOWERS = new Set<Block['blockType']>(['logoStrip', 'stats'])
-/** Sections that get no running number in their label. */
-const UNNUMBERED = new Set<Block['blockType']>(['hero', 'logoStrip', 'stats', 'cta', 'richText'])
 
 /**
- * "Automatic" keeps the site dark, as the brand kit asks: sections alternate
- * Graphite and a slightly lighter Graphite band, so any order set in the
- * dashboard still reads as separate sections. The header and a page's own
- * title sit on Graphite, so the first automatic section is the lighter band.
- * A background chosen in the dashboard always wins.
+ * "Automatic" keeps the site light (daytime): sections alternate Cloud and a
+ * pale mint-grey band, so any order set in the dashboard still reads as
+ * separate sections. The hero is light; a call to action is a Graphite band
+ * that, with the Graphite footer, closes the page.
+ * The header and a page's own title sit on Cloud, so the first automatic
+ * section after them is the tint. A background chosen in the dashboard always wins.
  */
-const resolveThemes = (blocks: Block[], after: Theme = 'dark'): Theme[] => {
+const resolveThemes = (blocks: Block[], after: Theme = 'light'): Theme[] => {
   let previous: Theme = after
   return blocks.map((b, i) => {
     let theme: Theme
     if (b.theme && b.theme !== 'auto') theme = b.theme
-    else if (b.blockType === 'hero') theme = 'dark'
+    else if (b.blockType === 'hero') theme = 'light'
+    else if (b.blockType === 'cta') theme = 'dark'
     else if (i > 0 && FOLLOWERS.has(b.blockType)) theme = previous
-    else theme = previous === 'dark' ? 'raised' : 'dark'
+    else theme = nextTheme(previous)
     previous = theme
     return theme
   })
@@ -64,12 +64,11 @@ const resolveThemes = (blocks: Block[], after: Theme = 'dark'): Theme[] => {
 export const RenderSections = ({ sections, locale, t, settings, whatsapp, after }: Props) => {
   const visible = sections.filter((b) => !b.hidden)
   const themes = resolveThemes(visible, after)
-  let counter = 0
   return (
     <>
       {visible.map((block, i) => {
         const key = block.id ?? `${block.blockType}-${i}`
-        const ctx = { locale, t, theme: themes[i] ?? 'dark', index: UNNUMBERED.has(block.blockType) ? undefined : ++counter }
+        const ctx = { locale, t, theme: themes[i] ?? 'light' }
         switch (block.blockType) {
           case 'hero':
             return <Hero key={key} block={block} {...ctx} nextAnchor={sectionId(visible[i + 1]?.anchorId)} />
