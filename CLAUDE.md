@@ -102,11 +102,11 @@ On an error the action sends back what the visitor typed, so the form keeps it, 
 
 - No client logos, testimonials, accuracy percentages or invented numbers until there are real clients.
 - No prices on the site.
-- Images: real screenshots of HAXM.AI work (with fake data), sector photos tinted to the palette, the founder's real photo. AI-generated images only for abstract backgrounds, never people or offices.
-- Photos of people (the people photo `H02`, the founder photo `F01`, sector tiles): real photos only, the team's own or stock photos whose licence allows commercial use and covers the people shown (model release). Don't add third-party photos to the repository.
+- Images: every picture is made with AI, people included. The owner decided this in December 2026, in place of the earlier rule (real photos for people, real screenshots for the use cases). Pictures of people show Saudi men and women at work in bright, modern places; 3D renders cover the service cards, one wide picture on each service page and the call-to-action backdrop. No text in pictures. The prompts and the full rules are in `docs/image-prompts.md`.
+- No AI picture stands for a real, named person. The site labels `F01` as the founder's photo, so it is a consultation scene, not an AI portrait: use a real photo of the founder when there is one. No AI clients or testimonials either. Upload pictures in the dashboard; don't add them to the repository.
 - Manhal screenshots: use dummy data and don't name the client without permission.
 - Every image needs alt text in both languages.
-- Seeded images are placeholders: abstract drawings in the palette (`src/seed/placeholders.ts`, light colours; `paletteFor` keeps the call-to-action backdrop dark) with `isPlaceholder` ticked and a "Placeholder image" badge that shows their code (`slot`: H01, S01-A, T01…). `docs/image-prompts.md` gives every code a ready prompt (or a brief for real photos and screenshots) and its size: keep it in step when you add a placeholder. Replace them in Pictures (الصور, the `media` collection, sortable by code); the welcome panel counts the ones left.
+- Seeded images are placeholders: abstract drawings in the palette (`src/seed/placeholders.ts`, light colours; `paletteFor` keeps the call-to-action backdrop dark) with `isPlaceholder` ticked and a "Placeholder image" badge that shows their code (`slot`: H01, S01-A, T01…). `docs/image-prompts.md` gives every code a ready AI prompt and its size (and alt text for pictures of people): keep it in step when you add a placeholder. Replace them in Pictures (الصور, the `media` collection, sortable by code); the welcome panel counts the ones left.
 
 ## Production checklist
 
