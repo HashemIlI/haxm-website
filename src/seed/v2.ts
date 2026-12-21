@@ -16,8 +16,10 @@ export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
  * 8: a more professional wording, and a service area of Riyadh, Makkah and Jeddah (the owner's request,
  *    December 2026): src/seed/v8.ts. The texts in this file and in v4.ts are what the earlier versions
  *    wrote, and v8.ts still looks for them: the current copy is in content.ts and services.ts.
+ * 9: two small changes of wording: criteria of success in the approach, and «مناطق الخدمة» for the service
+ *    area in Arabic (src/seed/v9.ts).
  */
-export const CONTENT_VERSION = 8
+export const CONTENT_VERSION = 9
 
 /** Version 3: the temporary photo of people at work behind the hero's assistant window. */
 export const heroPhoto = {

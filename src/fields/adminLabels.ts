@@ -41,7 +41,7 @@ const fieldLabels: Record<string, AdminText> = {
   phone: { en: 'Phone', ar: 'الهاتف' },
   message: { en: 'Message', ar: 'الرسالة' },
   service: { en: 'Service', ar: 'الخدمة' },
-  location: { en: 'Service area', ar: 'نطاق الخدمة' },
+  location: { en: 'Service area', ar: 'مناطق الخدمة' },
   whatsapp: { en: 'WhatsApp', ar: 'واتساب' },
   sections: { en: 'Sections', ar: 'الأقسام' },
   seo: { en: 'Search engines', ar: 'محركات البحث' },

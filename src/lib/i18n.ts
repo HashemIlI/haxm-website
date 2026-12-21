@@ -52,7 +52,7 @@ const ar = {
   learnMore: 'اعرف المزيد',
   emailLabel: 'البريد الإلكتروني',
   whatsappLabel: 'واتساب',
-  locationLabel: 'نطاق الخدمة',
+  locationLabel: 'مناطق الخدمة',
   contactColumn: 'تواصل معنا',
   pagesColumn: 'الشركة',
   outcome: 'النتيجة',

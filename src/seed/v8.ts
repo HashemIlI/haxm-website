@@ -24,7 +24,7 @@ type Row = Record<string, unknown> & { id?: string; blockType?: string }
 type Doc = Record<string, unknown> & { id: number; slug?: string | null }
 type RichText = ReturnType<typeof doc>
 /** For each language, what every seeded text becomes. The key is where the text sits and what it said. */
-type Swaps = Record<Locale, Map<string, string>>
+export type Swaps = Record<Locale, Map<string, string>>
 
 const locales: Locale[] = ['ar', 'en']
 const isBi = (v: unknown): v is Bi => typeof v === 'object' && v !== null && (v as Bi).__bi === true
@@ -34,7 +34,7 @@ const empty = (v: unknown) => v === undefined || v === null || v === ''
 /** Where a text sits, without row numbers (an editor may have moved or added rows) but with the section's type. */
 const inField = (path: string, key: string) => (path ? `${path}.${key}` : key)
 const inRow = (path: string, row: unknown) => (isObject(row) && row.blockType ? `${path}.${row.blockType}` : path)
-const textKey = (path: string, text: string) => `${path}\n${text}`
+export const textKey = (path: string, text: string) => `${path}\n${text}`
 
 const pair = (before: unknown, after: unknown, path: string, out: Swaps): void => {
   if (isBi(before) && isBi(after)) {
@@ -103,7 +103,11 @@ const findBoth = async (payload: Payload, collection: 'services' | 'sectors' | '
   return { ar: await find('ar'), en: await find('en') }
 }
 
-const rewriteDocs = async (payload: Payload, collection: 'services' | 'sectors' | 'use-cases' | 'faqs', swapsOf: (d: Doc) => Swaps | undefined) => {
+export const rewriteDocs = async (
+  payload: Payload,
+  collection: 'services' | 'sectors' | 'use-cases' | 'faqs' | 'pages',
+  swapsOf: (d: Doc) => Swaps | undefined,
+) => {
   const docs = await findBoth(payload, collection)
   const changed = new Set<number>()
   for (const locale of locales) {
@@ -172,14 +176,14 @@ const rewriteHomepage = async (payload: Payload, swaps: Swaps, before: Copy, aft
   return changed
 }
 
-const rewriteSettings = async (payload: Payload, swaps: Swaps) => {
-  const find = (locale: Locale) => payload.findGlobal({ slug: 'site-settings', locale, depth: 0 })
+export const rewriteGlobal = async (payload: Payload, slug: 'homepage' | 'site-settings', swaps: Swaps) => {
+  const find = (locale: Locale) => payload.findGlobal({ slug, locale, depth: 0 })
   const saved = { ar: await find('ar'), en: await find('en') }
   let changed = false
   for (const locale of locales) {
     const data = reworded(saved[locale], swaps[locale])
     if (!Object.keys(data).length) continue
-    await payload.updateGlobal({ slug: 'site-settings', locale, data: data as never, depth: 0 })
+    await payload.updateGlobal({ slug, locale, data: data as never, depth: 0 })
     changed = true
   }
   return changed
@@ -318,7 +322,7 @@ export const upgradeV8 = async (payload: Payload) => {
   }
 
   const done = [
-    (await rewriteSettings(payload, swaps.settings)) && 'site settings',
+    (await rewriteGlobal(payload, 'site-settings', swaps.settings)) && 'site settings',
     (await rewriteHomepage(payload, swaps.homepage, before, after)) && 'homepage',
     tally(await rewriteDocs(payload, 'services', (d) => swaps.services.get(d.slug ?? '')), 'service'),
     tally(await rewriteDocs(payload, 'sectors', () => swaps.sectors), 'sector'),

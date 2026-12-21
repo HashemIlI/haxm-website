@@ -215,7 +215,7 @@ export const content = async (image: ImageFn) => {
             'تدريب فريقك ومواصلة الدعم بعد الإطلاق',
             'تواصل مباشر مع المهندس المسؤول عن مشروعك',
           ]),
-          h('نطاق خدماتنا'),
+          h('مناطق الخدمة'),
           p('نقدّم خدماتنا في الرياض ومكة المكرمة وجدة.'),
         ]),
         en: doc([
@@ -480,7 +480,7 @@ export const content = async (image: ImageFn) => {
           { value: '2', label: t('لغتان في كل حل: العربية والإنجليزية', 'Languages in every solution: Arabic and English') },
           { value: '10', label: t('خدمات متخصصة، من خدمة العملاء إلى الرؤية الحاسوبية', 'Specialised services, from customer service to computer vision') },
           { value: '30', suffix: t('دقيقة', 'min'), label: t('استشارة مجانية لدراسة احتياجك', 'Free consultation to understand your needs') },
-          { value: '3', suffix: t('مدن', 'cities'), label: t('نطاق خدماتنا: الرياض ومكة المكرمة وجدة', 'Our service area: Riyadh, Makkah and Jeddah') },
+          { value: '3', suffix: t('مدن', 'cities'), label: t('نقدّم فيها خدماتنا: الرياض ومكة المكرمة وجدة', 'Our service area: Riyadh, Makkah and Jeddah') },
         ],
       },
       {
@@ -595,7 +595,10 @@ export const content = async (image: ImageFn) => {
           {
             icon: 'search',
             title: t('التحليل', 'Understand'),
-            description: t('نناقش احتياجك، ونراجع بياناتك وطريقة العمل الحالية.', 'We discuss your needs and review your data and current processes.'),
+            description: t(
+              'نناقش احتياجك، ونراجع بياناتك وطريقة العمل الحالية، ونتفق على معايير النجاح.',
+              'We discuss your needs, review your data and current processes, and agree on success criteria.',
+            ),
           },
           {
             icon: 'layers',
@@ -610,7 +613,10 @@ export const content = async (image: ImageFn) => {
           {
             icon: 'gauge',
             title: t('القياس', 'Measure'),
-            description: t('نتابع النتائج معك، ونطوّر الحل بناءً عليها.', 'We track the results with you and improve the solution accordingly.'),
+            description: t(
+              'نقيس النتائج وفق المعايير المتفق عليها، ونواصل تطوير الحل.',
+              'We measure the results against the agreed criteria and continue to improve the solution.',
+            ),
           },
         ],
       },

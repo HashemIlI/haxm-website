@@ -57,7 +57,7 @@ const uiLabels: Record<keyof UiStrings, AdminText> = {
   learnMore: { en: 'Card link with no text', ar: 'رابط البطاقة بدون نص' },
   emailLabel: { en: 'Contact: email label', ar: 'التواصل: عنوان البريد' },
   whatsappLabel: { en: 'Contact: WhatsApp label', ar: 'التواصل: عنوان واتساب' },
-  locationLabel: { en: 'Contact: service area label', ar: 'التواصل: عنوان نطاق الخدمة' },
+  locationLabel: { en: 'Contact: service area label', ar: 'التواصل: عنوان مناطق الخدمة' },
   contactColumn: { en: 'Footer: contact column title', ar: 'التذييل: عنوان عمود التواصل' },
   pagesColumn: { en: 'Footer: pages column title', ar: 'التذييل: عنوان عمود الصفحات' },
   outcome: { en: 'Services: outcome heading', ar: 'الخدمات: عنوان النتيجة' },

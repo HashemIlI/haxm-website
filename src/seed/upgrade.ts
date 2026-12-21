@@ -31,6 +31,9 @@
  *   - a more professional wording in both languages and a service area of Riyadh, Makkah and Jeddah,
  *     only where a text is still exactly as seeded; adds the question about the cities, and gives
  *     uploaded pictures that are still described as temporary their real description;
+ *   version 9 (December 2026; src/seed/v9.ts):
+ *   - two small changes of wording, only where a text is still exactly as version 8 wrote it: the
+ *     approach names the criteria of success, and the Arabic name of the service area is clearer;
  *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
  *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
@@ -80,6 +83,7 @@ import {
   whyUsRealProjects,
 } from './v4'
 import { upgradeV8 } from './v8'
+import { upgradeV9 } from './v9'
 
 type Row = Record<string, unknown> & { blockType?: string; id?: string }
 
@@ -574,6 +578,7 @@ const run = async () => {
     payload.logger.info(`Version 7: the dashboard opens texts in English first (${cleared} saved dashboard language choice${cleared === 1 ? '' : 's'} cleared).`)
   }
   if (version < 8) await upgradeV8(payload)
+  if (version < 9) await upgradeV9(payload)
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)
