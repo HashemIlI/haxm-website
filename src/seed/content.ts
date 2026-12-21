@@ -262,6 +262,9 @@ export const content = async (image: ImageFn) => {
       },
       {
         blockType: 'liveDemo',
+        // Hidden for now at the owner's request (December 2026): untick "Hide this section" to show it,
+        // and the links that point at it (menu, buttons, footer, announcement bar) show with it.
+        hidden: true,
         anchorId: 'demo',
         eyebrow: t('جرّب بنفسك', 'Try it yourself'),
         title: titled('liveDemo', t('مساعد يجيب بالعربية من ملفات شركة', 'An assistant that answers in Arabic from company files')),

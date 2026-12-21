@@ -15,9 +15,9 @@ const nextConfig: NextConfig = {
     // Branded 404 (src/app/global-not-found.tsx) for URLs outside /ar and /en.
     globalNotFound: true,
   },
-  // Arabic is the default language.
+  // English is the default language (defaultLocale in src/lib/i18n.ts).
   async redirects() {
-    return [{ source: '/', destination: '/ar', permanent: false }]
+    return [{ source: '/', destination: '/en', permanent: false }]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

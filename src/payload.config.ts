@@ -86,6 +86,8 @@ export default buildConfig({
     supportedLanguages: { ar, en },
     fallbackLanguage: 'ar',
   },
+  // The site opens in English (defaultLocale in src/lib/i18n.ts). The dashboard still opens each text in
+  // Arabic, and an English text left empty shows the Arabic one instead of nothing, as before.
   localization: {
     locales: [
       { label: 'العربية', code: 'ar', rtl: true },

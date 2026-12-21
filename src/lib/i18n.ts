@@ -1,13 +1,14 @@
-export const locales = ['ar', 'en'] as const
+/** English first: it is the site's default language (December 2026, the owner's request). */
+export const locales = ['en', 'ar'] as const
 export type Locale = (typeof locales)[number]
-export const defaultLocale: Locale = 'ar'
+export const defaultLocale: Locale = 'en'
 
 export const isLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value)
 export const dirFor = (locale: Locale) => (locale === 'ar' ? 'rtl' : 'ltr')
 export const otherLocale = (locale: Locale): Locale => (locale === 'ar' ? 'en' : 'ar')
 
-/** The switcher shows the other language in its own script. */
-export const localeNames: Record<Locale, string> = { ar: 'العربية', en: 'English' }
+/** The language switch shows both languages, each in its own script. */
+export const localeShortNames: Record<Locale, string> = { en: 'EN', ar: 'عربي' }
 
 /**
  * A few fixed interface strings: screen-reader labels, system messages and the

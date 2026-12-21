@@ -4,6 +4,9 @@ const SCHEME = /^([a-z][a-z0-9+.-]*):/i
 const UNSAFE_SCHEMES = new Set(['javascript', 'data', 'vbscript'])
 const LOCALE_PREFIX = new RegExp(`^/(${locales.join('|')})(?=[/?#]|$)`)
 
+/** Turns the anchor typed in the dashboard into a safe id (used by sections and by links to them). */
+export const sectionId = (anchor?: string | null) => (anchor ? anchor.replace(/[^a-zA-Z0-9-_]/g, '') || undefined : undefined)
+
 /** Links that leave the site: other websites, mailto:, tel:, wa.me… */
 export const isExternal = (href: string) => href.startsWith('//') || SCHEME.test(href)
 
@@ -12,7 +15,7 @@ export const isWebUrl = (href: string) => /^(https?:)?\/\//i.test(href)
 
 /**
  * Turns a link typed in the dashboard into a URL for the current language:
- *   '#services' -> '/ar#services', '/about' -> '/ar/about', 'about' -> '/ar/about'.
+ *   '#services' -> '/en#services', '/about' -> '/en/about', 'about' -> '/en/about' (or /ar/… on Arabic pages).
  * Links that already name a language ('/en/about', '/ar#contact') and external links are kept.
  */
 export const localizeHref = (href: string | null | undefined, locale: Locale): string => {
@@ -40,7 +43,7 @@ const segment = (value: string) => {
   }
 }
 
-/** The same path in the default language, for URLs that name no language: ('about') -> '/ar/about'. */
+/** The same path in the default language, for URLs that name no language: ('about') -> '/en/about'. */
 export const withDefaultLocale = (...segments: string[]) => `/${defaultLocale}/${segments.map(segment).join('/')}`
 
 /** The services page, and the page of one service (no page until the service has an address). */

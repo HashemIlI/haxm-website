@@ -2,7 +2,7 @@
 
 import { headers } from 'next/headers'
 
-import { isLocale } from '@/lib/i18n'
+import { defaultLocale, isLocale } from '@/lib/i18n'
 import { getPayloadClient, getUi } from '@/lib/payload'
 import { rateLimit } from '@/lib/rateLimit'
 
@@ -40,7 +40,7 @@ const clientIp = async () => {
 
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   const localeRaw = clean(formData.get('locale'), 5)
-  const locale = isLocale(localeRaw) ? localeRaw : 'ar'
+  const locale = isLocale(localeRaw) ? localeRaw : defaultLocale
   const t = await getUi(locale)
 
   // Bots fill the hidden field; pretend it worked and store nothing.

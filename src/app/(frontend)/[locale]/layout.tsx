@@ -6,9 +6,10 @@ import { Header } from '@/components/site/Header'
 import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
 import { WhatsAppFloat } from '@/components/site/WhatsAppButton'
 import { fontVariables } from '@/lib/fonts'
+import { withoutLinksTo } from '@/lib/hiddenSections'
 import { defaultLocale, dirFor, isLocale, locales } from '@/lib/i18n'
 import { whatsappHref } from '@/lib/links'
-import { getFooterPages, getSettings, getUi } from '@/lib/payload'
+import { getFooterPages, getHiddenAnchors, getSettings, getUi } from '@/lib/payload'
 import { openGraphFor, siteUrl } from '@/lib/seo'
 
 import '../styles.css'
@@ -45,11 +46,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale: requested } = await params
-  // A URL without a language (/about) is redirected by its page to /ar/about. Meanwhile the layout renders
-  // in Arabic instead of calling notFound(): from the root layout Next.js can only show its plain default 404.
+  // A URL without a language (/about) is redirected by its page to /en/about. Meanwhile the layout renders
+  // in English instead of calling notFound(): from the root layout Next.js can only show its plain default 404.
   const locale = isLocale(requested) ? requested : defaultLocale
 
-  const [settings, pages, t] = await Promise.all([getSettings(locale), getFooterPages(locale), getUi(locale)])
+  const [stored, pages, t, hiddenAnchors] = await Promise.all([getSettings(locale), getFooterPages(locale), getUi(locale), getHiddenAnchors(locale)])
+  // The menu, the header button, the announcement bar and the footer leave out links to a hidden section.
+  const settings = withoutLinksTo(stored, hiddenAnchors)
   const wa = settings.showFloatingWhatsApp ? whatsappHref(settings.whatsappNumber, settings.whatsappMessage) : null
 
   return (

@@ -2,6 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import { hiddenAnchorsOf } from './hiddenSections'
 import { type Locale, uiWith } from './i18n'
 
 export const getPayloadClient = cache(async () => getPayload({ config }))
@@ -15,6 +16,9 @@ export const getHomepage = cache(async (locale: Locale) => {
   const payload = await getPayloadClient()
   return payload.findGlobal({ slug: 'homepage', locale, depth: 1 })
 })
+
+/** The anchors of the hidden homepage sections: the links that point at them are left out everywhere. */
+export const getHiddenAnchors = cache(async (locale: Locale) => hiddenAnchorsOf((await getHomepage(locale)).sections))
 
 type ListSlug = 'services' | 'sectors' | 'use-cases' | 'faqs'
 

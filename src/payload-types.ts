@@ -269,7 +269,7 @@ export interface Media {
  */
 export interface HeroBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   eyebrow?: string | null;
@@ -290,14 +290,14 @@ export interface HeroBlock {
   primary?: {
     label?: string | null;
     /**
-     * #contact, #demo, a page like /about, or a full https:// link
+     * #contact, #services, a page like /about, or a full https:// link
      */
     href?: string | null;
   };
   secondary?: {
     label?: string | null;
     /**
-     * #contact, #demo, a page like /about, or a full https:// link
+     * #contact, #services, a page like /about, or a full https:// link
      */
     href?: string | null;
   };
@@ -375,7 +375,7 @@ export interface HeroBlock {
  */
 export interface LogoStripBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -414,7 +414,7 @@ export interface LogoStripBlock {
  */
 export interface ProblemBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -484,7 +484,7 @@ export interface ProblemBlock {
  */
 export interface StatsBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   eyebrow?: string | null;
@@ -528,7 +528,7 @@ export interface StatsBlock {
  */
 export interface ServicesBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -567,7 +567,7 @@ export interface ServicesBlock {
  */
 export interface LiveDemoBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -629,7 +629,7 @@ export interface LiveDemoBlock {
  */
 export interface HowWeWorkBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -703,7 +703,7 @@ export interface HowWeWorkBlock {
  */
 export interface SectorsBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -738,7 +738,7 @@ export interface SectorsBlock {
  */
 export interface UseCasesBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -776,7 +776,7 @@ export interface UseCasesBlock {
  */
 export interface WhyUsBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -825,7 +825,7 @@ export interface WhyUsBlock {
  */
 export interface TrustBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -895,7 +895,7 @@ export interface TrustBlock {
  */
 export interface FeatureGridBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -978,7 +978,7 @@ export interface FeatureGridBlock {
  */
 export interface ImageTextBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -1016,7 +1016,7 @@ export interface ImageTextBlock {
   primary?: {
     label?: string | null;
     /**
-     * #contact, #demo, a page like /about, or a full https:// link
+     * #contact, #services, a page like /about, or a full https:// link
      */
     href?: string | null;
   };
@@ -1038,7 +1038,7 @@ export interface ImageTextBlock {
  */
 export interface TestimonialsBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -1081,7 +1081,7 @@ export interface TestimonialsBlock {
  */
 export interface RichTextBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   eyebrow?: string | null;
@@ -1122,7 +1122,7 @@ export interface RichTextBlock {
  */
 export interface FAQBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -1141,7 +1141,7 @@ export interface FAQBlock {
   primary?: {
     label?: string | null;
     /**
-     * #contact, #demo, a page like /about, or a full https:// link
+     * #contact, #services, a page like /about, or a full https:// link
      */
     href?: string | null;
   };
@@ -1163,7 +1163,7 @@ export interface FAQBlock {
  */
 export interface CTABlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -1178,14 +1178,14 @@ export interface CTABlock {
   primary?: {
     label?: string | null;
     /**
-     * #contact, #demo, a page like /about, or a full https:// link
+     * #contact, #services, a page like /about, or a full https:// link
      */
     href?: string | null;
   };
   secondary?: {
     label?: string | null;
     /**
-     * #contact, #demo, a page like /about, or a full https:// link
+     * #contact, #services, a page like /about, or a full https:// link
      */
     href?: string | null;
   };
@@ -1216,7 +1216,7 @@ export interface CTABlock {
  */
 export interface ContactBlock {
   /**
-   * A hidden section keeps its content here but does not show on the site.
+   * A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.
    */
   hidden?: boolean | null;
   /**
@@ -2462,7 +2462,7 @@ export interface SiteSetting {
    */
   logoOverride?: (number | null) | Media;
   /**
-   * A thin bar above the menu for news or an offer.
+   * A thin bar above the menu for news or an offer. While the section its link points at is hidden, the bar is hidden too.
    */
   announcement?: {
     enabled?: boolean | null;

@@ -79,16 +79,17 @@ export const Header = ({ locale, t, logo, links, cta, announcement }: Props) => 
                 </li>
               ))}
             </ul>
-            <div className="site-nav__actions">
-              <LanguageSwitch locale={locale} label={t.switchLanguage} />
-              {cta?.label ? (
+            {cta?.label ? (
+              <div className="site-nav__actions">
                 <SmartLink href={cta.href} locale={locale} className="btn btn--primary btn--sm" onClick={close}>
                   <span>{cta.label}</span>
                   <ArrowRight size={16} strokeWidth={1.75} className="btn__arrow flip-rtl" aria-hidden="true" />
                 </SmartLink>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </nav>
+          {/* Outside the menu, so it stays in the bar on phones: one tap changes the language. */}
+          <LanguageSwitch locale={locale} label={t.switchLanguage} />
           <button
             ref={toggleRef}
             type="button"

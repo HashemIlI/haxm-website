@@ -11,8 +11,9 @@ export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
  * 3: a temporary people photo behind the hero's assistant window, where the hero has no picture yet.
  * 4: service pages: ten services, the services page, the floating-services hero, picture codes (src/seed/v4.ts).
  * 5: daytime design: the temporary pictures are redrawn in light colours.
+ * 6: the live demo is hidden for now, at the owner's request (December 2026); it is not deleted.
  */
-export const CONTENT_VERSION = 5
+export const CONTENT_VERSION = 6
 
 /** Version 3: the temporary photo of people at work behind the hero's assistant window. */
 export const heroPhoto = {

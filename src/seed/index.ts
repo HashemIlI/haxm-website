@@ -71,7 +71,7 @@ const run = async () => {
   await updateGlobalBilingual(payload, 'site-settings', c.settings)
   await updateGlobalBilingual(payload, 'homepage', c.homepage)
 
-  payload.logger.info('Done. Open /admin to edit everything, and /ar or /en to see the site.')
+  payload.logger.info('Done. Open /admin to edit everything, and /en or /ar to see the site.')
   process.exit(0)
 }
 

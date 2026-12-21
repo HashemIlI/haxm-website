@@ -63,8 +63,8 @@ const button = (name: string, label: { en: string; ar: string }): Field => ({
           admin: {
             width: '50%',
             description: {
-              en: '#contact, #demo, a page like /about, or a full https:// link',
-              ar: '\u200E#contact\u200F أو \u200E#demo\u200F، أو صفحة مثل \u200E/about\u200F، أو رابط كامل يبدأ بـ \u200Ehttps://',
+              en: '#contact, #services, a page like /about, or a full https:// link',
+              ar: '\u200E#contact\u200F أو \u200E#services\u200F، أو صفحة مثل \u200E/about\u200F، أو رابط كامل يبدأ بـ \u200Ehttps://',
             },
           },
         },

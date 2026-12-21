@@ -1,6 +1,9 @@
 import React from 'react'
 
+import { withoutLinksTo } from '@/lib/hiddenSections'
 import type { Locale, UiStrings } from '@/lib/i18n'
+import { sectionId } from '@/lib/links'
+import { getHiddenAnchors } from '@/lib/payload'
 import type { Homepage, Page, SiteSetting } from '@/payload-types'
 
 import { Contact } from './Contact'
@@ -15,7 +18,7 @@ import { LogoStrip } from './LogoStrip'
 import { Problem } from './Problem'
 import { RichTextSection } from './RichTextSection'
 import { Sectors } from './Sectors'
-import { nextTheme, sectionId, type Theme } from './Section'
+import { nextTheme, type Theme } from './Section'
 import { Services } from './Services'
 import { Stats } from './Stats'
 import { Testimonials } from './Testimonials'
@@ -60,9 +63,13 @@ const resolveThemes = (blocks: Block[], after: Theme = 'light'): Theme[] => {
   })
 }
 
-/** Renders sections in the order set in the dashboard, skipping hidden ones. */
-export const RenderSections = ({ sections, locale, t, settings, whatsapp, after }: Props) => {
-  const visible = sections.filter((b) => !b.hidden)
+/**
+ * Renders sections in the order set in the dashboard, skipping hidden ones, and the buttons
+ * and links that point at a hidden homepage section (they come back when it shows again).
+ */
+export const RenderSections = async ({ sections, locale, t, settings, whatsapp, after }: Props) => {
+  const hiddenAnchors = await getHiddenAnchors(locale)
+  const visible = sections.filter((b) => !b.hidden).map((b) => withoutLinksTo(b, hiddenAnchors))
   const themes = resolveThemes(visible, after)
   return (
     <>

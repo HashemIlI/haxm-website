@@ -10,7 +10,8 @@ import { SmartLink } from './SmartLink'
 
 export const Footer = ({ locale, t, settings, pages }: { locale: Locale; t: UiStrings; settings: SiteSetting; pages: Page[] }) => {
   const year = new Date().getFullYear()
-  const columns = settings.footerColumns ?? []
+  // A column whose links all point at hidden sections has nothing left to show.
+  const columns = (settings.footerColumns ?? []).filter((col) => col.links?.length)
   const showPages = settings.showPagesInFooter !== false && pages.length > 0
   const hasContact = Boolean(settings.email || settings.location || settings.socialLinks?.length)
   return (

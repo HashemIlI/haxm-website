@@ -20,6 +20,10 @@
  *   version 5 (daytime design):
  *   - nothing to change in the content: the step is the redraw below, which now draws the
  *     temporary pictures in light colours (the call-to-action backdrop stays dark);
+ *   version 6 (the owner's request, December 2026):
+ *   - hides the live demo sections, on the homepage and on pages, without deleting them;
+ *     the links that point at a hidden section are left out by the site (src/lib/hiddenSections.ts),
+ *     so unticking "Hide this section" brings the demo back with its links;
  *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
  *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
@@ -146,6 +150,31 @@ const addHeroPhoto = async (payload: Payload) => {
   const saved = await payload.findGlobal({ slug: 'homepage', locale: 'ar', depth: 0 })
   await payload.updateGlobal({ slug: 'homepage', locale: 'en', data: { sections: withIds(saved.sections, withPhoto((en.sections ?? []) as Row[])) } as never, depth: 0 })
   return true
+}
+
+/** Version 6: hides every live demo section that shows, on the homepage and on pages. Returns how many places changed. */
+const hideLiveDemo = async (payload: Payload) => {
+  const shows = (sections: unknown) => ((sections ?? []) as Row[]).some((b) => b.blockType === 'liveDemo' && !b.hidden)
+  const hide = (sections: unknown) => ((sections ?? []) as Row[]).map((b) => (b.blockType === 'liveDemo' ? { ...b, hidden: true } : b))
+  let changed = 0
+  const ar = await payload.findGlobal({ slug: 'homepage', locale: 'ar', depth: 0 })
+  if (shows(ar.sections)) {
+    const en = await payload.findGlobal({ slug: 'homepage', locale: 'en', depth: 0 })
+    await payload.updateGlobal({ slug: 'homepage', locale: 'ar', data: { sections: hide(ar.sections) } as never, depth: 0 })
+    const saved = await payload.findGlobal({ slug: 'homepage', locale: 'ar', depth: 0 })
+    await payload.updateGlobal({ slug: 'homepage', locale: 'en', data: { sections: withIds(saved.sections, hide(en.sections)) } as never, depth: 0 })
+    changed++
+  }
+  const pages = await payload.find({ collection: 'pages', locale: 'ar', depth: 0, pagination: false })
+  for (const page of pages.docs) {
+    if (!shows(page.sections)) continue
+    const en = await payload.findByID({ collection: 'pages', id: page.id, locale: 'en', depth: 0 })
+    await payload.update({ collection: 'pages', id: page.id, locale: 'ar', data: { sections: hide(page.sections) } as never, depth: 0 })
+    const saved = await payload.findByID({ collection: 'pages', id: page.id, locale: 'ar', depth: 0 })
+    await payload.update({ collection: 'pages', id: page.id, locale: 'en', data: { sections: withIds(saved.sections, hide(en.sections)) } as never, depth: 0 })
+    changed++
+  }
+  return changed
 }
 
 type MediaDoc = { id: number; filename?: string | null; slot?: string | null; alt?: string | null; width?: number | null; height?: number | null }
@@ -500,6 +529,10 @@ const run = async () => {
   }
   const fresh = version < 4 ? await upgradeV4(payload) : new Set<number>()
   if (version < 5) payload.logger.info('Version 5: daytime design, the temporary pictures are redrawn in light colours.')
+  if (version < 6) {
+    const hidden = await hideLiveDemo(payload)
+    payload.logger.info(hidden ? 'Version 6: the live demo is hidden (untick "Hide this section" to show it again).' : 'Version 6: the live demo was already hidden.')
+  }
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)

@@ -1,5 +1,7 @@
 import React from 'react'
 
+import { sectionId } from '@/lib/links'
+
 /**
  * The background of a section. "tint" is the pale mint-grey band that "Automatic" puts
  * between light sections; it is not offered in the dashboard.
@@ -11,9 +13,6 @@ export const isDarkTheme = (theme: Theme) => theme === 'dark'
 
 /** The next "Automatic" background: Cloud and the pale tint take turns, and Cloud follows a dark or mint section. */
 export const nextTheme = (previous: Theme): Theme => (previous === 'light' ? 'tint' : 'light')
-
-/** Turns the anchor typed in the dashboard into a safe id. */
-export const sectionId = (anchor?: string | null) => (anchor ? anchor.replace(/[^a-zA-Z0-9-_]/g, '') || undefined : undefined)
 
 /** Every section of the site: its anchor and its background (light, tint, dark or mint). */
 export const Section = ({

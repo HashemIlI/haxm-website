@@ -10,8 +10,8 @@ export const hideField: Field = {
   defaultValue: false,
   admin: {
     description: {
-      en: 'A hidden section keeps its content here but does not show on the site.',
-      ar: 'القسم المخفي يحتفظ بمحتواه هنا لكنه لا يظهر في الموقع.',
+      en: 'A hidden section keeps its content here but does not show on the site. On the homepage, the links that point at it (in the menu, buttons, the footer and the announcement bar) are hidden with it, and come back when you show it again.',
+      ar: 'القسم المخفي يحتفظ بمحتواه هنا لكنه لا يظهر في الموقع. وفي الصفحة الرئيسية تختفي معه الروابط التي تشير إليه (في القائمة والأزرار والتذييل وشريط الإعلان)، وتعود عندما تُظهره من جديد.',
     },
   },
 }

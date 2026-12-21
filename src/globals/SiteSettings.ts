@@ -136,7 +136,12 @@ export const SiteSettings: GlobalConfig = {
               name: 'announcement',
               type: 'group',
               label: { en: 'Announcement bar', ar: 'شريط الإعلان' },
-              admin: { description: { en: 'A thin bar above the menu for news or an offer.', ar: 'شريط رفيع فوق القائمة لخبر أو عرض.' } },
+              admin: {
+                description: {
+                  en: 'A thin bar above the menu for news or an offer. While the section its link points at is hidden, the bar is hidden too.',
+                  ar: 'شريط رفيع فوق القائمة لخبر أو عرض. ويختفي الشريط ما دام القسم الذي يشير إليه رابطه مخفيًا.',
+                },
+              },
               fields: [
                 { name: 'enabled', type: 'checkbox', defaultValue: false },
                 { name: 'text', type: 'text', localized: true },
