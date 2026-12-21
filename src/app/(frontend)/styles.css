@@ -3170,7 +3170,8 @@ a.lang-switch__option:hover {
   inset-inline-end: 8%;
   animation-delay: -6s;
 }
-@media (max-width: 1180px) {
+/* Closer to the picture on laptops, where the longer names would run off the edge of the screen. */
+@media (max-width: 1360px) {
   .orbit__tag--1,
   .orbit__tag--3,
   .orbit__tag--5 {
