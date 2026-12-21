@@ -45,12 +45,12 @@ Every prompt ends with one of three style lines, so all pictures look like one s
 | Code | Where it shows | Size | Kind |
 |---|---|---|---|
 | H01 | Homepage hero, the picture inside the rings, with the services floating around it | 1200 × 1500 (4:5) | People |
-| H02 | Homepage «الناس أولًا» (People first) section | 1600 × 1200 (4:3) | People |
+| H02 | Homepage «الإنسان أولًا» (People first) section | 1600 × 1200 (4:3) | People |
 | F01 | «لماذا هاكزم» (Why us) tile and the top of the About page | 1600 × 1200 (4:3) | People (a scene, not a portrait) |
 | P01 | Top of the services page | 1600 × 1200 (4:3) | People |
 | C01 | Behind the final call to action (homepage, services page) | 2100 × 900 (21:9) | 3D, dark |
 | S01-A … S10-A | Service card (homepage, services page, related services) and the top of each service page | 1600 × 1000 (16:10) | 3D |
-| S01-B … S10-B | Service page, wide picture after «ماذا تحصل عليه» (What you get) | 2100 × 900 (21:9) | People: S07, S08, S10 · 3D: the rest |
+| S01-B … S10-B | Service page, wide picture after «ما تشمله الخدمة» (What the service includes) | 2100 × 900 (21:9) | People: S07, S08, S10 · 3D: the rest |
 | S01-C … S10-C | Service page, wide picture after «أمثلة حسب القطاع» (Examples by sector) | 2100 × 900 (21:9) | People: S01–S06, S09 · 3D: S07, S08, S10 |
 | T01 … T06 | Sector tiles on the homepage | 1600 × 1000 (16:10) | People |
 | U01 … U03 | Use cases on the homepage, one per tab | 2100 × 900 (21:9) | People |
@@ -72,7 +72,7 @@ Two Saudi colleagues stand side by side in a bright, modern Riyadh office, smili
 
 ### H02 · People first (people)
 
-- **Where:** the homepage section «الناس أولًا» (People first), after the stats and before the services, beside "Your team focuses on the work, AI handles the routine". Its text is about training the team, so the picture is a training session. If the hero is switched back to the assistant window, this picture shows behind it, taller (4:5), with the window over its lower corner: keep the faces in the upper half.
+- **Where:** the homepage section «الإنسان أولًا» (People first), after the stats and before the services, beside "Your team makes the decisions, AI handles the routine". Its text is about training the team, so the picture is a training session. If the hero is switched back to the assistant window, this picture shows behind it, taller (4:5), with the window over its lower corner: keep the faces in the upper half.
 - **Size:** 1600 × 1200 px (4:3).
 
 ```text
@@ -94,7 +94,7 @@ A relaxed consultation at a small round table in a bright, modern office: a youn
 
 ### P01 · Services page (people)
 
-- **Where:** the top of the services page (`/ar/services`), beside the title «خدمات ذكاء اصطناعي مصممة لسوقك».
+- **Where:** the top of the services page (`/ar/services`), beside the title «خدمات الذكاء الاصطناعي في الرياض ومكة وجدة».
 - **Size:** 1600 × 1200 px (4:3).
 
 ```text
@@ -105,7 +105,7 @@ A process-mapping workshop in a bright, modern Saudi office: a consultant in a w
 
 ### C01 · Call to action background (3D, dark)
 
-- **Where:** behind the last call to action on the homepage («عندك عمل متكرر أو بيانات متفرقة؟») and on the services page («لا تعرف أي خدمة تناسبك؟»). The site darkens it and puts the title and button on top, so it stays dark and quiet.
+- **Where:** behind the last call to action on the homepage («ابدأ بخطوة واضحة نحو الذكاء الاصطناعي») and on the services page («نساعدك على اختيار الخدمة المناسبة»). The site darkens it and puts the title and button on top, so it stays dark and quiet.
 - **Size:** 2100 × 900 px (21:9).
 
 ```text
@@ -118,10 +118,10 @@ A soft mint glow rising from the bottom centre of the frame and fading into dark
 
 For every service:
 
-- **A** (3D, 1600 × 1000 px, 16:10) shows on the service's card (homepage, services page, «خدمات قد تهمك» related services) and at the top of its page, with the highlights floating around it.
-- **B** and **C** (2100 × 900 px, 21:9) run the full width of the service page: B after «ماذا تحصل عليه» (What you get), C after «أمثلة حسب القطاع» (Examples by sector), each with its caption underneath. On phones they are cropped to 16:10, so keep the main subject in the middle.
+- **A** (3D, 1600 × 1000 px, 16:10) shows on the service's card (homepage, services page, «خدمات ذات صلة» related services) and at the top of its page, with the highlights floating around it.
+- **B** and **C** (2100 × 900 px, 21:9) run the full width of the service page: B after «ما تشمله الخدمة» (What the service includes), C after «أمثلة حسب القطاع» (Examples by sector), each with its caption underneath. On phones they are cropped to 16:10, so keep the main subject in the middle.
 
-### S01 · Arabic customer service agents · وكلاء خدمة العملاء بالعربية
+### S01 · AI agents for customer service · وكلاء الذكاء الاصطناعي لخدمة العملاء
 
 Page: `/ar/services/customer-service-agents`
 
@@ -131,13 +131,13 @@ Page: `/ar/services/customer-service-agents`
 Three frosted-glass chat bubbles floating in a loose diagonal, the middle one larger with soft glowing lines inside it like a reply being written, small points of mint light travelling between them; a faint phone outline and a headset shape blurred in the background. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S01-B** · 3D · 2100 × 900 · caption: «محادثة واحدة تنتقل بين القنوات دون أن تضيع» (One conversation that moves between channels without getting lost)
+**S01-B** · 3D · 2100 × 900 · caption: «محادثة واحدة متصلة عبر جميع القنوات» (One continuous conversation across every channel)
 
 ```text
 One continuous glowing mint path flowing across the frame through three glass portals, a phone shape, a chat window and a website frame, showing a single conversation moving between channels without breaking; soft reflections on a glass floor. Ultra-wide 21:9, the middle portal at the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S01-C** · People · 2100 × 900 · caption: «يتولى الوكيل المتكرر، ويحوّل لفريقك ما يحتاج إنسانًا» (The agent takes the routine, and passes your team what needs a person)
+**S01-C** · People · 2100 × 900 · caption: «يتولى الوكيل الأسئلة المتكررة، ويتولى فريقك ما يتطلب خبرة بشرية» (The agent handles routine questions; your team handles what needs human judgement)
 
 ```text
 A Saudi customer service employee in a white thobe with a slim headset sits at a bright, modern support desk, talking calmly and smiling as he takes over a customer conversation; his monitor shows soft blurred chat bubbles with one highlighted in mint. A quiet, airy open-plan office with plants and daylight, colleagues in soft focus. Ultra-wide 21:9, the man in the middle third of the frame. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -145,7 +145,7 @@ A Saudi customer service employee in a white thobe with a slim headset sits at a
 
 - **Alt text:** «موظف خدمة عملاء يستلم المحادثة من الوكيل ويكمل مع العميل» / A customer service employee taking over a conversation from the agent
 
-### S02 · Internal knowledge assistant · مساعد المعرفة الداخلي
+### S02 · Enterprise knowledge assistant · مساعد المعرفة المؤسسية
 
 Page: `/ar/services/knowledge-assistant`
 
@@ -155,13 +155,13 @@ Page: `/ar/services/knowledge-assistant`
 Floating shelves of thin glass cards like an archive, seen at an angle; one card in the middle pulled slightly forward and lit from within in mint, all the others dim and soft. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S02-B** · 3D · 2100 × 900 · caption: «كل إجابة مرتبطة بالملف الذي جاءت منه» (Every answer linked to the file it came from)
+**S02-B** · 3D · 2100 × 900 · caption: «كل إجابة مرتبطة بمصدرها» (Every answer linked to its source)
 
 ```text
 A single glass document on one side sending fine threads of mint light across the frame to a glowing answer bubble on the other side, each thread starting from a specific line of the document. Ultra-wide 21:9, the threads crossing the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S02-C** · People · 2100 × 900 · caption: «مكتبة واحدة بدل عشرات المجلدات» (One library instead of dozens of folders)
+**S02-C** · People · 2100 × 900 · caption: «مكتبة واحدة بدل عشرات المجلدات» (One library in place of dozens of folders)
 
 ```text
 A young Saudi woman in a grey abaya and white hijab sits at a clean desk with a laptop, smiling as she finds the answer in seconds; far behind her, softly blurred, a wall of old box files with blank spines and stacked folders fades into the background. Bright daylight, a plant and a mug. Ultra-wide 21:9, the woman in the middle third of the frame. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -179,13 +179,13 @@ Page: `/ar/services/document-automation`
 A fan of frosted glass sheets of paper; as they pass through a soft mint light their surface dissolves into neat glowing rows and columns of small data blocks. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S03-B** · 3D · 2100 × 900 · caption: «المستند يدخل كصورة ويخرج بيانات منظمة» (A document goes in as an image and comes out as structured data)
+**S03-B** · 3D · 2100 × 900 · caption: «يدخل المستند صورةً ويخرج بيانات منظمة» (A document enters as an image and leaves as structured data)
 
 ```text
 A glass page sliding through a thin vertical beam of mint light in the centre of the frame; before the beam it is a blurry image of a page, after it the page comes out as tidy structured blocks and fields. Ultra-wide 21:9. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S03-C** · People · 2100 × 900 · caption: «الموظف يراجع ما يحتاج مراجعة فقط» (Staff review only what needs reviewing)
+**S03-C** · People · 2100 × 900 · caption: «مراجعة بشرية حيث تلزم فقط» (Human review only where it is needed)
 
 ```text
 A Saudi accountant in his thirties in a white thobe and white ghutra reviews one invoice on his monitor with a calm, focused look, holding a single printed invoice, a small tidy stack of papers on the desk; the screen shows soft blurred form fields with one highlighted in mint. A bright, minimal finance office with daylight and plants. Ultra-wide 21:9, the man in the middle third; the papers show no readable text. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -193,7 +193,7 @@ A Saudi accountant in his thirties in a white thobe and white ghutra reviews one
 
 - **Alt text:** «محاسب يراجع الفاتورة الوحيدة التي نبّه إليها النظام» / An accountant reviewing the one invoice the system flagged
 
-### S04 · Workflow automation agents · وكلاء أتمتة العمليات
+### S04 · Workflow and process automation · أتمتة العمليات وسير العمل
 
 Page: `/ar/services/workflow-agents`
 
@@ -203,13 +203,13 @@ Page: `/ar/services/workflow-agents`
 Glass cubes and rounded blocks arranged like a flow diagram, connected by glowing mint light paths with small pulses of light travelling along them; the middle blocks sharp, the rest softly blurred. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S04-B** · 3D · 2100 × 900 · caption: «كل خطوة متكررة تمر تلقائيًا بين أنظمتك» (Every repeated step passes between your systems on its own)
+**S04-B** · 3D · 2100 × 900 · caption: «تنتقل كل خطوة متكررة تلقائيًا بين أنظمتك» (Each recurring step moves between your systems automatically)
 
 ```text
 A long row of glass stations receding into depth, a single mint light path passing through each station in turn like an assembly line for information. Ultra-wide 21:9, the nearest station at the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S04-C** · People · 2100 × 900 · caption: «القرار المهم يبقى عند موظف» (Important decisions stay with a person)
+**S04-C** · People · 2100 × 900 · caption: «القرارات المهمة تبقى بيد موظفيك» (Important decisions stay with your employees)
 
 ```text
 A Saudi woman manager in a black abaya and soft beige hijab stands by a large window in a bright, modern office, holding a tablet and approving a request with a light tap, thoughtful and confident; behind her, softly blurred, a corridor with glass walls and plants. Ultra-wide 21:9, the woman in the middle third of the frame. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -217,7 +217,7 @@ A Saudi woman manager in a black abaya and soft beige hijab stands by a large wi
 
 - **Alt text:** «مديرة توافق على طلب من جهازها اللوحي» / A manager approving a request on her tablet
 
-### S05 · Analytics you can ask in Arabic · تحليلات وتقارير تسألها بالعربية
+### S05 · Data analytics and reporting · تحليلات البيانات والتقارير
 
 Page: `/ar/services/data-analytics`
 
@@ -227,7 +227,7 @@ Page: `/ar/services/data-analytics`
 A landscape of glass bar-chart columns of different heights like a city skyline, one column glowing mint, a thin mint line floating above them like a trend. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S05-B** · 3D · 2100 × 900 · caption: «لوحة واحدة تجمع ما كان في عشرات الملفات» (One dashboard for what used to be dozens of files)
+**S05-B** · 3D · 2100 × 900 · caption: «لوحة واحدة تجمع ما كان موزعًا على عشرات الملفات» (One dashboard for data once spread across dozens of files)
 
 ```text
 Scattered glass data cards and spreadsheet-like tiles drifting in from the edges of the frame and merging into one clean glowing dashboard panel in the centre. Ultra-wide 21:9. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
@@ -241,7 +241,7 @@ In a bright glass-walled meeting room, a Saudi executive in a white thobe and re
 
 - **Alt text:** «مدير يكتب سؤالًا على حاسوبه ويرى الإجابة رسمًا بيانيًا» / An executive typing a question and seeing the answer as a chart
 
-### S06 · Call and customer feedback analytics · تحليل المكالمات وآراء العملاء
+### S06 · Call and voice-of-customer analytics · تحليل المكالمات وصوت العميل
 
 Page: `/ar/services/voice-of-customer`
 
@@ -251,13 +251,13 @@ Page: `/ar/services/voice-of-customer`
 A glass sound wave stretching across the frame; in the middle the wave smoothly turns into neat glowing horizontal lines, like speech becoming text, lit in mint. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S06-B** · 3D · 2100 × 900 · caption: «كل مكالمة تتحول إلى نص وسبب ونتيجة» (Every call becomes text, a reason and an outcome)
+**S06-B** · 3D · 2100 × 900 · caption: «كل مكالمة تتحول إلى نص وسبب ونتيجة» (Every call becomes a transcript, a reason and an outcome)
 
 ```text
 Many thin sound waves entering from the edges of the frame and braiding together into one calm, ordered stream of light through the centre. Ultra-wide 21:9. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S06-C** · People · 2100 × 900 · caption: «الاتجاهات تظهر قبل أن تكبر المشكلة» (Trends show up before a problem grows)
+**S06-C** · People · 2100 × 900 · caption: «رصد الاتجاهات قبل أن تتفاقم المشكلة» (Trends identified before a problem grows)
 
 ```text
 In a bright, modern customer experience centre, a Saudi supervisor in a white thobe and white ghutra stands behind a seated colleague in a navy abaya and white hijab wearing a headset; both look at her monitor, where a soft mint trend line rises above calm waves, and he points at it. Colleagues with headsets in soft focus behind, daylight and plants. Ultra-wide 21:9, the two in the middle third; the screen has no readable text. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -275,7 +275,7 @@ Page: `/ar/services/forecasting`
 A glass timeline running into depth; the near part solid and clear, the far part opening into a widening fan of soft mint light, like the range of possible futures. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S07-B** · People · 2100 × 900 · caption: «التوقع يأخذ في حسابه مواسم سوقك» (The forecast accounts for your market's seasons)
+**S07-B** · People · 2100 × 900 · caption: «توقعات تراعي مواسم سوقك» (Forecasts that account for your market's seasons)
 
 ```text
 A Saudi supermarket manager in a white thobe and white ghutra checks stock on a tablet in a bright, spotless supermarket aisle decorated for Ramadan: soft crescent-moon and lantern decorations hang above shelves of dates, Arabic coffee and festive goods in plain packaging. Bright neutral light, calm and orderly. Ultra-wide 21:9, the man in the middle third of the frame; the packaging shows no text or logos. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -283,13 +283,13 @@ A Saudi supermarket manager in a white thobe and white ghutra checks stock on a 
 
 - **Alt text:** «مدير سوبرماركت يتابع المخزون في موسم رمضان» / A supermarket manager checking stock during Ramadan
 
-**S07-C** · 3D · 2100 × 900 · caption: «كل رقم مقترح معه سببه» (Every suggested number comes with its reason)
+**S07-C** · 3D · 2100 × 900 · caption: «سبب واضح لكل كمية مقترحة» (A clear reason for every suggested quantity)
 
 ```text
 A single glowing glass sphere in the centre, surrounded by smaller glass objects, a calendar tile, a water drop, a shopping bag shape and a small chart, each linked to it by a fine mint thread, like the factors behind one figure. Ultra-wide 21:9. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-### S08 · Fraud, risk and compliance · كشف الاحتيال والمخاطر والامتثال
+### S08 · Fraud detection, risk and compliance · كشف الاحتيال وإدارة المخاطر والامتثال
 
 Page: `/ar/services/risk-compliance`
 
@@ -299,7 +299,7 @@ Page: `/ar/services/risk-compliance`
 A glass shield made of hexagon cells floating at a slight angle, every cell clear and calm except one lit in mint. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S08-B** · People · 2100 × 900 · caption: «كل تنبيه معه سببه، ليقرر المختص بسرعة» (Every alert comes with its reason, so specialists decide fast)
+**S08-B** · People · 2100 × 900 · caption: «سبب واضح لكل تنبيه، وقرار أسرع للمختص» (A clear reason for every alert, and a faster decision for the specialist)
 
 ```text
 A Saudi woman risk analyst in a black abaya and grey hijab sits at two wide monitors in a calm, bright operations office, studying one highlighted alert with a composed, focused expression; the screens show soft blurred tables with a single row glowing mint. Plants and daylight, colleagues softly out of focus. Ultra-wide 21:9, the woman and her screens in the middle third; the screens have no readable text. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -307,7 +307,7 @@ A Saudi woman risk analyst in a black abaya and grey hijab sits at two wide moni
 
 - **Alt text:** «محللة مخاطر تراجع تنبيهًا واحدًا وسببه» / A risk analyst reviewing one alert and its reason
 
-**S08-C** · 3D · 2100 × 900 · caption: «البنود الناقصة في العقود تظهر قبل التوقيع» (Missing contract clauses show up before signing)
+**S08-C** · 3D · 2100 × 900 · caption: «كشف البنود الناقصة قبل توقيع العقد» (Missing clauses found before the contract is signed)
 
 ```text
 A frosted glass contract page lying at an angle, its lines drawn as soft bars without any readable text; one empty gap where a line is missing glows mint. Ultra-wide 21:9, the gap near the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
@@ -323,13 +323,13 @@ Page: `/ar/services/computer-vision`
 A large glass camera lens in three-quarter view, a fine mint scanning grid passing through it and projecting into the space in front of it. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S09-B** · 3D · 2100 × 900 · caption: «النموذج يرى ما تراه الكاميرا ويفهمه» (The model sees what the camera sees, and understands it)
+**S09-B** · 3D · 2100 × 900 · caption: «يرصد النموذج ما تلتقطه الكاميرا ويحلّله» (The model detects and interprets what the camera captures)
 
 ```text
 Simple geometric glass objects moving along a thin graphite conveyor line, each framed by a thin glowing mint box, the middle object sharp and the rest softly blurred. Ultra-wide 21:9. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S09-C** · People · 2100 × 900 · caption: «يعمل في موقعك دون إرسال الفيديو للخارج» (It runs on site, without sending video out)
+**S09-C** · People · 2100 × 900 · caption: «معالجة داخل موقعك، دون إرسال الفيديو إلى الخارج» (Processed on site, with no video sent outside)
 
 ```text
 A Saudi woman quality inspector in a white lab coat, light grey hijab and clear safety glasses checks a tablet beside a bright, clean production line; a compact camera is mounted on a slim arm above the line, and a small edge-computer box with a soft mint status light sits on a shelf nearby. A modern factory with high windows and daylight. Ultra-wide 21:9, the woman in the middle third of the frame. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -337,7 +337,7 @@ A Saudi woman quality inspector in a white lab coat, light grey hijab and clear 
 
 - **Alt text:** «مفتشة جودة بجانب خط إنتاج، وكاميرا صغيرة تعمل داخل المصنع» / A quality inspector beside a production line, with a small camera working on site
 
-### S10 · Private AI on your servers · ذكاء اصطناعي خاص على خوادمك
+### S10 · Private AI in your environment · ذكاء اصطناعي خاص داخل بيئتك
 
 Page: `/ar/services/private-ai`
 
@@ -347,7 +347,7 @@ Page: `/ar/services/private-ai`
 A tall glass server cabinet with a glowing mint core inside it, standing in a closed ring of light on a glass floor. Landscape 16:10, subject in the centre. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
 ```
 
-**S10-B** · People · 2100 × 900 · caption: «النموذج يعمل داخل بنيتك، وبياناتك لا تغادرها» (The model runs inside your infrastructure, and your data never leaves it)
+**S10-B** · People · 2100 × 900 · caption: «يعمل النموذج داخل بنيتك التقنية، وتبقى بياناتك فيها» (The model runs inside your infrastructure, and your data stays there)
 
 ```text
 A young Saudi IT engineer in a white thobe works on a laptop in a bright, clean server room with white server racks and small mint status lights, calm and confident, a glass door and a daylit corridor behind. Ultra-wide 21:9, the engineer in the middle third of the frame. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -355,7 +355,7 @@ A young Saudi IT engineer in a white thobe works on a laptop in a bright, clean 
 
 - **Alt text:** «مهندس تقنية يعمل بجانب خوادم الشركة» / An IT engineer working beside the company's own servers
 
-**S10-C** · 3D · 2100 × 900 · caption: «صلاحيات وسجل لكل استخدام» (Access rights and a log for every use)
+**S10-C** · 3D · 2100 × 900 · caption: «صلاحيات محددة وسجل لكل استخدام» (Defined access rights and a log of every use)
 
 ```text
 Glass keys and small glass padlocks placed along thin paths of light, one padlock near the centre open and glowing mint. Ultra-wide 21:9. Premium 3D render, frosted glass and translucent acrylic with a soft inner glow, very pale cool-grey background (#ECEFF2) with a faint mint tint, deep mint green (#0E9F72) as the only accent colour, graphite (#101316) for fine details, bright soft studio daylight, shallow depth of field, calm negative space, minimal and elegant. No text, letters, numbers, logos or watermarks. No people.
@@ -365,7 +365,7 @@ Glass keys and small glass padlocks placed along thin paths of light, one padloc
 
 ## Sectors (homepage tiles)
 
-«قطاعات نعمل معها» (Sectors we work with): 1600 × 1000 px (16:10). Each sector card shows its picture at 16:10 above the sector's name, on phones too, with a small folded corner on one top corner: keep the subject in the middle.
+«حلول تلائم طبيعة قطاعك» (Solutions shaped around your sector): 1600 × 1000 px (16:10). Each sector card shows its picture at 16:10 above the sector's name, on phones too, with a small folded corner on one top corner: keep the subject in the middle.
 
 ### T01 · Retail and e-commerce · التجزئة والتجارة الإلكترونية
 
@@ -399,7 +399,7 @@ In a bright, modern training lab, a Saudi instructor in a white thobe leans in t
 
 - **Alt text:** «مدرّب يساعد متدرّبًا على حاسوب محمول في قاعة تدريب» / An instructor helping a trainee on a laptop in a training room
 
-### T05 · Logistics · النقل والخدمات اللوجستية
+### T05 · Transport and logistics · النقل والخدمات اللوجستية
 
 ```text
 A young Saudi warehouse supervisor in a navy work jacket with reflective strips scans a parcel with a handheld scanner in a bright, modern fulfilment warehouse: tall shelves of plain cardboard boxes, skylights and soft daylight, a colleague pushing a trolley in the soft-focus background. Landscape 16:10, subject in the middle of the frame; the boxes have no labels or text. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -419,9 +419,9 @@ In an elegant, bright law office, a Saudi woman lawyer in a black abaya and ivor
 
 ## Use cases (homepage tabs)
 
-«كيف يبدو الحل على أرض الواقع» (What it looks like in practice): one case per tab, the picture above its problem, solution and result. 2100 × 900 px (21:9), the people in the middle third. These used to be real screenshots: a real screenshot of HAXM.AI work, with dummy data and no client's name or logo, can still replace any of them later.
+«تطبيقات عملية لحلولنا» (Our solutions in practice): one case per tab, the picture above its challenge, solution and expected result. 2100 × 900 px (21:9), the people in the middle third. These used to be real screenshots: a real screenshot of HAXM.AI work, with dummy data and no client's name or logo, can still replace any of them later.
 
-### U01 · A support assistant that answers from company policies
+### U01 · A support assistant grounded in company policies
 
 ```text
 A young Saudi man in a white thobe sits by a large window in a bright, modern café, smiling at his phone as an instant reply arrives in a chat, a cup of coffee on the table. Lots of calm space on both sides: pale walls, plants and soft daylight. Ultra-wide 21:9, the man in the middle third of the frame, the phone screen turned away so only a soft glow shows. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
@@ -429,15 +429,15 @@ A young Saudi man in a white thobe sits by a large window in a bright, modern ca
 
 - **Alt text:** «عميل في مقهى يبتسم لرد فوري وصله على هاتفه» / A customer in a café smiling at an instant reply on his phone
 
-### U02 · One operations report instead of dozens of files
+### U02 · One operations report in place of dozens of files
 
 ```text
 A management meeting in a bright boardroom with floor-to-ceiling windows: four Saudi managers, two men in white thobes and ghutras and two women in abayas and hijabs, sit around a pale oak table looking at a large wall screen showing a clean dashboard of soft abstract charts in white, grey and mint; one woman points at it. Ultra-wide 21:9, the group and the screen across the middle of the frame; the screen has no readable text or numbers. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
 ```
 
-- **Alt text:** «مديرون في اجتماع يتابعون لوحة بيانات موحدة على شاشة كبيرة» / Managers in a meeting looking at one dashboard on a large screen
+- **Alt text:** «مديرون في اجتماع يتابعون لوحة معلومات موحدة على شاشة كبيرة» / Managers in a meeting looking at one dashboard on a large screen
 
-### U03 · Reviewing customer calls in Arabic
+### U03 · Call quality review in Arabic
 
 ```text
 A Saudi woman quality specialist in a black abaya and white hijab wears over-ear headphones and listens closely while reviewing a call on a wide monitor that shows a soft mint audio waveform above blurred lines, in a calm, bright open-plan office with colleagues softly out of focus behind. Ultra-wide 21:9, the woman and her monitor in the middle third of the frame; the screen has no readable text. Authentic editorial photograph, full-frame camera, 35mm lens at f/2.8, soft natural daylight from large windows, bright and airy high-key look, white, light stone and pale cool-grey tones with small sage-mint accents, true-to-life skin tones, natural hands and faces, candid moment, nobody looking at the camera. Any screen shows only soft blurred abstract shapes. No text, letters, signs, logos or watermarks.
