@@ -160,8 +160,8 @@ export const Services: CollectionConfig = {
           name: 'video',
           label: { en: 'Video', ar: 'الفيديو' },
           description: {
-            en: 'One video in English and one in Arabic: each visitor sees the one in the language of the page. If you add only one, both languages show it, with a short note on its language. Use MP4, which plays in every browser, and keep it short: one to three minutes at 1080p, under 100 MB, reaches visitors quickly.',
-            ar: 'فيديو بالإنجليزية وآخر بالعربية: يرى كل زائر الفيديو بلغة الصفحة. إذا أضفت فيديو واحدًا فقط يظهر في اللغتين، مع ملاحظة قصيرة توضح لغته. استخدم صيغة MP4 لأنها تعمل في كل المتصفحات، واجعله قصيرًا: من دقيقة إلى ثلاث دقائق بدقة 1080p وبحجم أقل من 100 ميغابايت يصل إلى الزوار بسرعة.',
+            en: 'One video in English and one in Arabic: each visitor sees the one in the language of the page. If you add only one, both languages show it, with a short note on its language. Use MP4, which plays in every browser, and keep each video short and light: about two minutes at 720p, under 30 MB. It starts sooner, and all the pictures and videos of the site share one storage space with a monthly limit.',
+            ar: 'فيديو بالإنجليزية وآخر بالعربية: يرى كل زائر الفيديو بلغة الصفحة. إذا أضفت فيديو واحدًا فقط يظهر في اللغتين، مع ملاحظة قصيرة توضح لغته. استخدم صيغة MP4 لأنها تعمل في كل المتصفحات، واجعل كل فيديو قصيرًا وخفيفًا: نحو دقيقتين بدقة 720p وبحجم أقل من 30 ميغابايت. فهو يبدأ أسرع، وصور الموقع وفيديوهاته كلها تتقاسم مساحة تخزين واحدة لها حد شهري.',
           },
           fields: [
             { name: 'english', type: 'upload', relationTo: 'videos', label: { en: 'English video', ar: 'الفيديو بالإنجليزية' } },
