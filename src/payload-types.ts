@@ -2406,7 +2406,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Each row is one section of the homepage, in the order of the page. Click a row to open it, drag it to move it, and tick "Hide this section" to take it off the site. Texts are in Arabic and English: switch the language at the top.
+ * Each row is one section of the homepage, in the order of the page. Click a row to open it, drag it to move it, and tick "Hide this section" to take it off the site. Texts are in English and Arabic: switch the language at the top.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".

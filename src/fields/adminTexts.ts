@@ -9,8 +9,8 @@ export const adminTexts = {
   untitled: { en: 'No title yet', ar: 'بدون عنوان بعد' },
   welcomeTitle: { en: 'Welcome to the HAXM.AI dashboard', ar: 'أهلًا بك في لوحة تحكم هاكزم' },
   welcomeIntro: {
-    en: 'Everything on the site is edited here, in English and Arabic. Each text opens in English; switch to Arabic from the language menu at the top of each page you edit.',
-    ar: 'كل ما في الموقع يُعدَّل من هنا بالإنجليزية والعربية. يفتح كل نص بالإنجليزية، وتنتقل إلى العربية من قائمة اللغة أعلى كل صفحة تعدّلها.',
+    en: 'Everything on the site is edited here, in English and Arabic. Texts open in English; to edit the Arabic, pick العربية from the language menu at the top of the page. Your choice stays on every page until you pick English again.',
+    ar: 'كل ما في الموقع يُعدَّل من هنا بالإنجليزية والعربية. تفتح النصوص بالإنجليزية، ولتعديل العربية اختر «العربية» من قائمة اللغة أعلى الصفحة. يبقى اختيارك في كل الصفحات حتى تختار الإنجليزية من جديد.',
   },
   homepage: { en: 'Homepage', ar: 'الصفحة الرئيسية' },
   homepageHint: {
