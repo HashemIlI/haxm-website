@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
-import { ServiceCard, serviceHref } from '@/components/services/ServiceCard'
+import { ServiceCard, serviceHref, VideoBadge } from '@/components/services/ServiceCard'
 import { Icon } from '@/components/site/Icon'
 import { MediaImage } from '@/components/site/MediaImage'
 import type { Locale, UiStrings } from '@/lib/i18n'
@@ -20,6 +20,7 @@ const Detail = ({ s, outcomeLabel, locale, t }: { s: Service; outcomeLabel: stri
     <div className="service">
       <div className="service__media">
         <MediaImage media={s.image} size="wide" placeholderLabel={t.placeholderBadge} sizes="(max-width: 900px) 100vw, 55vw" />
+        <VideoBadge s={s} label={t.videoBadge} />
       </div>
       <div className="service__body">
         <span className="icon-tile">

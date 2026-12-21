@@ -156,6 +156,43 @@ export const Services: CollectionConfig = {
           ],
         },
         {
+          // A named tab keeps its fields together, like a group: service.video.english, .arabic, .cover, .text.
+          name: 'video',
+          label: { en: 'Video', ar: 'الفيديو' },
+          description: {
+            en: 'One video in English and one in Arabic: each visitor sees the one in the language of the page. If you add only one, both languages show it, with a short note on its language. Use MP4, which plays in every browser, and keep it short: one to three minutes at 1080p, under 100 MB, reaches visitors quickly.',
+            ar: 'فيديو بالإنجليزية وآخر بالعربية: يرى كل زائر الفيديو بلغة الصفحة. إذا أضفت فيديو واحدًا فقط يظهر في اللغتين، مع ملاحظة قصيرة توضح لغته. استخدم صيغة MP4 لأنها تعمل في كل المتصفحات، واجعله قصيرًا: من دقيقة إلى ثلاث دقائق بدقة 1080p وبحجم أقل من 100 ميغابايت يصل إلى الزوار بسرعة.',
+          },
+          fields: [
+            { name: 'english', type: 'upload', relationTo: 'videos', label: { en: 'English video', ar: 'الفيديو بالإنجليزية' } },
+            { name: 'arabic', type: 'upload', relationTo: 'videos', label: { en: 'Arabic video', ar: 'الفيديو بالعربية' } },
+            {
+              name: 'cover',
+              type: 'upload',
+              relationTo: 'media',
+              label: { en: 'Cover picture', ar: 'صورة الغلاف' },
+              admin: {
+                description: {
+                  en: 'Shown before the video plays. Empty uses the main picture of the service. A wide picture (16:9) without text works best.',
+                  ar: 'تظهر قبل تشغيل الفيديو. إذا تُركت فارغة تُستخدم الصورة الرئيسية للخدمة. الأفضل صورة عريضة (16:9) بدون كتابة.',
+                },
+              },
+            },
+            {
+              name: 'text',
+              type: 'textarea',
+              localized: true,
+              label: { en: 'Text under the heading', ar: 'النص تحت العنوان' },
+              admin: {
+                description: {
+                  en: 'Optional: a sentence or two on what the video shows. The heading itself is in Site settings, Interface texts.',
+                  ar: 'اختياري: جملة أو جملتان عما يعرضه الفيديو. أما العنوان نفسه ففي إعدادات الموقع، نصوص الواجهة.',
+                },
+              },
+            },
+          ],
+        },
+        {
           label: { en: 'Search engines', ar: 'محركات البحث' },
           fields: [
             {

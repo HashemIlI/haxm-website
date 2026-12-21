@@ -70,6 +70,12 @@ const ar = {
   serviceCtaTitle: 'هل تناسب هذه الخدمة [شركتك]؟',
   serviceCtaText: 'احكِ لنا عن عملك، ونقترح عليك في استشارة مجانية من أين تبدأ.',
   requestService: 'اطلب هذه الخدمة',
+  videoTitle: 'شاهد [كيف تعمل]',
+  watchVideo: 'شاهد الفيديو',
+  playVideo: 'شغّل الفيديو',
+  watchAgain: 'شاهده مرة أخرى',
+  videoBadge: 'فيديو',
+  videoInOther: 'هذا الفيديو بالإنجليزية',
 }
 
 type UiStrings = Record<keyof typeof ar, string>
@@ -129,6 +135,12 @@ const en: UiStrings = {
   serviceCtaTitle: 'Is this service right for [your company]?',
   serviceCtaText: 'Tell us about your work, and in a free consultation we’ll suggest where to start.',
   requestService: 'Request this service',
+  videoTitle: 'See it [in action]',
+  watchVideo: 'Watch the video',
+  playVideo: 'Play the video',
+  watchAgain: 'Watch again',
+  videoBadge: 'Video',
+  videoInOther: 'This video is in Arabic',
 }
 
 /** The interface texts for a page: the dashboard's text where one is set, otherwise the default above. */

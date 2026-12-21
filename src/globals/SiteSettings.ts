@@ -75,6 +75,12 @@ const uiLabels: Record<keyof UiStrings, AdminText> = {
   serviceCtaTitle: { en: 'Service page: title beside the form ([brackets] highlight)', ar: 'صفحة الخدمة: العنوان بجانب النموذج ([الأقواس] للإبراز)' },
   serviceCtaText: { en: 'Service page: text beside the form', ar: 'صفحة الخدمة: النص بجانب النموذج' },
   requestService: { en: 'Service page: main button', ar: 'صفحة الخدمة: الزر الرئيسي' },
+  videoTitle: { en: 'Service page: video heading ([brackets] highlight)', ar: 'صفحة الخدمة: عنوان الفيديو ([الأقواس] للإبراز)' },
+  watchVideo: { en: 'Service page: button that plays the video', ar: 'صفحة الخدمة: الزر الذي يشغّل الفيديو' },
+  playVideo: { en: 'Video: play button', ar: 'الفيديو: زر التشغيل' },
+  watchAgain: { en: 'Video: button at the end to watch again', ar: 'الفيديو: زر المشاهدة مرة أخرى في النهاية' },
+  videoBadge: { en: 'Service cards: badge when the service has a video', ar: 'بطاقات الخدمات: شارة الخدمة التي لها فيديو' },
+  videoInOther: { en: 'Video: note when the video is in the other language', ar: 'الفيديو: ملاحظة عندما يكون الفيديو باللغة الأخرى' },
 }
 
 /** Every fixed interface text on the site, editable here. Empty fields use the default shown in grey. */

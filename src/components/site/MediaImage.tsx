@@ -12,10 +12,20 @@ type Props = {
   /** Preload above-the-fold images, e.g. the hero picture. */
   preload?: boolean
   placeholderLabel?: string
+  /** No alt text: the picture sits inside a control that names itself (the cover of a video). */
+  decorative?: boolean
 }
 
 /** Renders an image from the Media collection with next/image. */
-export const MediaImage = ({ media: value, size, className, sizes = '(max-width: 768px) 100vw, 50vw', preload, placeholderLabel }: Props) => {
+export const MediaImage = ({
+  media: value,
+  size,
+  className,
+  sizes = '(max-width: 768px) 100vw, 50vw',
+  preload,
+  placeholderLabel,
+  decorative = false,
+}: Props) => {
   const media = asMedia(value)
   if (!media?.url) return null
   const variant = size ? media.sizes?.[size] : undefined
@@ -25,7 +35,7 @@ export const MediaImage = ({ media: value, size, className, sizes = '(max-width:
   const isSvg = media.mimeType === 'image/svg+xml'
   return (
     <span className={`media ${className ?? ''}`}>
-      <Image src={src} alt={media.alt ?? ''} width={width} height={height} sizes={sizes} preload={preload} unoptimized={isSvg} />
+      <Image src={src} alt={decorative ? '' : (media.alt ?? '')} width={width} height={height} sizes={sizes} preload={preload} unoptimized={isSvg} />
       {media.isPlaceholder && placeholderLabel ? (
         // The code matches the picture's prompt in the list of image prompts.
         <span className="media__badge">

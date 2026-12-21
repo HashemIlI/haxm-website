@@ -18,9 +18,11 @@ import { Sectors } from './collections/Sectors'
 import { Services } from './collections/Services'
 import { UseCases } from './collections/UseCases'
 import { Users } from './collections/Users'
+import { Videos } from './collections/Videos'
 import { adminLabels } from './fields/adminLabels'
 import { Homepage } from './globals/Homepage'
 import { SiteSettings } from './globals/SiteSettings'
+import { freeClientUploadNames } from './lib/clientUploads'
 import { revalidateSite } from './lib/revalidate'
 
 const filename = fileURLToPath(import.meta.url)
@@ -101,7 +103,7 @@ export default buildConfig({
     fallback: false,
   },
   // The dashboard's side menu follows this order: Site (pages, then the homepage and settings), Content, Inbox, Admin.
-  collections: [Pages, Services, Sectors, UseCases, FAQs, Media, Leads, Users].map((c) =>
+  collections: [Pages, Services, Sectors, UseCases, FAQs, Media, Videos, Leads, Users].map((c) =>
     c.slug === 'leads' || c.slug === 'users'
       ? c
       : { ...c, hooks: { ...c.hooks, afterChange: [...(c.hooks?.afterChange ?? []), revalidateSite], afterDelete: [...(c.hooks?.afterDelete ?? []), revalidateSite] } },
@@ -139,6 +141,18 @@ export default buildConfig({
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
+    // Videos are far larger than the 4.5 MB a request to the site may carry on Vercel, so the dashboard
+    // sends them from the browser straight to Vercel Blob (clientUploads), and the site plays them from
+    // Blob's own address, which streams the parts a video player asks for without going through the site.
+    // Payload still reads each new file once on the server, to check that it really is a video.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { videos: { prefix: 'videos', disablePayloadAccessControl: true } },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+      clientUploads: true,
+    }),
+    // A free file name for each of those uploads, before it starts.
+    freeClientUploadNames,
     // Arabic and English names for every field that sets no label of its own.
     adminLabels,
   ],

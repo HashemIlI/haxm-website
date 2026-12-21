@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Play } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -6,6 +6,7 @@ import { Icon } from '@/components/site/Icon'
 import { MediaImage } from '@/components/site/MediaImage'
 import type { Locale, UiStrings } from '@/lib/i18n'
 import { localizeHref, servicePath } from '@/lib/links'
+import { hasVideo } from '@/lib/video'
 import type { Service } from '@/payload-types'
 
 /** Two-digit running number, as on the rest of the site (Western digits in both languages). */
@@ -16,6 +17,15 @@ export const serviceHref = (s: Pick<Service, 'slug'>, locale: Locale) => {
   const path = servicePath(s.slug)
   return path ? localizeHref(path, locale) : null
 }
+
+/** A small badge on the picture of a service that has a video on its page. */
+export const VideoBadge = ({ s, label }: { s: Pick<Service, 'video'>; label: string }) =>
+  hasVideo(s) ? (
+    <span className="video-badge">
+      <Play size={12} strokeWidth={2} aria-hidden="true" />
+      {label}
+    </span>
+  ) : null
 
 type Props = {
   s: Service
@@ -42,6 +52,7 @@ export const ServiceCard = ({ s, locale, t, num, wide = false, as: Title = 'h3' 
           placeholderLabel={t.placeholderBadge}
           sizes={wide ? '(max-width: 760px) 100vw, (max-width: 1100px) 100vw, 66vw' : '(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw'}
         />
+        <VideoBadge s={s} label={t.videoBadge} />
       </div>
       <div className="svc-card__body">
         <div className="svc-card__top">

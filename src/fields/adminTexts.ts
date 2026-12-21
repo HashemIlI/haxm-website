@@ -26,8 +26,8 @@ export const adminTexts = {
   pagesHint: { en: 'About, privacy policy and any other page.', ar: 'من نحن وسياسة الخصوصية وأي صفحة أخرى.' },
   content: { en: 'Services, sectors and FAQs', ar: 'الخدمات والقطاعات والأسئلة' },
   contentHint: {
-    en: 'Services (each with its own page), sectors, use cases and questions.',
-    ar: 'الخدمات (لكل خدمة صفحة خاصة بها) والقطاعات وحالات الاستخدام والأسئلة.',
+    en: 'Services (each with its own page, and a video if you add one), sectors, use cases and questions.',
+    ar: 'الخدمات (لكل خدمة صفحتها الخاصة، وفيديو إن أضفته) والقطاعات وحالات الاستخدام والأسئلة.',
   },
   media: { en: 'Pictures', ar: 'الصور' },
   mediaHint: {
@@ -51,6 +51,10 @@ export const adminTexts = {
   tipPhotos: {
     en: 'Pictures can be made with AI, people included, or be your own photos. Don’t present an AI picture as a real person such as the founder, and keep text out of pictures. Write the alt text in both languages.',
     ar: 'يمكن أن تكون الصور مولّدة بالذكاء الاصطناعي، بما فيها صور الأشخاص، أو من صورك الخاصة. لا تُقدَّم صورة مولّدة على أنها شخص حقيقي مثل المؤسس، ولا توضع كتابة داخل الصور. واكتب وصف الصورة باللغتين.',
+  },
+  tipVideos: {
+    en: 'A service can have a video in English and one in Arabic: open the service, then its Video tab. Visitors see the one in the language of the page.',
+    ar: 'يمكن أن يكون للخدمة فيديو بالإنجليزية وآخر بالعربية: افتح الخدمة، ثم تبويب «الفيديو». يرى الزائر الفيديو بلغة الصفحة.',
   },
   editServices: { en: 'Edit the services', ar: 'تعديل الخدمات' },
   editSectors: { en: 'Edit the sectors', ar: 'تعديل القطاعات' },

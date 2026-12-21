@@ -285,9 +285,9 @@ p {
   border-top: 1px solid var(--line);
 }
 /*
- * A band whose top edge slants up towards the start side: the first tinted band of a page and the
- * dark call to action. The slant is a corner of the section above, drawn in its colour inside this
- * band's top padding, so it never covers any content.
+ * A band whose top edge slants up towards the start side: the first tinted band of a page, the
+ * dark call to action and the dark video band of a service page. The slant is a corner of the
+ * section above, drawn in its colour inside this band's top padding, so it never covers any content.
  */
 .theme-light + .section {
   --prev-bg: var(--cloud);
@@ -302,11 +302,13 @@ p {
   --prev-bg: var(--mint);
 }
 .section + .theme-tint:not(.theme-tint ~ .theme-tint),
-.section + .cta.theme-dark {
+.section + .cta.theme-dark,
+.section + .svc-video.theme-dark {
   padding-top: calc(var(--section-y) + var(--slant) * 0.6);
 }
 .section + .theme-tint:not(.theme-tint ~ .theme-tint)::before,
-.section + .cta.theme-dark::before {
+.section + .cta.theme-dark::before,
+.section + .svc-video.theme-dark::before {
   content: '';
   position: absolute;
   top: -1px;
@@ -318,7 +320,8 @@ p {
   z-index: 0;
 }
 [dir='rtl'] .section + .theme-tint:not(.theme-tint ~ .theme-tint)::before,
-[dir='rtl'] .section + .cta.theme-dark::before {
+[dir='rtl'] .section + .cta.theme-dark::before,
+[dir='rtl'] .section + .svc-video.theme-dark::before {
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
@@ -3934,4 +3937,234 @@ a.lang-switch__option:hover {
 }
 .svc-request .actions {
   margin-top: 28px;
+}
+
+/* ---------- A service's video ---------- */
+/* A dark band, like a cinema: the screen sits on a soft mint glow, with the same offset outline as the
+   picture at the top of the page. */
+.svc-video {
+  overflow: hidden;
+}
+.svc-video__glow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -25%;
+  height: 90%;
+  background: radial-gradient(closest-side, var(--glow), transparent 75%);
+  pointer-events: none;
+  z-index: -1;
+}
+.svc-video .section-head {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.vplayer {
+  position: relative;
+  max-width: 1040px;
+  margin: clamp(32px, 4.5vw, 56px) auto 0;
+}
+.vplayer::before {
+  content: '';
+  position: absolute;
+  inset-block: 18px -18px;
+  inset-inline: 18px -18px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  border-radius: 34px;
+  z-index: -1;
+  pointer-events: none;
+}
+.vplayer__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line-2);
+  background: var(--graphite);
+  box-shadow: 0 48px 110px -56px color-mix(in srgb, var(--mint) 55%, transparent);
+}
+.vplayer__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--graphite);
+}
+.vplayer__video:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: -3px;
+}
+/* Before it plays: the cover picture, a dark veil, the play button and its label. */
+.vplayer__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--graphite);
+  color: var(--cloud);
+  font: inherit;
+  cursor: pointer;
+}
+.vplayer__cover .media {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: var(--graphite);
+}
+.vplayer__cover .media img {
+  transition: transform 1.2s var(--ease);
+}
+.vplayer__cover:hover .media img {
+  transform: scale(1.03);
+}
+.vplayer__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16, 19, 22, 0.76), rgba(16, 19, 22, 0.1) 45%, rgba(16, 19, 22, 0.06));
+}
+.vplayer__cover .media__badge {
+  z-index: 2;
+}
+.vplayer__button {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(68px, 9vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--graphite);
+  box-shadow:
+    0 0 0 clamp(8px, 1.2vw, 14px) color-mix(in srgb, var(--mint) 22%, transparent),
+    0 24px 48px -16px rgba(16, 19, 22, 0.7);
+  transition: transform 0.35s var(--ease);
+}
+/* The play symbol points right in both languages (media controls are not mirrored), and moves a
+   little right of centre to look centred. */
+.vplayer__button svg {
+  margin-left: 8%;
+}
+/* A ring keeps spreading out from the button. */
+.vplayer__button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--mint) 70%, transparent);
+  animation: pulse 2.6s var(--ease) infinite;
+}
+.vplayer__cover:hover .vplayer__button {
+  transform: scale(1.07);
+}
+.vplayer__cover:focus-visible {
+  outline: none;
+}
+.vplayer__cover:focus-visible .vplayer__button {
+  outline: 3px solid var(--cloud);
+  outline-offset: 8px;
+}
+.vplayer__label {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: clamp(18px, 2.6vw, 30px);
+  bottom: clamp(16px, 2.4vw, 26px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+}
+.vplayer__label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mint);
+}
+/* While the first frames arrive, the button turns into a spinner. */
+.vplayer__cover.is-loading {
+  cursor: progress;
+}
+.vplayer__cover.is-loading .vplayer__button svg {
+  opacity: 0;
+}
+.vplayer__cover.is-loading .vplayer__button::before {
+  inset: 26%;
+  border: 3px solid color-mix(in srgb, var(--graphite) 22%, transparent);
+  border-top-color: var(--graphite);
+  animation: orbit-spin 0.8s linear infinite;
+}
+/* At the end: watch again, or request the service. */
+.vplayer__end {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(16, 19, 22, 0.8);
+  backdrop-filter: blur(6px);
+}
+.svc-video__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 30px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.svc-video__note svg {
+  color: var(--accent);
+  flex: none;
+}
+@media (max-width: 980px) {
+  .vplayer::before {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .vplayer__screen {
+    border-radius: 18px;
+  }
+  .vplayer__end .btn {
+    padding: 0.7em 1.1em;
+    font-size: 0.9rem;
+  }
+}
+
+/* The badge on the picture of a service that has a video. */
+.svc-row__media,
+.service__media {
+  position: relative;
+}
+.video-badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+  padding-inline: 8px 11px;
+  border-radius: 999px;
+  background: rgba(16, 19, 22, 0.72);
+  color: var(--cloud);
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+.video-badge svg {
+  color: var(--mint);
 }

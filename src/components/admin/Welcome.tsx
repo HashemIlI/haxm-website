@@ -71,6 +71,7 @@ export const Welcome = async ({ payload, i18n }: Props) => {
           <li>{t('tipSections')}</li>
           <li>{t('tipPreview')}</li>
           <li>{t('tipPhotos')}</li>
+          <li>{t('tipVideos')}</li>
         </ul>
       </details>
     </section>

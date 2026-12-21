@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Languages } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
@@ -8,6 +8,7 @@ import { ContactForm } from '@/components/sections/ContactForm'
 import { FlowLines } from '@/components/sections/FlowLines'
 import { Eyebrow, Highlight, nextTheme, plain, Section, SectionHead, type Theme } from '@/components/sections/Section'
 import { pad, ServiceCard } from '@/components/services/ServiceCard'
+import { VideoPlayer, WatchVideoButton } from '@/components/services/VideoPlayer'
 import { Breadcrumb } from '@/components/site/Breadcrumb'
 import { Icon } from '@/components/site/Icon'
 import { MediaImage } from '@/components/site/MediaImage'
@@ -17,6 +18,7 @@ import { localizeHref, servicePath, servicesPath, whatsappHref, withDefaultLocal
 import { asMedia } from '@/lib/media'
 import { getList, getService, getSettings, getUi } from '@/lib/payload'
 import { alternatesFor, openGraphFor, siteUrl } from '@/lib/seo'
+import { videoFor } from '@/lib/video'
 import type { Service } from '@/payload-types'
 
 type Params = { params: Promise<{ locale: string; slug: string }> }
@@ -35,10 +37,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 }
 
-/** Below the light hero the sections alternate the tint and Cloud, as on the homepage. */
+/**
+ * Below the light hero the sections alternate the tint and Cloud, as on the homepage. A band with a
+ * background of its own (the dark video band) passes it in, and the next band follows on from it.
+ */
 const alternate = () => {
   let previous: Theme = 'light'
-  return (): Theme => (previous = nextTheme(previous))
+  return (own?: Theme): Theme => (previous = own ?? nextTheme(previous))
 }
 
 /** A band of pictures: the first runs the full width, the rest go in pairs, and one left over runs the full width too. */
@@ -88,8 +93,12 @@ export default async function ServicePage({ params }: Params) {
   const [firstPicture, ...morePictures] = (service.gallery ?? []).filter((g) => g.image && typeof g.image === 'object')
   const faqs = service.faqs ?? []
   const next = alternate()
+  // The video in the page's language, or else the one in the other language (the page then says so).
+  const video = videoFor(service, locale)
+  const cover = asMedia(service.video?.cover) ?? asMedia(service.image)
 
   const base = siteUrl()
+  const absolute = (path: string) => (/^https?:\/\//i.test(path) ? path : `${base}${path}`)
   const url = `${base}${localizeHref(servicePath(service.slug), locale)}`
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -115,6 +124,19 @@ export default async function ServicePage({ params }: Params) {
             {
               '@type': 'FAQPage',
               mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+            },
+          ]
+        : []),
+      ...(video
+        ? [
+            {
+              '@type': 'VideoObject',
+              name: `${service.title} · ${plain(t.videoTitle)}`,
+              description: service.video?.text || service.summary,
+              ...(cover?.url ? { thumbnailUrl: absolute(cover.sizes?.wide?.url || cover.url) } : {}),
+              uploadDate: video.file.createdAt,
+              contentUrl: absolute(video.src),
+              inLanguage: video.lang,
             },
           ]
         : []),
@@ -151,9 +173,14 @@ export default async function ServicePage({ params }: Params) {
                   <span>{t.requestService}</span>
                   <ArrowRight size={18} strokeWidth={1.75} className="btn__arrow flip-rtl" aria-hidden="true" />
                 </a>
-                <Link href={index} className="btn btn--line">
-                  <span>{t.allServices}</span>
-                </Link>
+                {/* With a video, its button takes the place of the link to all services (still in the breadcrumb). */}
+                {video ? (
+                  <WatchVideoButton label={t.watchVideo} />
+                ) : (
+                  <Link href={index} className="btn btn--line">
+                    <span>{t.allServices}</span>
+                  </Link>
+                )}
               </div>
               {service.proof ? (
                 <p className="svc-hero__proof">
@@ -182,6 +209,30 @@ export default async function ServicePage({ params }: Params) {
           </div>
         </div>
       </Section>
+
+      {video ? (
+        // A dark band, like a cinema, right under the top of the page.
+        <Section theme={next('dark')} anchor="video" className="svc-video">
+          <span className="svc-video__glow" aria-hidden="true" />
+          <div className="container">
+            <SectionHead eyebrow={service.title} title={t.videoTitle} intro={service.video?.text} align="center" />
+            <VideoPlayer
+              src={video.src}
+              lang={video.lang}
+              title={service.title}
+              cover={<MediaImage media={cover} size="wide" decorative placeholderLabel={t.placeholderBadge} sizes="(max-width: 1100px) 100vw, 1040px" />}
+              labels={{ play: t.playVideo, again: t.watchAgain, request: t.requestService }}
+              requestHref="#request"
+            />
+            {video.lang !== locale ? (
+              <p className="svc-video__note">
+                <Languages size={16} strokeWidth={1.75} aria-hidden="true" />
+                {t.videoInOther}
+              </p>
+            ) : null}
+          </div>
+        </Section>
+      ) : null}
 
       {service.outcome ? (
         <Section theme={next()} className="svc-outcome">

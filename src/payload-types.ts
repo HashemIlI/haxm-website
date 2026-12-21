@@ -73,6 +73,7 @@ export interface Config {
     'use-cases': UseCase;
     faqs: Faq;
     media: Media;
+    videos: Video;
     leads: Lead;
     users: User;
     'payload-kv': PayloadKv;
@@ -88,6 +89,7 @@ export interface Config {
     'use-cases': UseCasesSelect<false> | UseCasesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -1354,6 +1356,18 @@ export interface Service {
         id?: string | null;
       }[]
     | null;
+  video?: {
+    english?: (number | null) | Video;
+    arabic?: (number | null) | Video;
+    /**
+     * Shown before the video plays. Empty uses the main picture of the service. A wide picture (16:9) without text works best.
+     */
+    cover?: (number | null) | Media;
+    /**
+     * Optional: a sentence or two on what the video shows. The heading itself is in Site settings, Interface texts.
+     */
+    text?: string | null;
+  };
   /**
    * Empty fields use the service name and summary.
    */
@@ -1413,6 +1427,26 @@ export interface Service {
   published?: boolean | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * The videos of the service pages, added from the Video tab of each service. To replace a video everywhere it is used, open it in Content › Videos, press × beside the file, choose the new one and save.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1613,6 +1647,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'videos';
+        value: number | Video;
       } | null)
     | ({
         relationTo: 'leads';
@@ -2223,6 +2261,14 @@ export interface ServicesSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
+  video?:
+    | T
+    | {
+        english?: T;
+        arabic?: T;
+        cover?: T;
+        text?: T;
+      };
   seo?:
     | T
     | {
@@ -2323,6 +2369,23 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2618,6 +2681,12 @@ export interface SiteSetting {
     serviceCtaTitle?: string | null;
     serviceCtaText?: string | null;
     requestService?: string | null;
+    videoTitle?: string | null;
+    watchVideo?: string | null;
+    playVideo?: string | null;
+    watchAgain?: string | null;
+    videoBadge?: string | null;
+    videoInOther?: string | null;
   };
   /**
    * Used by site updates. Leave as is.
@@ -2790,6 +2859,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         serviceCtaTitle?: T;
         serviceCtaText?: T;
         requestService?: T;
+        videoTitle?: T;
+        watchVideo?: T;
+        playVideo?: T;
+        watchAgain?: T;
+        videoBadge?: T;
+        videoInOther?: T;
       };
   contentVersion?: T;
   updatedAt?: T;

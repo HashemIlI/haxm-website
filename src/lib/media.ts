@@ -2,12 +2,13 @@ import type { Media } from '@/payload-types'
 
 /**
  * Payload returns absolute URLs when serverURL is set. Files it serves itself
- * (/api/media/file/…) are turned back into local paths, which next/image needs.
+ * (/api/media/file/…, and locally /api/videos/file/…) are turned back into local paths: next/image
+ * needs them, and the page keeps working on an address other than serverURL (a preview, local dev).
  */
 export const toLocalMediaUrl = (url: string) => {
   try {
     const u = new URL(url)
-    return u.pathname.startsWith('/api/media/') ? `${u.pathname}${u.search}` : url
+    return u.pathname.startsWith('/api/media/') || u.pathname.startsWith('/api/videos/') ? `${u.pathname}${u.search}` : url
   } catch {
     return url // already relative
   }

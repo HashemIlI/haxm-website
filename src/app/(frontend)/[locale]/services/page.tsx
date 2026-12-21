@@ -7,7 +7,7 @@ import React from 'react'
 import { FlowLines } from '@/components/sections/FlowLines'
 import { RenderSections } from '@/components/sections/RenderSections'
 import { Highlight, plain, Section } from '@/components/sections/Section'
-import { pad, serviceHref } from '@/components/services/ServiceCard'
+import { pad, serviceHref, VideoBadge } from '@/components/services/ServiceCard'
 import { Breadcrumb } from '@/components/site/Breadcrumb'
 import { Icon } from '@/components/site/Icon'
 import { MediaImage } from '@/components/site/MediaImage'
@@ -96,6 +96,7 @@ export default async function ServicesPage({ params }: Params) {
                   <li key={s.id} className={`svc-row reveal${href ? ' svc-row--link' : ''}`}>
                     <div className="svc-row__media">
                       <MediaImage media={s.image} size="wide" placeholderLabel={t.placeholderBadge} sizes="(max-width: 900px) 100vw, 50vw" />
+                      <VideoBadge s={s} label={t.videoBadge} />
                     </div>
                     <div className="svc-row__body">
                       <div className="svc-row__top">
