@@ -9,8 +9,8 @@ export const Homepage: GlobalConfig = {
   admin: {
     group: { en: 'Site', ar: 'الموقع' },
     description: {
-      en: 'Each row is one section of the homepage, in the order of the page. Click a row to open it, drag it to move it, and tick "Hide this section" to take it off the site. Texts are in Arabic and English: switch the language at the top.',
-      ar: 'كل صف قسم من أقسام الصفحة الرئيسية بترتيب ظهوره. اضغط على الصف لفتحه، واسحبه لتغيير مكانه، وضع علامة على «إخفاء هذا القسم» لإزالته من الموقع. النصوص بالعربية والإنجليزية: بدّل اللغة من الأعلى.',
+      en: 'Each row is one section of the homepage, in the order of the page. Click a row to open it, drag it to move it, and tick "Hide this section" to take it off the site. Texts are in English and Arabic: switch the language at the top.',
+      ar: 'كل صف قسم من أقسام الصفحة الرئيسية بترتيب ظهوره. اضغط على الصف لفتحه، واسحبه لتغيير مكانه، وضع علامة على «إخفاء هذا القسم» لإزالته من الموقع. النصوص بالإنجليزية والعربية: بدّل اللغة من الأعلى.',
     },
   },
   access: { read: anyone },
