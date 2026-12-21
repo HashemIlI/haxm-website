@@ -83,7 +83,7 @@ const uiTextFields = (Object.keys(ui.en) as (keyof UiStrings)[]).map((key) => ({
   type: 'text' as const,
   localized: true,
   label: uiLabels[key],
-  admin: { placeholder: `${ui.ar[key]} / ${ui.en[key]}` },
+  admin: { placeholder: `${ui.en[key]} / ${ui.ar[key]}` },
 }))
 
 export const SiteSettings: GlobalConfig = {

@@ -192,3 +192,12 @@ html[data-theme='dark'] {
     transition: none;
   }
 }
+
+// A text field Payload does not mark as right-to-left (an English text, a link, an email, a client's
+// message) takes its direction from its own text: in the dashboard in Arabic, English reads left to
+// right with its full stop at the end, and an Arabic message in such a field still reads right to left.
+// Payload only sets the direction of fields marked data-rtl="true" (texts in Arabic).
+:is(input, textarea)[data-rtl='false'] {
+  unicode-bidi: plaintext;
+  text-align: start;
+}

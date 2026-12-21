@@ -68,16 +68,16 @@ export default buildConfig({
       collections: ['pages', 'services'],
       openByDefault: true,
       url: ({ data, locale, collectionConfig }) => {
-        const code = locale?.code === 'en' ? 'en' : 'ar'
+        const code = locale?.code === 'ar' ? 'ar' : 'en'
         const slug = typeof data?.slug === 'string' && data.slug ? data.slug : null
         if (collectionConfig?.slug === 'pages') return slug ? `/${code}/${slug}` : null
         if (collectionConfig?.slug === 'services') return slug ? `/${code}/services/${slug}` : null
         return `/${code}`
       },
       breakpoints: [
-        { name: 'mobile', label: 'جوال · Mobile', width: 390, height: 844 },
-        { name: 'tablet', label: 'لوحي · Tablet', width: 820, height: 1180 },
-        { name: 'desktop', label: 'سطح المكتب · Desktop', width: 1440, height: 900 },
+        { name: 'mobile', label: 'Mobile · جوال', width: 390, height: 844 },
+        { name: 'tablet', label: 'Tablet · لوحي', width: 820, height: 1180 },
+        { name: 'desktop', label: 'Desktop · سطح المكتب', width: 1440, height: 900 },
       ],
     },
     importMap: { baseDir: path.resolve(dirname) },
@@ -86,15 +86,19 @@ export default buildConfig({
     supportedLanguages: { ar, en },
     fallbackLanguage: 'ar',
   },
-  // The site opens in English (defaultLocale in src/lib/i18n.ts). The dashboard still opens each text in
-  // Arabic, and an English text left empty shows the Arabic one instead of nothing, as before.
+  // English first, as on the site (December 2026, the owner's request): the dashboard opens each text in
+  // English and lists English before Arabic.
+  // No automatic fallback: the dashboard, the API and the seed and upgrade scripts read and write each
+  // language's own text. (With it, a script that saves part of a global in one language copies the other
+  // language into that language's empty fields.) The site asks for the fallback itself (src/lib/payload.ts):
+  // a text left empty in one language shows the other one there instead of nothing.
   localization: {
     locales: [
-      { label: 'العربية', code: 'ar', rtl: true },
       { label: 'English', code: 'en' },
+      { label: 'العربية', code: 'ar', rtl: true },
     ],
-    defaultLocale: 'ar',
-    fallback: true,
+    defaultLocale: 'en',
+    fallback: false,
   },
   // The dashboard's side menu follows this order: Site (pages, then the homepage and settings), Content, Inbox, Admin.
   collections: [Pages, Services, Sectors, UseCases, FAQs, Media, Leads, Users].map((c) =>

@@ -3,6 +3,7 @@ import * as migration_20261219_155422_blob_storage_fields from './20261219_15542
 import * as migration_20261219_164157_design_v2 from './20261219_164157_design_v2';
 import * as migration_20261219_173524_remove_unused_ui_texts from './20261219_173524_remove_unused_ui_texts';
 import * as migration_20261219_223453_service_pages from './20261219_223453_service_pages';
+import * as migration_20261221_143312_english_first from './20261221_143312_english_first';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261219_223453_service_pages.up,
     down: migration_20261219_223453_service_pages.down,
-    name: '20261219_223453_service_pages'
+    name: '20261219_223453_service_pages',
+  },
+  {
+    up: migration_20261221_143312_english_first.up,
+    down: migration_20261221_143312_english_first.down,
+    name: '20261221_143312_english_first'
   },
 ];

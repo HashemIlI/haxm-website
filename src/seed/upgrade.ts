@@ -24,6 +24,9 @@
  *   - hides the live demo sections, on the homepage and on pages, without deleting them;
  *     the links that point at a hidden section are left out by the site (src/lib/hiddenSections.ts),
  *     so unticking "Hide this section" brings the demo back with its links;
+ *   version 7 (the owner's request, December 2026):
+ *   - nothing to change in the content: the dashboard now opens each text in English, and the step
+ *     forgets, once, the dashboard language each user last chose, so it opens in English for everyone;
  *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
  *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
@@ -175,6 +178,16 @@ const hideLiveDemo = async (payload: Payload) => {
     changed++
   }
   return changed
+}
+
+/**
+ * Version 7: the dashboard now opens each text in English. Payload remembers the language each user last
+ * chose in the dashboard; forgetting that once makes it open in English for everyone. Later choices are
+ * remembered again as usual. Returns how many saved choices were cleared.
+ */
+const resetDashboardLanguage = async (payload: Payload) => {
+  const res = await payload.delete({ collection: 'payload-preferences', where: { key: { equals: 'locale' } }, depth: 0 })
+  return res.docs.length
 }
 
 type MediaDoc = { id: number; filename?: string | null; slot?: string | null; alt?: string | null; width?: number | null; height?: number | null }
@@ -532,6 +545,10 @@ const run = async () => {
   if (version < 6) {
     const hidden = await hideLiveDemo(payload)
     payload.logger.info(hidden ? 'Version 6: the live demo is hidden (untick "Hide this section" to show it again).' : 'Version 6: the live demo was already hidden.')
+  }
+  if (version < 7) {
+    const cleared = await resetDashboardLanguage(payload)
+    payload.logger.info(`Version 7: the dashboard opens texts in English first (${cleared} saved dashboard language choice${cleared === 1 ? '' : 's'} cleared).`)
   }
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
