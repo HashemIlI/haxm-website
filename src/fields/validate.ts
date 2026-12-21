@@ -1,5 +1,13 @@
-import type { FieldHook, PayloadRequest, TextFieldSingleValidation } from 'payload'
-import { text } from 'payload/shared'
+import type {
+  FieldHook,
+  PayloadRequest,
+  RadioFieldValidation,
+  RelationshipFieldSingleValidation,
+  TextFieldSingleValidation,
+} from 'payload'
+import { radio, relationship, text } from 'payload/shared'
+
+import { adminTexts } from './adminTexts'
 
 /** A validation message in the language the dashboard is shown in. */
 const say = (req: PayloadRequest, en: string, ar: string) => (req.i18n?.language === 'ar' ? ar : en)
@@ -78,3 +86,21 @@ export const validateSlugPresent: TextFieldSingleValidation = (value, args) =>
   typeof value === 'string' && value.trim()
     ? validateSlug(value, args)
     : say(args.req, 'Write the page address, e.g. document-automation.', 'اكتب عنوان الصفحة، مثل document-automation.')
+
+/**
+ * A new video names the service whose page shows it (a service's Video tab fills it in). Later it may be
+ * left empty: the video then stays in the list without being shown, as a video that was replaced does.
+ */
+export const validateVideoService: RelationshipFieldSingleValidation = async (value, args) => {
+  // Payload's own check is async: it looks the chosen service up.
+  const base = await relationship(value, args)
+  if (base !== true || value || args.operation !== 'create') return base
+  return say(args.req, adminTexts.videoNeedsService.en, adminTexts.videoNeedsService.ar)
+}
+
+/** A video shown on a service needs its language: English pages show the English one, Arabic pages the Arabic one. */
+export const validateVideoLanguage: RadioFieldValidation = (value, args) => {
+  const base = radio(value, args)
+  if (base !== true || value || !(args.siblingData as { service?: unknown } | undefined)?.service) return base
+  return say(args.req, adminTexts.videoNeedsLanguage.en, adminTexts.videoNeedsLanguage.ar)
+}

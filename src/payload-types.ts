@@ -81,7 +81,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    services: {
+      'video.files': 'videos';
+    };
+  };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
@@ -235,6 +239,7 @@ export interface Media {
    * The code shown on the temporary picture’s badge on the site, and next to its prompt in the list of image prompts.
    */
   slot?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1357,8 +1362,14 @@ export interface Service {
       }[]
     | null;
   video?: {
-    english?: (number | null) | Video;
-    arabic?: (number | null) | Video;
+    /**
+     * Press Add new, choose the file and its language, then Save. A new video in a language takes the place of the old one, which stays in Content › Videos. A video that is already there is added from its own page: open it and choose this service.
+     */
+    files?: {
+      docs?: (number | Video)[];
+      hasNextPage?: boolean;
+      totalDocs?: number;
+    };
     /**
      * Shown before the video plays. Empty uses the main picture of the service. A wide picture (16:9) without text works best.
      */
@@ -1429,13 +1440,23 @@ export interface Service {
   createdAt: string;
 }
 /**
- * The videos of the service pages, added from the Video tab of each service. To replace a video everywhere it is used, open it in Content › Videos, press × beside the file, choose the new one and save.
+ * Each video is shown on the page of one service, in its language. The easiest way to add one is from the service itself: open it, go to its Video tab and press Add new. A video without a service is not shown on the site.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "videos".
  */
 export interface Video {
   id: number;
+  /**
+   * The service whose page shows this video. Left empty, the video is not shown anywhere.
+   */
+  service?: (number | null) | Service;
+  /**
+   * The language spoken in the video: English pages show the English video and Arabic pages the Arabic one. If the service already has a video in this language, this one takes its place.
+   */
+  language?: ('en' | 'ar') | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2264,8 +2285,7 @@ export interface ServicesSelect<T extends boolean = true> {
   video?:
     | T
     | {
-        english?: T;
-        arabic?: T;
+        files?: T;
         cover?: T;
         text?: T;
       };
@@ -2334,6 +2354,7 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   isPlaceholder?: T;
   slot?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2375,6 +2396,10 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "videos_select".
  */
 export interface VideosSelect<T extends boolean = true> {
+  service?: T;
+  language?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

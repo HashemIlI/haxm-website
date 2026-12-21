@@ -156,16 +156,29 @@ export const Services: CollectionConfig = {
           ],
         },
         {
-          // A named tab keeps its fields together, like a group: service.video.english, .arabic, .cover, .text.
+          // A named tab keeps its fields together, like a group: service.video.files, .cover, .text.
           name: 'video',
           label: { en: 'Video', ar: 'الفيديو' },
           description: {
-            en: 'One video in English and one in Arabic: each visitor sees the one in the language of the page. If you add only one, both languages show it, with a short note on its language. Use MP4, which plays in every browser, and keep each video short and light: about two minutes at 720p, under 30 MB. It starts sooner, and all the pictures and videos of the site share one storage space with a monthly limit.',
-            ar: 'فيديو بالإنجليزية وآخر بالعربية: يرى كل زائر الفيديو بلغة الصفحة. إذا أضفت فيديو واحدًا فقط يظهر في اللغتين، مع ملاحظة قصيرة توضح لغته. استخدم صيغة MP4 لأنها تعمل في كل المتصفحات، واجعل كل فيديو قصيرًا وخفيفًا: نحو دقيقتين بدقة 720p وبحجم أقل من 30 ميغابايت. فهو يبدأ أسرع، وصور الموقع وفيديوهاته كلها تتقاسم مساحة تخزين واحدة لها حد شهري.',
+            en: 'One video in English and one in Arabic: each visitor sees the one in the language of the page. If there is only one, both languages show it, with a short note on its language. Use MP4, which plays in every browser, and keep each video short and light: about two minutes at 720p, under 30 MB. It starts sooner, and all the pictures and videos of the site share one storage space with a monthly limit.',
+            ar: 'فيديو بالإنجليزية وآخر بالعربية: يرى كل زائر الفيديو بلغة الصفحة. وإن وُجد فيديو واحد فقط ظهر في اللغتين، مع ملاحظة قصيرة توضح لغته. استخدم صيغة MP4 لأنها تعمل في كل المتصفحات، واجعل كل فيديو قصيرًا وخفيفًا: نحو دقيقتين بدقة 720p وبحجم أقل من 30 ميغابايت. فهو يبدأ أسرع، وصور الموقع وفيديوهاته كلها تتقاسم مساحة تخزين واحدة لها حد شهري.',
           },
           fields: [
-            { name: 'english', type: 'upload', relationTo: 'videos', label: { en: 'English video', ar: 'الفيديو بالإنجليزية' } },
-            { name: 'arabic', type: 'upload', relationTo: 'videos', label: { en: 'Arabic video', ar: 'الفيديو بالعربية' } },
+            {
+              // Each video names its service and language (Content › Videos); this lists the ones of this service.
+              name: 'files',
+              type: 'join',
+              collection: 'videos',
+              on: 'service',
+              label: { en: 'Videos of this service', ar: 'فيديوهات هذه الخدمة' },
+              admin: {
+                defaultColumns: ['filename', 'language', 'filesize'],
+                description: {
+                  en: 'Press Add new, choose the file and its language, then Save. A new video in a language takes the place of the old one, which stays in Content › Videos. A video that is already there is added from its own page: open it and choose this service.',
+                  ar: 'اضغط «أضف جديد»، واختر الملف ولغته، ثم اضغط «حفظ». والفيديو الجديد بلغةٍ ما يحلّ محل القديم، ويبقى القديم في «المحتوى › الفيديوهات». أما الفيديو الموجود هناك من قبل فيُضاف من صفحته: افتحه واختر هذه الخدمة.',
+                },
+              },
+            },
             {
               name: 'cover',
               type: 'upload',

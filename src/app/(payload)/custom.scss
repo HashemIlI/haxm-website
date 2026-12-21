@@ -201,3 +201,85 @@ html[data-theme='dark'] {
   unicode-bidi: plaintext;
   text-align: start;
 }
+
+// The Service column of Content › Videos (VideoServiceCell): the service's name links to it; a video
+// without a service is shown faded, since the site does not show it.
+.video-service-cell {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+.video-service-cell--none {
+  color: var(--theme-elevation-500);
+  text-decoration: none;
+}
+
+// VideoSaveButton wraps Payload's Save button only to check a video before its file is sent: no box of its own.
+.video-save {
+  display: contents;
+}
+
+// Phones. A long title in the breadcrumbs (a service's name) could not shrink, so it pushed the language menu
+// and the account button past the edge of the screen. That made the page wider than the screen and cut off
+// the side of drawers, such as the one a service's Video tab opens. The title now shortens with "…" instead.
+.app-header__step-nav-wrapper,
+.app-header__step-nav,
+.app-header__step-nav .step-nav__last {
+  min-width: 0;
+}
+.app-header__step-nav-wrapper {
+  overflow: hidden;
+}
+// On phones Payload 3.97 places the language menu 40 px from the right and spaces the tabs of a form with
+// right margins, in both directions. In Arabic the menu covered the breadcrumbs and the last two tab names
+// ran together («الفيديومحركات البحث»). Both are mirrored there.
+@media (max-width: 768px) {
+  [dir='rtl'] .app-header__localizer.localizer {
+    right: auto;
+    left: 40px;
+  }
+  [dir='rtl'] .tabs-field__tab-button:not(:last-child) {
+    margin: 0 0 0 15px;
+  }
+}
+
+// Arabic dashboard on a phone or tablet. Payload 3.97 lets list tables reach the edges of the screen with
+// left-side offsets, which in a right-to-left page pushed every list 32 px past the left edge, so the page was
+// wider than the screen. The same offsets on the right side keep it inside.
+@media (max-width: 1024px) {
+  [dir='rtl'] .collection-list .table {
+    left: auto;
+    right: calc(var(--gutter-h) * -1);
+    padding-left: 0;
+    padding-right: var(--gutter-h);
+    &::after {
+      padding-right: 0;
+      padding-left: var(--gutter-h);
+    }
+  }
+}
+// The rich text editor parks its hidden link box 10000 px up and to the left. A right-to-left page can scroll
+// that far, so in Arabic a page with rich text (About, Privacy…) became many screens wide. Hidden, the box now
+// stays where it is, unseen and out of the way; it moves into place as usual when a link is edited.
+[dir='rtl'] .rich-text-lexical [style*='translate(-10000px'] {
+  transform: none !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// Live preview on a phone or a portrait tablet. Payload 3.97 keeps the form and the preview side by side
+// and makes the preview full width up to 1024 px, which squeezes the form to nothing: a service opened on
+// a phone showed only the site. There the form comes first, at full width, and the preview follows below
+// it (the eye button beside Save still hides it).
+@media (max-width: 1024px) {
+  .collection-edit--is-live-previewing .collection-edit__main-wrapper {
+    flex-direction: column;
+  }
+  .collection-edit--is-live-previewing .live-preview-window {
+    position: relative;
+    top: auto;
+    height: 85vh;
+    border-top: 1px solid var(--theme-elevation-150);
+  }
+}
