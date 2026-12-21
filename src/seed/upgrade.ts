@@ -27,6 +27,10 @@
  *   version 7 (the owner's request, December 2026):
  *   - nothing to change in the content: the dashboard now opens each text in English, and the step
  *     forgets, once, the dashboard language each user last chose, so it opens in English for everyone;
+ *   version 8 (the owner's request, December 2026; src/seed/v8.ts):
+ *   - a more professional wording in both languages and a service area of Riyadh, Makkah and Jeddah,
+ *     only where a text is still exactly as seeded; adds the question about the cities, and gives
+ *     uploaded pictures that are still described as temporary their real description;
  *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
  *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
@@ -35,7 +39,7 @@
  *   pnpm upgrade-content
  */
 import config from '@payload-config'
-import { getPayload, type Payload } from 'payload'
+import { getPayload, type Payload, traverseFields } from 'payload'
 
 import { createBilingual, type Locale, pick, withIds } from './bilingual'
 import { createPlaceholder, labelFromFilename, placeholderName } from './media'
@@ -75,11 +79,29 @@ import {
   statsServicesItem,
   whyUsRealProjects,
 } from './v4'
+import { upgradeV8 } from './v8'
 
 type Row = Record<string, unknown> & { blockType?: string; id?: string }
 
 const empty = (v: unknown) => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)
 const emptyLink = (v: unknown) => empty((v as { label?: unknown } | null | undefined)?.label)
+
+/**
+ * Payload checks a whole document on every save, but the dashboard saves one language at a time: a row an
+ * editor added in Arabic can still be empty in English. Here that would stop the English save, and the
+ * deploy with it. This script only writes back what the site already has, or texts from this folder, so
+ * it saves without those checks.
+ */
+const skipFieldChecks = ({ config: { collections, globals } }: Payload) => {
+  for (const { fields } of [...collections, ...globals]) {
+    traverseFields({
+      fields,
+      callback: ({ field }) => {
+        if ('validate' in field) field.validate = (): true => true
+      },
+    })
+  }
+}
 
 /** The new homepage sections for one language. Same order and ids in both languages. */
 const upgradeSections = (sections: Row[], locale: Locale): Row[] => {
@@ -531,6 +553,7 @@ const run = async () => {
     process.exit(0)
   }
   payload.logger.info(`Upgrading content from version ${version} to ${CONTENT_VERSION}…`)
+  skipFieldChecks(payload)
   if (version < 2) {
     await upgradeHomepage(payload)
     await upgradeSettings(payload)
@@ -550,6 +573,7 @@ const run = async () => {
     const cleared = await resetDashboardLanguage(payload)
     payload.logger.info(`Version 7: the dashboard opens texts in English first (${cleared} saved dashboard language choice${cleared === 1 ? '' : 's'} cleared).`)
   }
+  if (version < 8) await upgradeV8(payload)
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)

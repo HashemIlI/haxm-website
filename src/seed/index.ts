@@ -1,5 +1,5 @@
 /**
- * Seeds the CMS with the first version of the HAXM.AI content (Arabic + English)
+ * Seeds the CMS with the HAXM.AI content (Arabic + English, src/seed/content.ts)
  * and clearly marked placeholder images.
  *
  *   pnpm seed         -> only into an empty site (no homepage sections, services,
@@ -17,6 +17,7 @@ import { getPayload, type Payload } from 'payload'
 import { createBilingual, pick, withIds } from './bilingual'
 import { content } from './content'
 import { createPlaceholder, type PlaceholderSpec } from './media'
+import { CONTENT_VERSION } from './v2'
 
 /** The pages the seed creates (and `seed:force` deletes again). */
 const seededPages = ['about', 'privacy', 'services']
@@ -68,7 +69,7 @@ const run = async () => {
   for (const p of c.pages) await createBilingual(payload, 'pages', p)
 
   payload.logger.info('Filling the homepage and site settings…')
-  await updateGlobalBilingual(payload, 'site-settings', c.settings)
+  await updateGlobalBilingual(payload, 'site-settings', { ...c.settings, contentVersion: CONTENT_VERSION })
   await updateGlobalBilingual(payload, 'homepage', c.homepage)
 
   payload.logger.info('Done. Open /admin to edit everything, and /en or /ar to see the site.')

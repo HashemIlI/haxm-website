@@ -16,7 +16,7 @@ const MAIN = { width: 1600, height: 1000 }
 const BANNER = { width: 2100, height: 900 }
 
 type Item = { title: Bi; description: Bi }
-const item = (title: Bi, description: Bi): Item => ({ title, description })
+export const item = (title: Bi, description: Bi): Item => ({ title, description })
 
 export type ServiceSeed = {
   slug: string
@@ -39,9 +39,9 @@ export type ServiceSeed = {
 }
 
 /** Alt texts say what the finished picture will show, and that this one is temporary. */
-const art = (ar: string, en: string) => t(`صورة فنية مؤقتة: ${ar}`, `Temporary abstract picture: ${en}`)
+export const art = (ar: string, en: string) => t(`صورة فنية مؤقتة: ${ar}`, `Temporary abstract picture: ${en}`)
 
-const slots = (code: string, label: string, main: Bi, b: [Bi, Bi], c: [Bi, Bi]) => ({
+export const slots = (code: string, label: string, main: Bi, b: [Bi, Bi], c: [Bi, Bi]) => ({
   image: { slot: `${code}-A`, label, alt: main, size: MAIN },
   gallery: [
     { slot: `${code}-B`, label: `${label} scene`, alt: b[0], caption: b[1], size: BANNER },

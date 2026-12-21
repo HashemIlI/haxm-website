@@ -189,8 +189,8 @@ export const HeroBlock = section({
                 // An empty choice shows the assistant window, as on the site.
                 condition: (_, sibling) => !sibling?.visual || sibling?.visual === 'console' || sibling?.visual === 'image',
                 description: {
-                  en: 'A photo of people at work, e.g. professionals in a Gulf office; a portrait photo works best. The assistant window sits over its lower part, so keep faces in the upper part. It can be made with AI or be one of your own photos, with no text in it.',
-                  ar: 'صورة لأشخاص في العمل، مثل موظفين في مكتب خليجي، ويفضّل أن تكون طولية. تظهر نافذة المساعد فوق جزئها السفلي، فالأفضل أن تكون الوجوه في الجزء العلوي. يمكن أن تكون مولّدة بالذكاء الاصطناعي أو من صورك، دون أي كتابة فيها.',
+                  en: 'A photo of people at work, e.g. professionals in a Saudi office; a portrait photo works best. The assistant window sits over its lower part, so keep faces in the upper part. It can be made with AI or be one of your own photos, with no text in it.',
+                  ar: 'صورة لأشخاص في العمل، مثل موظفين في مكتب سعودي، ويفضّل أن تكون طولية. تظهر نافذة المساعد فوق جزئها السفلي، فالأفضل أن تكون الوجوه في الجزء العلوي. يمكن أن تكون مولّدة بالذكاء الاصطناعي أو من صورك، دون أي كتابة فيها.',
                 },
               },
             },
@@ -293,7 +293,7 @@ export const ServicesBlock = section({
       localized: true,
       admin: {
         condition: (_, sibling) => sibling?.layout === 'tabs' || sibling?.layout === 'cards',
-        description: { en: 'e.g. "What you get". Empty uses the interface text.', ar: 'مثل: ما الذي تحصل عليه. إذا تُرك فارغًا يُستخدم نص الواجهة.' },
+        description: { en: 'e.g. "Outcome". Empty uses the interface text.', ar: 'مثل: النتيجة. إذا تُرك فارغًا يُستخدم نص الواجهة.' },
       },
     },
   ],
@@ -652,7 +652,7 @@ const linkFields: Field[] = [
           width: '50%',
           description: {
             en: '#contact, /about or https://…. With no text, the link reads “Learn more”.',
-            ar: '\u200E#contact\u200F أو \u200E/about\u200F أو \u200Ehttps://…\u200F. بدون نص يظهر الرابط باسم «اعرف أكثر».',
+            ar: '\u200E#contact\u200F أو \u200E/about\u200F أو \u200Ehttps://…\u200F. بدون نص يظهر الرابط باسم «اعرف المزيد».',
           },
         },
       },

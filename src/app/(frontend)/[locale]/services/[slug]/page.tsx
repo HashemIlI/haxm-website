@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Languages } from 'lucide-react'
+import { ArrowRight, Check, Languages, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: Params) {
   const deliverables = service.deliverables ?? []
   const steps = service.steps ?? []
   const examples = service.examples ?? []
-  // The first picture comes after "What you get", the others after the examples.
+  // The first picture comes after "What the service includes", the others after the examples.
   const [firstPicture, ...morePictures] = (service.gallery ?? []).filter((g) => g.image && typeof g.image === 'object')
   const faqs = service.faqs ?? []
   const next = alternate()
@@ -346,6 +346,15 @@ export default async function ServicePage({ params }: Params) {
               <Highlight text={t.serviceCtaTitle} />
             </h2>
             <p className="lead">{t.serviceCtaText}</p>
+            {settings.location ? (
+              <ul className="contact__info">
+                <li>
+                  <MapPin size={18} aria-hidden="true" />
+                  <span className="contact__label">{t.locationLabel}</span>
+                  <span>{settings.location}</span>
+                </li>
+              </ul>
+            ) : null}
             {whatsapp ? (
               <div className="actions">
                 <a href={whatsapp} className="btn btn--line" target="_blank" rel="noopener noreferrer">

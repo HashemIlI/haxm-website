@@ -13,8 +13,11 @@ export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
  * 5: daytime design: the temporary pictures are redrawn in light colours.
  * 6: the live demo is hidden for now, at the owner's request (December 2026); it is not deleted.
  * 7: the dashboard opens texts in English first (the owner's request, December 2026); the content is unchanged.
+ * 8: a more professional wording, and a service area of Riyadh, Makkah and Jeddah (the owner's request,
+ *    December 2026): src/seed/v8.ts. The texts in this file and in v4.ts are what the earlier versions
+ *    wrote, and v8.ts still looks for them: the current copy is in content.ts and services.ts.
  */
-export const CONTENT_VERSION = 7
+export const CONTENT_VERSION = 8
 
 /** Version 3: the temporary photo of people at work behind the hero's assistant window. */
 export const heroPhoto = {

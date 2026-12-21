@@ -67,8 +67,8 @@ export const Services: CollectionConfig = {
               localized: true,
               admin: {
                 description: {
-                  en: 'Only if true: a project that shows you have built this, e.g. "Built on our work on SupportFlow AI".',
-                  ar: 'فقط إن كان صحيحًا: مشروع يثبت أنك نفذت هذا، مثل: مبني على خبرة SupportFlow AI.',
+                  en: 'Only if true: a project that shows you have built this, e.g. "Built on our experience developing SupportFlow AI".',
+                  ar: 'فقط إن كان صحيحًا: مشروع يثبت أنك نفذت هذا، مثل: تستند إلى خبرتنا في تطوير SupportFlow AI.',
                 },
               },
             },
@@ -134,8 +134,8 @@ export const Services: CollectionConfig = {
               admin: {
                 initCollapsed: true,
                 description: {
-                  en: 'The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. AI pictures (people at work or 3D art in the brand colours, with no text in them), or real screenshots with sample data.',
-                  ar: 'الصورة الأولى تظهر بعد «ماذا تحصل عليه»، والباقي بعد الأمثلة، والصورة المنفردة بعرض الصفحة كاملًا. صور مولّدة بالذكاء الاصطناعي (أشخاص في العمل أو تصميم ثلاثي الأبعاد بألوان الهوية، دون كتابة فيها)، أو لقطات شاشة حقيقية ببيانات تجريبية.',
+                  en: 'The first picture shows after “What the service includes”, the others after the examples; a picture on its own runs the full width. AI pictures (people at work or 3D art in the brand colours, with no text in them), or real screenshots with sample data.',
+                  ar: 'الصورة الأولى تظهر بعد «ما تشمله الخدمة»، والباقي بعد الأمثلة، والصورة المنفردة بعرض الصفحة كاملًا. صور مولّدة بالذكاء الاصطناعي (أشخاص في العمل أو تصميم ثلاثي الأبعاد بألوان الهوية، دون كتابة فيها)، أو لقطات شاشة حقيقية ببيانات تجريبية.',
                 },
               },
               fields: [

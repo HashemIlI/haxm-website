@@ -57,7 +57,7 @@ const uiLabels: Record<keyof UiStrings, AdminText> = {
   learnMore: { en: 'Card link with no text', ar: 'رابط البطاقة بدون نص' },
   emailLabel: { en: 'Contact: email label', ar: 'التواصل: عنوان البريد' },
   whatsappLabel: { en: 'Contact: WhatsApp label', ar: 'التواصل: عنوان واتساب' },
-  locationLabel: { en: 'Contact: location label', ar: 'التواصل: عنوان المكان' },
+  locationLabel: { en: 'Contact: service area label', ar: 'التواصل: عنوان نطاق الخدمة' },
   contactColumn: { en: 'Footer: contact column title', ar: 'التذييل: عنوان عمود التواصل' },
   pagesColumn: { en: 'Footer: pages column title', ar: 'التذييل: عنوان عمود الصفحات' },
   outcome: { en: 'Services: outcome heading', ar: 'الخدمات: عنوان النتيجة' },
@@ -65,7 +65,7 @@ const uiLabels: Record<keyof UiStrings, AdminText> = {
   allServices: { en: 'Services: link to all services', ar: 'الخدمات: رابط كل الخدمات' },
   servicesTitle: { en: 'Services page: title when no page is set, and in the breadcrumb', ar: 'صفحة الخدمات: العنوان إن لم تُنشأ لها صفحة، وفي مسار التنقل' },
   serviceLabel: { en: 'Service page: small label before the number', ar: 'صفحة الخدمة: النص الصغير قبل الرقم' },
-  deliverables: { en: 'Service page: "What you get" heading', ar: 'صفحة الخدمة: عنوان «ماذا تحصل عليه»' },
+  deliverables: { en: 'Service page: "What the service includes" heading', ar: 'صفحة الخدمة: عنوان «ما تشمله الخدمة»' },
   howItWorks: { en: 'Service page: steps heading', ar: 'صفحة الخدمة: عنوان الخطوات' },
   examples: { en: 'Service page: examples heading', ar: 'صفحة الخدمة: عنوان الأمثلة' },
   serviceQuestions: { en: 'Service page: questions heading', ar: 'صفحة الخدمة: عنوان الأسئلة' },
@@ -219,7 +219,17 @@ export const SiteSettings: GlobalConfig = {
               admin: { description: { en: 'Prefilled message.', ar: 'رسالة جاهزة تظهر للزائر عند فتح المحادثة.' } },
             },
             { name: 'showFloatingWhatsApp', type: 'checkbox', defaultValue: true },
-            { name: 'location', type: 'text', localized: true },
+            {
+              name: 'location',
+              type: 'text',
+              localized: true,
+              admin: {
+                description: {
+                  en: 'The cities you serve, or your office address. Shown beside the contact forms and in the footer.',
+                  ar: 'المدن التي تخدمها، أو عنوان مكتبك. يظهر بجانب نماذج التواصل وفي أسفل الموقع.',
+                },
+              },
+            },
             {
               name: 'socialLinks',
               type: 'array',

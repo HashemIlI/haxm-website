@@ -331,7 +331,7 @@ export interface HeroBlock {
       }[]
     | null;
   /**
-   * A photo of people at work, e.g. professionals in a Gulf office; a portrait photo works best. The assistant window sits over its lower part, so keep faces in the upper part. It can be made with AI or be one of your own photos, with no text in it.
+   * A photo of people at work, e.g. professionals in a Saudi office; a portrait photo works best. The assistant window sits over its lower part, so keep faces in the upper part. It can be made with AI or be one of your own photos, with no text in it.
    */
   image?: (number | null) | Media;
   /**
@@ -553,7 +553,7 @@ export interface ServicesBlock {
   limit?: number | null;
   layout?: ('grid' | 'tabs' | 'cards') | null;
   /**
-   * e.g. "What you get". Empty uses the interface text.
+   * e.g. "Outcome". Empty uses the interface text.
    */
   outcomeLabel?: string | null;
   /**
@@ -1287,7 +1287,7 @@ export interface Service {
    */
   outcome?: string | null;
   /**
-   * Only if true: a project that shows you have built this, e.g. "Built on our work on SupportFlow AI".
+   * Only if true: a project that shows you have built this, e.g. "Built on our experience developing SupportFlow AI".
    */
   proof?: string | null;
   /**
@@ -1342,7 +1342,7 @@ export interface Service {
       }[]
     | null;
   /**
-   * The first picture shows after “What you get”, the others after the examples; a picture on its own runs the full width. AI pictures (people at work or 3D art in the brand colours, with no text in them), or real screenshots with sample data.
+   * The first picture shows after “What the service includes”, the others after the examples; a picture on its own runs the full width. AI pictures (people at work or 3D art in the brand colours, with no text in them), or real screenshots with sample data.
    */
   gallery?:
     | {
@@ -2588,6 +2588,9 @@ export interface SiteSetting {
    */
   whatsappMessage?: string | null;
   showFloatingWhatsApp?: boolean | null;
+  /**
+   * The cities you serve, or your office address. Shown beside the contact forms and in the footer.
+   */
   location?: string | null;
   socialLinks?:
     | {
