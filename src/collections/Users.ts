@@ -1,9 +1,10 @@
-import { type AfterErrorHook, APIError, type CollectionBeforeOperationHook, type CollectionConfig, ValidationError } from 'payload'
+import { type AfterErrorHook, type CollectionBeforeOperationHook, type CollectionConfig, ValidationError } from 'payload'
 
 import { adminTexts, pick } from '../fields/adminTexts'
-import { emailIsSetUp } from '../lib/email'
-import { clientIp, rateLimit } from '../lib/rateLimit'
+import { forgotPasswordEndpoint } from '../lib/forgotPassword'
+import { MINUTE } from '../lib/rateLimit'
 import { resetEmail, resetSubject } from '../lib/resetEmail'
+import { beforeSignIn, sameRefusal } from '../lib/signIn'
 
 /** Also written in the messages: passwordTooShort, passwordRule and resetIntro in adminTexts. */
 const MIN_PASSWORD = 12
@@ -24,21 +25,6 @@ const longPassword: CollectionBeforeOperationHook = ({ args, operation, req }) =
   return args
 }
 
-const MINUTE = 60 * 1000
-
-/**
- * What stops a "forgot password" request is the same for every email address, so the answer never tells
- * whether an address has an account. Each visitor (IP) can ask 5 times in 10 minutes. The page that asks,
- * components/admin/ForgotPasswordForm, picks its words by these status codes.
- */
-const beforeResetEmail: CollectionBeforeOperationHook = ({ args, operation, req }) => {
-  if (operation !== 'forgotPassword') return args
-  if (!emailIsSetUp) throw new APIError('Email is not set up: add SMTP_USER and SMTP_PASSWORD.', 503)
-  const ip = clientIp(req.headers)
-  if (ip && !rateLimit(`reset:${ip}`, 5, 10 * MINUTE)) throw new APIError('Too many requests.', 429)
-  return args
-}
-
 /** Payload says that a reset link has expired in English only. */
 const expiredLinkText: AfterErrorHook = ({ error, req }) => {
   if (error.message !== 'Token is either invalid or has expired.') return
@@ -52,6 +38,11 @@ export const Users: CollectionConfig = {
   auth: {
     // On the live site the browser sends the sign-in cookie over https only.
     cookies: { secure: process.env.NODE_ENV === 'production' },
+    // The cookie is out of reach of the page's scripts, so the answers don't repeat what is in it either.
+    removeTokenFromResponses: true,
+    // Also written in the text: signInRefused in adminTexts.
+    maxLoginAttempts: 5,
+    lockTime: 10 * MINUTE,
     forgotPassword: {
       // Also written in the texts: forgotSent and resetOnce in adminTexts.
       expiration: 60 * MINUTE,
@@ -65,6 +56,7 @@ export const Users: CollectionConfig = {
       },
     },
   },
-  hooks: { beforeOperation: [longPassword, beforeResetEmail], afterError: [expiredLinkText] },
+  endpoints: [forgotPasswordEndpoint],
+  hooks: { beforeOperation: [longPassword, beforeSignIn], afterError: [expiredLinkText, sameRefusal] },
   fields: [{ name: 'name', type: 'text' }],
 }

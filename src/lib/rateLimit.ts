@@ -1,5 +1,8 @@
+export const MINUTE = 60 * 1000
+
 /**
- * Small in-memory, fixed-window rate limiter (used by the contact form and the "forgot password" email).
+ * Small in-memory, fixed-window rate limiter (used by the contact form, the dashboard's sign-in and
+ * the "forgot password" email).
  *
  * The count lives in the memory of one server instance, so on serverless hosting each
  * instance counts on its own and a cold start resets it. It slows down floods and

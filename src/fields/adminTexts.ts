@@ -61,6 +61,11 @@ export const adminTexts = {
   videoNeedsLanguage: { en: 'Choose the language spoken in the video.', ar: 'اختر لغة الكلام في الفيديو.' },
   passwordTooShort: { en: 'Use a password of at least 12 characters.', ar: 'استخدم كلمة مرور من 12 حرفًا على الأقل.' },
   passwordRule: { en: 'Password (at least 12 characters)', ar: 'كلمة المرور (12 حرفًا على الأقل)' },
+  // Said of every refused sign-in, so it tells nobody whether the address has an account.
+  signInRefused: {
+    en: 'The email or password is incorrect. After 5 wrong tries an account is locked for 10 minutes.',
+    ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة. بعد 5 محاولات خاطئة يُقفل الحساب 10 دقائق.',
+  },
   // "Forgot password": the page that asks for the link, and what it says afterwards.
   forgotIntro: {
     en: 'Write the email you sign in with. You will get a message with a link to choose a new password.',

@@ -1,6 +1,8 @@
 import { createTransport } from 'nodemailer'
 import type { EmailAdapter } from 'payload'
 
+import { MINUTE } from './rateLimit'
+
 /**
  * The site sends email through the SMTP server named in the environment. Its only message today is the
  * dashboard's "forgot password" link (src/lib/resetEmail.ts).
@@ -30,6 +32,18 @@ const plainText = (html: string) =>
     .replace(/\s*\n\s*/g, '\n\n')
     .trim()
 
+/** The connection is always encrypted: from the start on port 465, before the sign-in on any other. */
+const transport = createTransport({
+  host,
+  port,
+  secure: port === 465,
+  requireTLS: true,
+  auth: { user, pass },
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 20_000,
+})
+
 /** Why a message did not leave. The library's own error also holds the address it was for. */
 const reason = (error: unknown) => {
   const { code, command, responseCode } = error as { code?: string; command?: string; responseCode?: number }
@@ -37,32 +51,42 @@ const reason = (error: unknown) => {
   return [code, command, responseCode].filter(Boolean).join(' ') + refused
 }
 
-const smtpAdapter: EmailAdapter = () => {
-  // The connection is always encrypted: from the start on port 465, before the sign-in on any other.
-  const transport = createTransport({
-    host,
-    port,
-    secure: port === 465,
-    requireTLS: true,
-    auth: { user, pass },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 20_000,
-  })
-  return {
-    name: 'smtp',
-    defaultFromName: 'HAXM.AI',
-    defaultFromAddress: from ?? '',
-    sendEmail: async (message) => {
-      try {
-        const html = typeof message.html === 'string' ? message.html : undefined
-        return await transport.sendMail({ ...message, text: message.text ?? (html && plainText(html)) })
-      } catch (error) {
-        throw new Error(`The email was not sent: ${reason(error)}`)
-      }
-    },
+/** Its message is safe to log: it never holds the address. */
+export class EmailNotSent extends Error {}
+
+let lastCheck: { at: number; answers: Promise<boolean> } | undefined
+
+/**
+ * Whether the mail server can be reached and accepts SMTP_USER and SMTP_PASSWORD. Nothing is sent. The answer
+ * is kept for a minute, so many requests in a row don't become as many sign-ins at Gmail.
+ */
+export const mailServerAnswers = () => {
+  if (!lastCheck || Date.now() - lastCheck.at > MINUTE) {
+    const answers = transport.verify().then(
+      () => true,
+      (error) => {
+        console.error(`The mail server is not taking messages: ${reason(error)}`)
+        return false
+      },
+    )
+    lastCheck = { at: Date.now(), answers }
   }
+  return lastCheck.answers
 }
+
+const smtpAdapter: EmailAdapter = () => ({
+  name: 'smtp',
+  defaultFromName: 'HAXM.AI',
+  defaultFromAddress: from ?? '',
+  sendEmail: async (message) => {
+    try {
+      const html = typeof message.html === 'string' ? message.html : undefined
+      return await transport.sendMail({ ...message, text: message.text ?? (html && plainText(html)) })
+    } catch (error) {
+      throw new EmailNotSent(`The email was not sent: ${reason(error)}`)
+    }
+  },
+})
 
 /** For `email` in payload.config.ts. Undefined until the environment is filled in. */
 export const emailAdapter = emailIsSetUp ? smtpAdapter : undefined
