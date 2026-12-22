@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isLocale(locale)) return {}
   const [service, settings] = await Promise.all([getService(slug, locale), getSettings(locale)])
   if (!service?.slug) return {}
-  const image = asMedia(service.seo?.ogImage)?.url || asMedia(service.image)?.url
+  const path = servicePath(service.slug) ?? servicesPath
   return {
     title: service.seo?.metaTitle || service.title,
     description: service.seo?.metaDescription || service.summary,
-    alternates: alternatesFor(locale, servicePath(service.slug) ?? servicesPath),
-    ...(image ? { openGraph: openGraphFor(locale, settings, image) } : {}),
+    alternates: alternatesFor(locale, path),
+    openGraph: openGraphFor(locale, settings, path, asMedia(service.seo?.ogImage) ?? asMedia(service.image)),
   }
 }
 
