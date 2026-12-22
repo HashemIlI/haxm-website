@@ -17,6 +17,7 @@ import { getPayload, type Payload } from 'payload'
 import { createBilingual, pick, withIds } from './bilingual'
 import { content } from './content'
 import { createPlaceholder, type PlaceholderSpec } from './media'
+import { upgradeV10 } from './v10'
 import { CONTENT_VERSION } from './v2'
 
 /** The pages the seed creates (and `seed:force` deletes again). */
@@ -71,6 +72,7 @@ const run = async () => {
   payload.logger.info('Filling the homepage and site settings…')
   await updateGlobalBilingual(payload, 'site-settings', { ...c.settings, contentVersion: CONTENT_VERSION })
   await updateGlobalBilingual(payload, 'homepage', c.homepage)
+  await upgradeV10(payload)
 
   payload.logger.info('Done. Open /admin to edit everything, and /en or /ar to see the site.')
   process.exit(0)

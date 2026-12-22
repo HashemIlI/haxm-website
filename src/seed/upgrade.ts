@@ -34,6 +34,8 @@
  *   version 9 (December 2026; src/seed/v9.ts):
  *   - two small changes of wording, only where a text is still exactly as version 8 wrote it: the
  *     approach names the criteria of success, and the Arabic name of the service area is clearer;
+ *   version 10 (the owner's request, December 2026; src/seed/v10.ts):
+ *   - puts the company's number in Phone number and WhatsApp number, only where they are empty;
  *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
  *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
@@ -82,6 +84,7 @@ import {
   statsServicesItem,
   whyUsRealProjects,
 } from './v4'
+import { upgradeV10 } from './v10'
 import { upgradeV8 } from './v8'
 import { upgradeV9 } from './v9'
 
@@ -579,6 +582,7 @@ const run = async () => {
   }
   if (version < 8) await upgradeV8(payload)
   if (version < 9) await upgradeV9(payload)
+  if (version < 10) await upgradeV10(payload)
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)
