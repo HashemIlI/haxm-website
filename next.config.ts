@@ -58,4 +58,16 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const config = withPayload(nextConfig, { devBundleServerPackages: false })
+
+/**
+ * Payload asks every visitor's browser whether it prefers light or dark (Critical-CH), which only the dashboard
+ * has a use for. Chrome answers by requesting the first page of a visit twice, so the site doesn't ask.
+ */
+export default {
+  ...config,
+  headers: async () =>
+    (await config.headers!()).map((rule) =>
+      rule.headers.some(({ key }) => key === 'Critical-CH') ? { ...rule, source: '/admin/:path*' } : rule,
+    ),
+} satisfies NextConfig

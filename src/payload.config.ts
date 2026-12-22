@@ -125,7 +125,10 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: isPostgres
     ? postgresAdapter({
-        pool: { connectionString: databaseURL },
+        // Neon's address asks for sslmode=require. The Postgres library treats it as verify-full (the
+        // certificate is checked), but it logs a warning at every start, because its next major version
+        // will check less. The full name keeps the check, and the warning out of the error log.
+        pool: { connectionString: databaseURL.replace(/\bsslmode=require\b/, 'sslmode=verify-full') },
         // Production schema changes go through migrations (src/migrations), run by `pnpm vercel-build`.
         migrationDir: path.resolve(dirname, 'migrations'),
         // Never push the schema to Postgres. Without this, any script run without NODE_ENV=production
