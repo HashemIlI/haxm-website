@@ -1,11 +1,39 @@
-import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionBeforeOperationHook, CollectionConfig } from 'payload'
 
 import { loggedInOrFile } from '../access'
+import { pictureFileName } from '../lib/fileNames'
+import { pictureFile } from '../lib/pictureFile'
+
+/**
+ * Every file an editor uploads or crops gets a name no picture had before. Browsers and Vercel keep a picture
+ * for up to a year under its address, so when an address gets a second picture, visitors go on seeing the first.
+ * Payload alone does that: a cropped picture keeps its name, and a name is free again once its file is replaced.
+ */
+const newNameForEachFile: CollectionBeforeOperationHook = async ({ args, operation, req }) => {
+  if (!req.user || (operation !== 'create' && operation !== 'update')) return args
+
+  // A stored picture that is cropped, or gets another focal point. Payload would save the result over the old
+  // file; when it receives that file like an upload, it saves a new one and deletes the old one.
+  if (!req.file && operation === 'update' && 'id' in args && req.query?.uploadEdits) {
+    const id = args.id as number
+    const { filename, mimeType } = await req.payload.findByID({ collection: 'media', id, depth: 0, req })
+    const stored = filename ? await pictureFile(req.payload.config, filename) : null
+    if (filename && stored?.status === 200) {
+      const data = Buffer.from(await stored.arrayBuffer())
+      req.file = { data, mimetype: mimeType ?? '', name: filename, size: data.length }
+      req.context.placeholder = true // Not a new picture: a cropped placeholder is still a placeholder.
+    }
+  }
+
+  if (req.file) req.file.name = pictureFileName(req.file.name)
+  return args
+}
 
 /**
  * Uploading a new file into a temporary picture replaces it: the picture is no longer a
- * placeholder, so the badge goes and the content upgrade never redraws it. Only the seed
- * and the upgrade, which draw the placeholders themselves, keep the box ticked.
+ * placeholder, so the badge goes and the content upgrade never redraws it. `context.placeholder`
+ * keeps the box ticked: the seed and the upgrade set it, because they draw the placeholders
+ * themselves, and so does a crop.
  */
 const realFileReplacesPlaceholder: CollectionBeforeChangeHook = ({ data, operation, req }) => {
   if (operation === 'update' && req.file && !req.context?.placeholder) return { ...data, isPlaceholder: false }
@@ -24,7 +52,7 @@ export const Media: CollectionConfig = {
     },
   },
   access: { read: loggedInOrFile },
-  hooks: { beforeChange: [realFileReplacesPlaceholder] },
+  hooks: { beforeOperation: [newNameForEachFile], beforeChange: [realFileReplacesPlaceholder] },
   fields: [
     {
       name: 'alt',

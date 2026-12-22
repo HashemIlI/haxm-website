@@ -1,6 +1,8 @@
 import type { CollectionSlug, PayloadHandler, PayloadRequest, Plugin } from 'payload'
 import { getSanitizedUploadFilename } from 'payload/shared'
 
+import { videoFileName } from './fileNames'
+
 /**
  * The first free file name in a collection: "intro.mp4", else "intro-1.mp4", "intro-2.mp4"…
  * Any file of that name counts, whatever its folder.
@@ -22,7 +24,7 @@ const withFreeName =
       const body = await req.json().catch(() => ({}))
       const collection = body?.collectionSlug as CollectionSlug | undefined
       if (collection && typeof body.filename === 'string' && req.payload.collections[collection]?.config.upload) {
-        body.filename = await freeName(req, collection, getSanitizedUploadFilename(body.filename))
+        body.filename = await freeName(req, collection, videoFileName(getSanitizedUploadFilename(body.filename)))
       }
       // The body can be read only once: the upload route gets it from here.
       req.json = async () => body
