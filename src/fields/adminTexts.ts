@@ -59,6 +59,8 @@ export const adminTexts = {
   videoNoService: { en: 'No service: not shown on the site', ar: 'بلا خدمة: لا يظهر في الموقع' },
   videoNeedsService: { en: 'Choose the service whose page shows this video.', ar: 'اختر الخدمة التي ستعرض صفحتُها هذا الفيديو.' },
   videoNeedsLanguage: { en: 'Choose the language spoken in the video.', ar: 'اختر لغة الكلام في الفيديو.' },
+  passwordTooShort: { en: 'Use a password of at least 12 characters.', ar: 'استخدم كلمة مرور من 12 حرفًا على الأقل.' },
+  passwordRule: { en: 'Password (at least 12 characters)', ar: 'كلمة المرور (12 حرفًا على الأقل)' },
   editServices: { en: 'Edit the services', ar: 'تعديل الخدمات' },
   editSectors: { en: 'Edit the sectors', ar: 'تعديل القطاعات' },
   editUseCases: { en: 'Edit the use cases', ar: 'تعديل حالات الاستخدام' },

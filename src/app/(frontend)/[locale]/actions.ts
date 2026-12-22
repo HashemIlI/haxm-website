@@ -82,7 +82,9 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
     })
     return { status: 'success' }
   } catch (error) {
-    console.error('Lead submission failed', error)
+    // A database error repeats the whole message (name, email, phone…), so only its code goes to the logs.
+    const code = (error as { cause?: { code?: unknown } } | null)?.cause?.code
+    console.error('Lead submission failed:', error instanceof Error ? error.name : 'unknown error', code ?? '')
     return { status: 'error', values }
   }
 }

@@ -1,6 +1,6 @@
 import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
-import { anyone } from '../access'
+import { loggedInOrFile } from '../access'
 
 /**
  * Uploading a new file into a temporary picture replaces it: the picture is no longer a
@@ -23,7 +23,7 @@ export const Media: CollectionConfig = {
       ar: 'لاستبدال صورة مؤقتة: افتحها، وارفع الملف الجديد مكانها، ثم احفظ. ستظهر الصورة الجديدة في كل الأقسام التي تستخدمها.',
     },
   },
-  access: { read: anyone },
+  access: { read: loggedInOrFile },
   hooks: { beforeChange: [realFileReplacesPlaceholder] },
   fields: [
     {

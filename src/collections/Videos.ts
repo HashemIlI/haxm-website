@@ -2,7 +2,7 @@ import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 
 import type { Video } from '../payload-types'
 
-import { anyone } from '../access'
+import { loggedInOrFile } from '../access'
 import { validateVideoLanguage, validateVideoService } from '../fields/validate'
 
 const idOf = (value: unknown) =>
@@ -48,7 +48,7 @@ export const Videos: CollectionConfig = {
       ar: 'يظهر كل فيديو في صفحة خدمة واحدة، بلغته. وأسهل طريقة لإضافته من الخدمة نفسها: افتحها، واذهب إلى تبويب «الفيديو»، واضغط «أضف جديد». أما الفيديو الذي لا خدمة له فلا يظهر في الموقع.',
     },
   },
-  access: { read: anyone },
+  access: { read: loggedInOrFile },
   hooks: { afterChange: [oneVideoPerLanguage] },
   fields: [
     {

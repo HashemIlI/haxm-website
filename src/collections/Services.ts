@@ -1,6 +1,6 @@
 import type { CollectionConfig, Field } from 'payload'
 
-import { anyone } from '../access'
+import { loggedIn } from '../access'
 import { iconField } from '../fields/icon'
 import { highlightHelp, orderField, publishedField } from '../fields/sectionHeader'
 import { formatSlug, validateSlugPresent } from '../fields/validate'
@@ -29,7 +29,7 @@ export const Services: CollectionConfig = {
       ar: 'لكل خدمة بطاقة (في الصفحة الرئيسية وصفحة الخدمات) وصفحة خاصة بها، مثل \u200E/ar/services/document-automation\u200F.',
     },
   },
-  access: { read: anyone },
+  access: { read: loggedIn },
   defaultSort: 'order',
   fields: [
     {

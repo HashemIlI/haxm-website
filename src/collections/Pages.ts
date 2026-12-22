@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone } from '../access'
+import { loggedIn } from '../access'
 import { homepageBlocks } from '../blocks'
 import { publishedField } from '../fields/sectionHeader'
 import { formatSlug, validateSlug } from '../fields/validate'
@@ -17,7 +17,7 @@ export const Pages: CollectionConfig = {
       ar: 'صفحات إضافية مثل «من نحن» و«سياسة الخصوصية». الصفحة ذات العنوان about تفتح على \u200E/ar/about\u200F و\u200E/en/about\u200F.',
     },
   },
-  access: { read: anyone },
+  access: { read: loggedIn },
   fields: [
     {
       type: 'tabs',

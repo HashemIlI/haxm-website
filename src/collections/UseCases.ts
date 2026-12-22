@@ -1,13 +1,13 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone } from '../access'
+import { loggedIn } from '../access'
 import { orderField, publishedField } from '../fields/sectionHeader'
 
 export const UseCases: CollectionConfig = {
   slug: 'use-cases',
   labels: { singular: { en: 'Use case', ar: 'حالة استخدام' }, plural: { en: 'Use cases', ar: 'حالات الاستخدام' } },
   admin: { useAsTitle: 'title', group: { en: 'Content', ar: 'المحتوى' }, defaultColumns: ['title', 'order', 'published'] },
-  access: { read: anyone },
+  access: { read: loggedIn },
   defaultSort: 'order',
   fields: [
     { name: 'title', type: 'text', localized: true, required: true },

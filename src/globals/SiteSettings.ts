@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone } from '../access'
+import { loggedIn } from '../access'
 import type { AdminText } from '../fields/adminLabels'
 import { validateHref, validateWebUrl, validateWhatsApp } from '../fields/validate'
 import { ui, type UiStrings } from '../lib/i18n'
@@ -96,7 +96,7 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: { en: 'Site settings', ar: 'إعدادات الموقع' },
   admin: { group: { en: 'Site', ar: 'الموقع' } },
-  access: { read: anyone },
+  access: { read: loggedIn },
   fields: [
     {
       type: 'tabs',

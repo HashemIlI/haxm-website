@@ -52,6 +52,8 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     theme: 'dark',
+    // Payload's own icon for the account. Its default asks gravatar.com for a picture by the user's email.
+    avatar: 'default',
     meta: {
       titleSuffix: ' · HAXM.AI',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
@@ -112,6 +114,8 @@ export default buildConfig({
     ...g,
     hooks: { ...g.hooks, afterChange: [...(g.hooks?.afterChange ?? []), revalidateSite] },
   })),
+  // The site and the dashboard use the Local API and REST. GraphQL would only be one more door to guard.
+  graphQL: { disable: true },
   editor: lexicalEditor({
     // Internal links may only point at pages, the only documents with their own URL (/ar/<slug>).
     features: ({ defaultFeatures }) =>

@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone } from '../access'
+import { loggedIn } from '../access'
 import { homepageBlocks } from '../blocks'
 
 export const Homepage: GlobalConfig = {
@@ -13,7 +13,7 @@ export const Homepage: GlobalConfig = {
       ar: 'كل صف قسم من أقسام الصفحة الرئيسية بترتيب ظهوره. اضغط على الصف لفتحه، واسحبه لتغيير مكانه، وضع علامة على «إخفاء هذا القسم» لإزالته من الموقع. النصوص بالإنجليزية والعربية: بدّل اللغة من الأعلى.',
     },
   },
-  access: { read: anyone },
+  access: { read: loggedIn },
   fields: [
     {
       type: 'tabs',
