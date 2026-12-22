@@ -15,7 +15,7 @@ import { type Bi, t } from './v2'
 import { rewriteDocs, rewriteGlobal, type Swaps, textKey } from './v8'
 
 /** Where a text sits, what version 8 wrote there and what it says now. */
-type Change = [path: string, from: Bi, to: Bi]
+export type Change = [path: string, from: Bi, to: Bi]
 
 const homepage: Change[] = [
   [
@@ -55,7 +55,7 @@ const about: Change[] = [
   ],
 ]
 
-const swapsFor = (changes: Change[]): Swaps => ({
+export const swapsFor = (changes: Change[]): Swaps => ({
   ar: new Map(changes.map(([path, from, to]) => [textKey(path, from.ar), to.ar])),
   en: new Map(changes.map(([path, from, to]) => [textKey(path, from.en), to.en])),
 })

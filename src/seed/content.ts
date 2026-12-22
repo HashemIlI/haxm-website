@@ -292,7 +292,7 @@ export const content = async (image: ImageFn) => {
       content: {
         __bi: true as const,
         ar: doc([
-          p('مسودة: راجع هذا النص مع مختص قبل نشر الموقع.'),
+          p('توضّح هذه الصفحة البيانات التي نجمعها عبر الموقع، وكيف نستخدمها، وكيف تطلب حذفها.'),
           h('البيانات التي نجمعها'),
           p(
             'عند إرسال نموذج التواصل نحفظ الاسم والبريد الإلكتروني واسم الجهة ورقم الجوال والخدمة المطلوبة ونص الرسالة، ونستخدمها للرد على طلبك فقط.',
@@ -300,10 +300,12 @@ export const content = async (image: ImageFn) => {
           h('مشاركة البيانات'),
           p('لا نبيع بياناتك، ولا نشاركها مع أي طرف لأغراض تسويقية.'),
           h('التواصل وحذف البيانات'),
-          p('لطلب حذف بياناتك، تواصل معنا عبر البريد الإلكتروني الموضّح في الموقع.'),
+          p(
+            'لطلب حذف بياناتك أو الاستفسار عنها، اتصل بنا على الرقم الموضّح أسفل هذه الصفحة، أو راسلنا عبر واتساب، أو اكتب لنا من خلال نموذج التواصل في الموقع.',
+          ),
         ]),
         en: doc([
-          p('Draft: review this text with a professional before the site goes live.'),
+          p('This page explains what information we collect through the site, how we use it and how to ask us to delete it.'),
           h('Information we collect'),
           p(
             'When you submit the contact form, we store your name, email address, organisation, phone number, the service you are interested in and your message. We use them only to respond to your request.',
@@ -311,7 +313,9 @@ export const content = async (image: ImageFn) => {
           h('How information is shared'),
           p('We do not sell your data or share it with any party for marketing purposes.'),
           h('Contact and deletion'),
-          p('To request the deletion of your data, contact us at the email address shown on the site.'),
+          p(
+            'To request the deletion of your data, or to ask about it, call us on the number at the bottom of this page, message us on WhatsApp or write to us through the contact form on the site.',
+          ),
         ]),
       },
     },

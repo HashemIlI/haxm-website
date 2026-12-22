@@ -19,8 +19,10 @@ export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
  * 9: two small changes of wording: criteria of success in the approach, and «مناطق الخدمة» for the service
  *    area in Arabic (src/seed/v9.ts).
  * 10: the company's number, for calls and for WhatsApp (src/seed/v10.ts).
+ * 11: the privacy page without its draft notice, and with the phone, WhatsApp and the contact form in place
+ *    of an email (src/seed/v11.ts).
  */
-export const CONTENT_VERSION = 10
+export const CONTENT_VERSION = 11
 
 /** Version 3: the temporary photo of people at work behind the hero's assistant window. */
 export const heroPhoto = {

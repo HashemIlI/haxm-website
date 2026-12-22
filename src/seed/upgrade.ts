@@ -85,6 +85,7 @@ import {
   whyUsRealProjects,
 } from './v4'
 import { upgradeV10 } from './v10'
+import { upgradeV11 } from './v11'
 import { upgradeV8 } from './v8'
 import { upgradeV9 } from './v9'
 
@@ -583,6 +584,7 @@ const run = async () => {
   if (version < 8) await upgradeV8(payload)
   if (version < 9) await upgradeV9(payload)
   if (version < 10) await upgradeV10(payload)
+  if (version < 11) await upgradeV11(payload)
   const redrawn = await redrawPlaceholders(payload, fresh)
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)
