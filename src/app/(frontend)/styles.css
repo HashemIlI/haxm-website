@@ -2935,6 +2935,10 @@ a.lang-switch__option:hover {
 .site-footer__bottom a:hover {
   color: var(--text);
 }
+/* The WhatsApp button stays in this corner (56px wide, 22px from the edge): at the end of the page the last line stops before it. */
+.site-footer:has(+ .wa-float) .site-footer__bottom {
+  padding-inline-end: max(0px, 90px - max(var(--gutter), (100vw - var(--container)) / 2));
+}
 @media (max-width: 900px) {
   .site-footer__grid {
     grid-template-columns: 1fr;
