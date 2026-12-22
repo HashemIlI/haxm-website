@@ -246,7 +246,7 @@ export const content = async (image: ImageFn) => {
         ]),
       },
       seo: {
-        metaTitle: t('من نحن', 'About us'),
+        metaTitle: t('من نحن: ذكاء اصطناعي للأعمال بالعربية أولًا', 'About us: Arabic-first AI for business'),
         metaDescription: t(
           'تعرّف على هاكزم، شركة حلول الذكاء الاصطناعي للأعمال، ومنهجيتها والتزاماتها تجاه عملائها في الرياض ومكة المكرمة وجدة.',
           'HAXM.AI designs and deploys Arabic-first AI for business in Riyadh, Makkah and Jeddah. Learn about our approach and our commitments.',
@@ -377,10 +377,10 @@ export const content = async (image: ImageFn) => {
     contactColumnTitle: t('تواصل معنا', 'Contact us'),
     bottomLinks: [{ label: t('سياسة الخصوصية', 'Privacy policy'), href: '/privacy' }],
     copyright: t('هاكزم HAXM.AI', 'HAXM.AI'),
-    metaTitle: t('هاكزم HAXM.AI · الذكاء الاصطناعي للأعمال في الرياض ومكة وجدة', 'HAXM.AI · Enterprise AI in Riyadh, Makkah and Jeddah'),
+    metaTitle: t('هاكزم HAXM.AI · شركة ذكاء اصطناعي تخدم الرياض ومكة وجدة', 'HAXM.AI · AI company serving Riyadh, Makkah and Jeddah'),
     metaDescription: t(
-      'هاكزم شركة حلول ذكاء اصطناعي للأعمال: وكلاء لخدمة العملاء، ومساعدات معرفة، وأتمتة للمستندات والعمليات، وتحليلات وتنبؤ، بالعربية أولًا في الرياض ومكة المكرمة وجدة.',
-      'HAXM.AI delivers Arabic-first AI for business in Riyadh, Makkah and Jeddah: customer service agents, knowledge assistants, automation, analytics and private AI.',
+      'هاكزم شركة حلول ذكاء اصطناعي للأعمال في السعودية: وكلاء لخدمة العملاء، ومساعدات معرفة، وأتمتة، وتحليلات وتنبؤ، بالعربية أولًا في الرياض ومكة المكرمة وجدة.',
+      'HAXM.AI delivers Arabic-first AI for business in Saudi Arabia: AI agents, knowledge assistants, automation and analytics, in Riyadh, Makkah and Jeddah.',
     ),
   }
 

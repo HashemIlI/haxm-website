@@ -18,6 +18,7 @@ import { createBilingual, pick, withIds } from './bilingual'
 import { content } from './content'
 import { createPlaceholder, type PlaceholderSpec } from './media'
 import { upgradeV10 } from './v10'
+import { fillSearchTexts } from './v12'
 import { CONTENT_VERSION } from './v2'
 
 /** The pages the seed creates (and `seed:force` deletes again). */
@@ -68,6 +69,9 @@ const run = async () => {
   for (const u of c.useCases) await createBilingual(payload, 'use-cases', u)
   for (const f of c.faqs) await createBilingual(payload, 'faqs', f)
   for (const p of c.pages) await createBilingual(payload, 'pages', p)
+  // The search titles and descriptions of the services and Privacy (content version 12): the current
+  // copy (content.ts, services.ts) can't carry a field its own upgrade step (v8.ts) hasn't seen before.
+  await fillSearchTexts(payload)
 
   payload.logger.info('Filling the homepage and site settings…')
   await updateGlobalBilingual(payload, 'site-settings', { ...c.settings, contentVersion: CONTENT_VERSION })
