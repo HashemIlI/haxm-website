@@ -195,8 +195,17 @@ export interface Page {
         | ContactBlock
       )[]
     | null;
+  /**
+   * Empty fields use the page title and its intro.
+   */
   seo?: {
+    /**
+     * The title people click in Google. Use the words they search for, in about 50 characters. The site name is added after it.
+     */
     metaTitle?: string | null;
+    /**
+     * The lines under the title in Google: what the page offers, in one or two sentences of 120 to 155 characters.
+     */
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
   };
@@ -239,7 +248,6 @@ export interface Media {
    * The code shown on the temporary picture’s badge on the site, and next to its prompt in the list of image prompts.
    */
   slot?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1384,7 +1392,13 @@ export interface Service {
    * Empty fields use the service name and summary.
    */
   seo?: {
+    /**
+     * The title people click in Google. Use the words they search for, in about 50 characters. The site name is added after it.
+     */
     metaTitle?: string | null;
+    /**
+     * The lines under the title in Google: what the page offers, in one or two sentences of 120 to 155 characters.
+     */
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
   };
@@ -1456,8 +1470,6 @@ export interface Video {
    * The language spoken in the video: English pages show the English video and Arabic pages the Arabic one. If the service already has a video in this language, this one takes its place.
    */
   language?: ('en' | 'ar') | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2356,7 +2368,6 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   isPlaceholder?: T;
   slot?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2400,8 +2411,6 @@ export interface MediaSelect<T extends boolean = true> {
 export interface VideosSelect<T extends boolean = true> {
   service?: T;
   language?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2525,8 +2534,17 @@ export interface Homepage {
         | ContactBlock
       )[]
     | null;
+  /**
+   * Empty fields use the ones in Site settings › Search engines.
+   */
   seo?: {
+    /**
+     * The title people click in Google, shown as typed. Name the company and use the words people search for, in about 60 characters.
+     */
     metaTitle?: string | null;
+    /**
+     * The lines under the title in Google: what the page offers, in one or two sentences of 120 to 155 characters.
+     */
     metaDescription?: string | null;
     ogImage?: (number | null) | Media;
   };
@@ -2660,12 +2678,26 @@ export interface SiteSetting {
    * The year is added automatically.
    */
   copyright?: string | null;
+  /**
+   * The title people click in Google, shown as typed. Name the company and use the words people search for, in about 60 characters.
+   */
   metaTitle?: string | null;
+  /**
+   * The lines under the title in Google: what the page offers, in one or two sentences of 120 to 155 characters.
+   */
   metaDescription?: string | null;
   /**
    * Shown when a link to the site is shared. Leave empty to use the brand-kit og-image.png.
    */
   ogImage?: (number | null) | Media;
+  /**
+   * Shows Google that the site is yours. In Google Search Console, add the address of the site as a "URL prefix", open "HTML tag", paste the tag here and save, then press Verify there. After that you can send it the sitemap (sitemap.xml) and follow how the site does in the results.
+   */
+  googleVerification?: string | null;
+  /**
+   * Shows Bing that the site is yours; Yahoo uses its results too. In Bing Webmaster Tools, add the site, choose "HTML Meta Tag", paste the tag here and save, then press Verify there.
+   */
+  bingVerification?: string | null;
   uiTexts?: {
     siteTitle?: string | null;
     menu?: string | null;
@@ -2844,6 +2876,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   metaTitle?: T;
   metaDescription?: T;
   ogImage?: T;
+  googleVerification?: T;
+  bingVerification?: T;
   uiTexts?:
     | T
     | {
