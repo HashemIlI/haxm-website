@@ -7,7 +7,18 @@ import { asMedia } from './media'
 
 const ogLocale: Record<Locale, string> = { ar: 'ar_SA', en: 'en_US' }
 
-export const siteUrl = () => (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/+$/, '')
+/**
+ * The site's public address, for the links given to search engines and social apps.
+ * NEXT_PUBLIC_SERVER_URL wins when it is set. Without it, a site on Vercel uses the
+ * production address Vercel names itself: the custom domain once one is connected.
+ */
+export const siteUrl = () => {
+  const onVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  const address =
+    process.env.NEXT_PUBLIC_SERVER_URL ||
+    (onVercel ? `https://${onVercel}` : 'http://localhost:3000')
+  return address.replace(/\/+$/, '')
+}
 
 /**
  * Canonical URL and hreflang links for a path that exists in both languages
