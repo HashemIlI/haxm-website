@@ -83,3 +83,16 @@ For the logo in the header:
 ```tsx
 <img src="/haxm-logo-en-on-dark.svg" alt="HAXM.AI" height={28} />
 ```
+
+---
+
+## The website
+
+This repo also holds the HAXM.AI website (Next.js + Payload CMS, Arabic-first). How to run it, the content model and the identity rules for code are in [`CLAUDE.md`](CLAUDE.md).
+
+```bash
+pnpm install
+cp .env.example .env   # set PAYLOAD_SECRET
+pnpm seed              # first content + placeholder images
+pnpm dev               # http://localhost:3000  ·  dashboard: /admin
+```
