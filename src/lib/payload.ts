@@ -68,6 +68,53 @@ export const getService = cache(async (slug: string, locale: Locale) => {
   return res.docs[0] ?? null
 })
 
+/**
+ * The address and the last change of every published page and service, for the sitemap and for the pages
+ * prepared during the build. Both languages share them.
+ */
+export const getSitePaths = cache(async () => {
+  const payload = await getPayloadClient()
+  const [home, pages, services] = await Promise.all([
+    payload.findGlobal({ slug: 'homepage', depth: 0, select: { updatedAt: true } }),
+    payload.find({
+      collection: 'pages',
+      depth: 0,
+      pagination: false,
+      limit: 0,
+      where: { published: { not_equals: false } },
+      select: { slug: true, updatedAt: true },
+    }),
+    payload.find({
+      collection: 'services',
+      depth: 0,
+      pagination: false,
+      limit: 0,
+      where: { and: [{ published: { not_equals: false } }, { slug: { exists: true } }] },
+      select: { slug: true, updatedAt: true },
+    }),
+  ])
+  return {
+    home: home.updatedAt,
+    // The page with the address "services" holds the texts of the services page, which has its own route.
+    servicesPage: pages.docs.find((p) => p.slug === 'services')?.updatedAt,
+    pages: pages.docs.filter((p) => p.slug !== 'services').map(({ slug, updatedAt }) => ({ slug, updatedAt })),
+    services: services.docs.flatMap(({ slug, updatedAt }) => (slug ? [{ slug, updatedAt }] : [])),
+  }
+})
+
+/**
+ * The addresses to prepare during the build. On a machine whose database has no tables yet (a fresh copy of
+ * the code) there are none: the build goes on, and each page is prepared on its first visit.
+ */
+export const whenReady = async <T>(addresses: () => Promise<T[]>): Promise<T[]> => {
+  try {
+    return await addresses()
+  } catch (error) {
+    console.warn('No pages prepared during the build: the content could not be read.', error instanceof Error ? error.message.slice(0, 200) : '')
+    return []
+  }
+}
+
 export const getFooterPages = cache(async (locale: Locale) => {
   const payload = await getPayloadClient()
   const res = await payload.find({

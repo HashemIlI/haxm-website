@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 import React from 'react'
 
 import { FlowLines } from '@/components/sections/FlowLines'
@@ -10,9 +10,11 @@ import { Highlight, plain, Section } from '@/components/sections/Section'
 import { pad, serviceHref, VideoBadge } from '@/components/services/ServiceCard'
 import { Breadcrumb } from '@/components/site/Breadcrumb'
 import { Icon } from '@/components/site/Icon'
+import { JsonLd } from '@/components/site/JsonLd'
 import { MediaImage } from '@/components/site/MediaImage'
 import { RichTextContent } from '@/components/site/RichTextContent'
 import { isLocale } from '@/lib/i18n'
+import { absoluteUrl } from '@/lib/jsonLd'
 import { servicesPath, whatsappHref, withDefaultLocale } from '@/lib/links'
 import { asMedia } from '@/lib/media'
 import { getList, getPage, getSettings, getUi } from '@/lib/payload'
@@ -40,12 +42,27 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ServicesPage({ params }: Params) {
   const { locale } = await params
-  if (!isLocale(locale)) redirect(withDefaultLocale(locale, 'services'))
+  if (!isLocale(locale)) permanentRedirect(withDefaultLocale(locale, 'services'))
   const [page, services, settings, t] = await Promise.all([getPage('services', locale), getList('services', locale), getSettings(locale), getUi(locale)])
   const title = page?.title || t.servicesTitle
+  const withPage = services.flatMap((s) => {
+    const href = serviceHref(s, locale)
+    return href ? [{ name: s.title, href }] : []
+  })
 
   return (
     <>
+      {withPage.length ? (
+        <JsonLd
+          things={[
+            {
+              '@type': 'ItemList',
+              name: plain(title),
+              itemListElement: withPage.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: absoluteUrl(s.href) })),
+            },
+          ]}
+        />
+      ) : null}
       <Section theme="light" className="svc-index-hero">
         <div className="svc-hero__bg" aria-hidden="true">
           <FlowLines />

@@ -43,7 +43,8 @@ const nextConfig: NextConfig = {
   },
   // English is the default language (defaultLocale in src/lib/i18n.ts).
   async redirects() {
-    return [{ source: '/', destination: '/en', permanent: false }]
+    // Permanent, so search engines count links to the bare domain towards the English homepage.
+    return [{ source: '/', destination: '/en', permanent: true }]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

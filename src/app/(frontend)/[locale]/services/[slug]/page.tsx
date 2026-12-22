@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Languages } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound, redirect } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import React from 'react'
 
 import { ContactForm } from '@/components/sections/ContactForm'
@@ -12,17 +12,22 @@ import { pad, ServiceCard } from '@/components/services/ServiceCard'
 import { VideoPlayer, WatchVideoButton } from '@/components/services/VideoPlayer'
 import { Breadcrumb } from '@/components/site/Breadcrumb'
 import { Icon } from '@/components/site/Icon'
+import { JsonLd } from '@/components/site/JsonLd'
 import { MediaImage } from '@/components/site/MediaImage'
 import { WhatsAppIcon } from '@/components/site/WhatsAppButton'
 import { isLocale } from '@/lib/i18n'
+import { absoluteUrl, company, questionsPage, type Thing } from '@/lib/jsonLd'
 import { localizeHref, servicePath, servicesPath, whatsappHref, withDefaultLocale } from '@/lib/links'
-import { asMedia } from '@/lib/media'
-import { getList, getService, getSettings, getUi } from '@/lib/payload'
-import { alternatesFor, openGraphFor, siteUrl } from '@/lib/seo'
+import { asMedia, toLocalMediaUrl } from '@/lib/media'
+import { getList, getService, getSettings, getSitePaths, getUi, whenReady } from '@/lib/payload'
+import { alternatesFor, openGraphFor } from '@/lib/seo'
 import { videoFor } from '@/lib/video'
 import type { Service } from '@/payload-types'
 
 type Params = { params: Promise<{ locale: string; slug: string }> }
+
+/** Every published service is prepared during the build; one published later is prepared on its first visit. */
+export const generateStaticParams = () => whenReady(async () => (await getSitePaths()).services.map(({ slug }) => ({ slug })))
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params
@@ -73,8 +78,8 @@ function Pictures({ items, theme, badge }: { items: NonNullable<Service['gallery
 
 export default async function ServicePage({ params }: Params) {
   const { locale, slug } = await params
-  // /foo/services/x -> /ar/foo/services/x, which is the site's 404
-  if (!isLocale(locale)) redirect(withDefaultLocale(locale, 'services', slug))
+  // /foo/services/x -> /en/foo/services/x, which is the site's 404
+  if (!isLocale(locale)) permanentRedirect(withDefaultLocale(locale, 'services', slug))
   const [service, all, settings, t] = await Promise.all([getService(slug, locale), getList('services', locale), getSettings(locale), getUi(locale)])
   if (!service?.slug) notFound()
 
@@ -98,59 +103,38 @@ export default async function ServicePage({ params }: Params) {
   const video = videoFor(service, locale)
   const cover = asMedia(service.video?.cover) ?? asMedia(service.image)
 
-  const base = siteUrl()
-  const absolute = (path: string) => (/^https?:\/\//i.test(path) ? path : `${base}${path}`)
-  const url = `${base}${localizeHref(servicePath(service.slug), locale)}`
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        name: service.title,
-        description: service.summary,
-        url,
-        inLanguage: locale,
-        provider: { '@type': 'Organization', name: settings.siteName || 'HAXM.AI', url: `${base}${home}` },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: t.home, item: `${base}${home}` },
-          { '@type': 'ListItem', position: 2, name: plain(t.servicesTitle), item: `${base}${index}` },
-          { '@type': 'ListItem', position: 3, name: service.title, item: url },
-        ],
-      },
-      ...(faqs.length
-        ? [
-            {
-              '@type': 'FAQPage',
-              mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
-            },
-          ]
-        : []),
-      ...(video
-        ? [
-            {
-              '@type': 'VideoObject',
-              name: `${service.title} · ${plain(t.videoTitle)}`,
-              description: service.video?.text || service.summary,
-              ...(cover?.url ? { thumbnailUrl: absolute(cover.sizes?.wide?.url || cover.url) } : {}),
-              uploadDate: video.file.createdAt,
-              contentUrl: absolute(video.src),
-              inLanguage: video.lang,
-            },
-          ]
-        : []),
-    ],
-  }
+  const picture = (media: ReturnType<typeof asMedia>) => (media?.url ? absoluteUrl(toLocalMediaUrl(media.sizes?.wide?.url || media.url)) : undefined)
+  const url = absoluteUrl(localizeHref(servicePath(service.slug), locale))
+  const things: Thing[] = [
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: service.title,
+      description: service.summary,
+      url,
+      image: picture(asMedia(service.image)),
+      areaServed: settings.location || undefined,
+      provider: company(settings),
+    },
+    ...(faqs.length ? [questionsPage(faqs)] : []),
+    ...(video
+      ? [
+          {
+            '@type': 'VideoObject',
+            name: `${service.title} · ${plain(t.videoTitle)}`,
+            description: service.video?.text || service.summary,
+            thumbnailUrl: picture(cover),
+            uploadDate: video.file.createdAt,
+            contentUrl: absoluteUrl(video.src),
+            inLanguage: video.lang,
+          },
+        ]
+      : []),
+  ]
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // Escaped so text typed in the dashboard can never close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd things={things} />
 
       <Section theme="light" className="svc-hero">
         <div className="svc-hero__bg" aria-hidden="true">
@@ -165,7 +149,13 @@ export default async function ServicePage({ params }: Params) {
           <div className="svc-hero__inner">
             <div className="svc-hero__copy">
               <Eyebrow text={`${t.serviceLabel} ${pad(num)}`} />
+              {/* The service's name is part of the main heading: the headline sells the result and may not name it. */}
               <h1 className="svc-hero__title">
+                {service.headline ? (
+                  <>
+                    <span className="svc-hero__name">{service.title}</span>{' '}
+                  </>
+                ) : null}
                 <Highlight text={service.headline || service.title} />
               </h1>
               <p className="lead">{service.intro || service.summary}</p>

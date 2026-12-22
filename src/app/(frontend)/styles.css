@@ -892,18 +892,24 @@ a.lang-switch__option:hover {
 .hero--none .hero__facts {
   justify-content: center;
 }
-.hero--none .hero__sub {
+.hero--none .hero__sub,
+.hero--none .hero__eyebrow {
   margin-inline: auto;
 }
+/* Inside the main heading, so it sets its own type. */
 .hero__eyebrow {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 10px;
-  margin: 0 0 28px;
+  margin-block: 0 28px;
   padding: 6px 14px 6px 12px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
+  font-family: var(--font-text);
   font-size: 0.85rem;
+  line-height: 1.7;
+  letter-spacing: normal;
   font-weight: 500;
   color: var(--text);
   background: color-mix(in srgb, var(--surface) 70%, transparent);
@@ -2775,6 +2781,10 @@ a.lang-switch__option:hover {
 }
 
 /* ---------- Pages and rich text ---------- */
+/* A page that opens with its breadcrumb starts as high as the service pages do. */
+.page:has(> .container > .crumbs) {
+  padding-top: clamp(36px, 5vw, 64px);
+}
 .page__head {
   margin-bottom: 40px;
 }
@@ -3465,6 +3475,16 @@ a.lang-switch__option:hover {
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0;
+}
+/* The service's name above its headline, inside the main heading. */
+.svc-hero__name {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-text);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
 }
 .svc-index-hero__inner {
   display: grid;

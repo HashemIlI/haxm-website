@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
+import { permanentRedirect } from 'next/navigation'
 import React from 'react'
 
 import { RenderSections } from '@/components/sections/RenderSections'
-import { isLocale } from '@/lib/i18n'
+import { JsonLd } from '@/components/site/JsonLd'
+import { isLocale, otherLocale } from '@/lib/i18n'
+import { companyAndWebsite, questionsPage } from '@/lib/jsonLd'
 import { whatsappHref, withDefaultLocale } from '@/lib/links'
 import { asMedia } from '@/lib/media'
-import { getHomepage, getSettings, getUi } from '@/lib/payload'
+import { getHomepage, getList, getSettings, getUi } from '@/lib/payload'
 import { alternatesFor, openGraphFor } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -23,10 +25,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  // /about -> /ar/about (an unknown page there shows the site's 404)
-  if (!isLocale(locale)) redirect(withDefaultLocale(locale))
+  // /about -> /en/about (an unknown page there shows the site's 404)
+  if (!isLocale(locale)) permanentRedirect(withDefaultLocale(locale))
 
-  const [home, settings, t] = await Promise.all([getHomepage(locale), getSettings(locale), getUi(locale)])
+  const [home, settings, inOtherLanguage, t] = await Promise.all([
+    getHomepage(locale),
+    getSettings(locale),
+    getSettings(otherLocale(locale)),
+    getUi(locale),
+  ])
   const whatsapp = whatsappHref(settings.whatsappNumber, settings.whatsappMessage)
 
   if (!home.sections?.length) {
@@ -39,5 +46,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     )
   }
 
-  return <RenderSections sections={home.sections} locale={locale} t={t} settings={settings} whatsapp={whatsapp} />
+  const questions = home.sections.find((section) => section.blockType === 'faq' && !section.hidden)
+  const faqs = questions?.blockType === 'faq' ? await getList('faqs', locale, questions.limit ?? 0) : []
+
+  return (
+    <>
+      <JsonLd things={[...companyAndWebsite(settings, inOtherLanguage.siteName), ...(faqs.length ? [questionsPage(faqs)] : [])]} />
+      <RenderSections sections={home.sections} locale={locale} t={t} settings={settings} whatsapp={whatsapp} />
+    </>
+  )
 }

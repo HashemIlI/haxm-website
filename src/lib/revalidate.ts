@@ -1,8 +1,9 @@
 import { revalidatePath } from 'next/cache'
 
 /**
- * Pages read content at request time, so edits already show on the next load.
- * This also clears any cached render, and is a no-op outside a Next.js request (e.g. in the seed script).
+ * Clears every kept page after a save in the dashboard, so the next visitor gets the new content (the pages
+ * are kept: see `revalidate` in the [locale] layout). Any text can show on many pages, in the menu or the
+ * footer for example, so all of them go. Outside Next.js (the seed and upgrade scripts) it does nothing.
  */
 export const revalidateSite = ({ doc }: { doc: unknown }) => {
   try {
