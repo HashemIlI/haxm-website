@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { loggedIn } from '../access'
 import { homepageBlocks } from '../blocks'
 import { publishedField } from '../fields/sectionHeader'
+import { searchTexts } from '../fields/seo'
 import { formatSlug, validateSlug } from '../fields/validate'
 
 export const Pages: CollectionConfig = {
@@ -59,9 +60,14 @@ export const Pages: CollectionConfig = {
             {
               name: 'seo',
               type: 'group',
+              admin: {
+                description: {
+                  en: 'Empty fields use the page title and its intro.',
+                  ar: 'الحقول الفارغة تستخدم عنوان الصفحة ومقدمتها.',
+                },
+              },
               fields: [
-                { name: 'metaTitle', type: 'text', localized: true },
-                { name: 'metaDescription', type: 'textarea', localized: true },
+                ...searchTexts(),
                 { name: 'ogImage', type: 'upload', relationTo: 'media' },
               ],
             },

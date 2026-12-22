@@ -2,7 +2,8 @@ import type { GlobalConfig } from 'payload'
 
 import { loggedIn } from '../access'
 import type { AdminText } from '../fields/adminLabels'
-import { validateHref, validatePhone, validateWebUrl } from '../fields/validate'
+import { searchTexts } from '../fields/seo'
+import { formatVerification, validateHref, validatePhone, validateVerification, validateWebUrl } from '../fields/validate'
 import { ui, type UiStrings } from '../lib/i18n'
 import { socialPlatforms } from '../lib/social'
 
@@ -337,10 +338,13 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
-          label: { en: 'SEO', ar: 'محركات البحث' },
+          label: { en: 'Search engines', ar: 'محركات البحث' },
+          description: {
+            en: 'What search engines and social apps show for the homepage, and for any page that leaves its own fields empty.',
+            ar: 'ما تعرضه محركات البحث وتطبيقات التواصل للصفحة الرئيسية، ولأي صفحة تُركت حقولها فارغة.',
+          },
           fields: [
-            { name: 'metaTitle', type: 'text', localized: true },
-            { name: 'metaDescription', type: 'textarea', localized: true },
+            ...searchTexts({ nameAdded: false }),
             {
               name: 'ogImage',
               type: 'upload',
@@ -349,6 +353,30 @@ export const SiteSettings: GlobalConfig = {
                 description: {
                   en: 'Shown when a link to the site is shared. Leave empty to use the brand-kit og-image.png.',
                   ar: 'تظهر عند مشاركة رابط الموقع. اتركها فارغة لاستخدام صورة og-image.png من دليل الهوية.',
+                },
+              },
+            },
+            {
+              name: 'googleVerification',
+              type: 'text',
+              validate: validateVerification,
+              hooks: { beforeValidate: [formatVerification] },
+              admin: {
+                description: {
+                  en: 'Shows Google that the site is yours. In Google Search Console, add the address of the site as a "URL prefix", open "HTML tag", paste the tag here and save, then press Verify there. After that you can send it the sitemap (sitemap.xml) and follow how the site does in the results.',
+                  ar: 'يثبت لـ Google أن الموقع لك. في Google Search Console أضف عنوان الموقع بطريقة «بادئة عنوان URL»، وافتح «علامة HTML»، والصق العلامة هنا واحفظ، ثم اضغط «تحقُّق» هناك. بعدها يمكنك إرسال خريطة الموقع (sitemap.xml) ومتابعة ظهور الموقع في النتائج.',
+                },
+              },
+            },
+            {
+              name: 'bingVerification',
+              type: 'text',
+              validate: validateVerification,
+              hooks: { beforeValidate: [formatVerification] },
+              admin: {
+                description: {
+                  en: 'Shows Bing that the site is yours; Yahoo uses its results too. In Bing Webmaster Tools, add the site, choose "HTML Meta Tag", paste the tag here and save, then press Verify there.',
+                  ar: 'يثبت لـ Bing أن الموقع لك، ونتائج Bing تظهر في Yahoo أيضًا. في Bing Webmaster Tools أضف الموقع واختر «HTML Meta Tag»، والصق العلامة هنا واحفظ، ثم اضغط «Verify» هناك.',
                 },
               },
             },

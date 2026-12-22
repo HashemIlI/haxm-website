@@ -9,17 +9,24 @@ import { fontVariables } from '@/lib/fonts'
 import { withoutLinksTo } from '@/lib/hiddenSections'
 import { defaultLocale, dirFor, isLocale, locales } from '@/lib/i18n'
 import { whatsappHref } from '@/lib/links'
-import { getFooterPages, getHiddenAnchors, getSettings, getUi } from '@/lib/payload'
+import { getFooterPages, getHiddenAnchors, getSettings, getUi, whenReady } from '@/lib/payload'
 import { siteUrl } from '@/lib/seo'
 
 import '../styles.css'
 
-// Content comes from Payload on every request, so dashboard edits show at once.
-export const dynamic = 'force-dynamic'
+// Every page is prepared once and kept, so visitors and search engines get it without waiting for the
+// database. Saving in the dashboard clears the kept pages (src/lib/revalidate.ts), so an edit shows on the
+// next load. A page is also prepared again once a day (86400 seconds), for content that changed some other
+// way: a script, or the dashboard of a preview. Not more often: each time counts as writes on Vercel, even
+// for the same content (React puts the page's data in a different order), and the free plan has a limit.
+export const revalidate = 86400
 
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }))
-}
+/** The pages that sit directly under a language are prepared during the build. */
+export const generateStaticParams = () =>
+  whenReady(async () => {
+    await getSettings(defaultLocale)
+    return locales.map((locale) => ({ locale }))
+  })
 
 export const viewport: Viewport = { themeColor: '#eceff2', colorScheme: 'light' }
 
@@ -31,6 +38,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(siteUrl()),
     title: { default: s.metaTitle || t.siteTitle, template: `%s · ${s.siteName || 'HAXM.AI'}` },
     description: s.metaDescription || undefined,
+    // Search engines may show a large picture and a full description with a result.
+    robots: { 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+    // The codes that prove to Google and Bing whose site this is (Site settings > Search engines).
+    verification: {
+      google: s.googleVerification || undefined,
+      other: s.bingVerification ? { 'msvalidate.01': s.bingVerification } : undefined,
+    },
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: 'any' },

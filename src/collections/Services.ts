@@ -3,6 +3,7 @@ import type { CollectionConfig, Field } from 'payload'
 import { loggedIn } from '../access'
 import { iconField } from '../fields/icon'
 import { highlightHelp, orderField, publishedField } from '../fields/sectionHeader'
+import { searchTexts } from '../fields/seo'
 import { formatSlug, validateSlugPresent } from '../fields/validate'
 
 /** A list on the service page whose rows have a title and a short text. */
@@ -218,8 +219,7 @@ export const Services: CollectionConfig = {
                 },
               },
               fields: [
-                { name: 'metaTitle', type: 'text', localized: true },
-                { name: 'metaDescription', type: 'textarea', localized: true },
+                ...searchTexts(),
                 { name: 'ogImage', type: 'upload', relationTo: 'media' },
               ],
             },

@@ -21,8 +21,10 @@ export const t = (ar: string, en: string): Bi => ({ __bi: true, ar, en })
  * 10: the company's number, for calls and for WhatsApp (src/seed/v10.ts).
  * 11: the privacy page without its draft notice, and with the phone, WhatsApp and the contact form in place
  *    of an email (src/seed/v11.ts).
+ * 12: titles and descriptions made for search engines, on the homepage, About, the ten services and
+ *    Privacy (src/seed/v12.ts).
  */
-export const CONTENT_VERSION = 11
+export const CONTENT_VERSION = 12
 
 /** Version 3: the temporary photo of people at work behind the hero's assistant window. */
 export const heroPhoto = {

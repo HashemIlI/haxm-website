@@ -131,13 +131,16 @@ export const Hero = ({ block, locale, t, theme, nextAnchor }: { block: HeroBlock
       </div>
       <div className="container hero__inner">
         <div className="hero__copy">
-          {block.eyebrow ? (
-            <p className="hero__eyebrow">
-              <span className="pulse-dot" aria-hidden="true" />
-              {block.eyebrow}
-            </p>
-          ) : null}
+          {/* The small label is part of the main heading: it says what the company does, which the headline may not. */}
           <h1 className="hero__title">
+            {block.eyebrow ? (
+              <>
+                <span className="hero__eyebrow">
+                  <span className="pulse-dot" aria-hidden="true" />
+                  {block.eyebrow}
+                </span>{' '}
+              </>
+            ) : null}
             <Highlight text={block.headline} />
           </h1>
           {block.subheadline ? <p className="hero__sub">{block.subheadline}</p> : null}

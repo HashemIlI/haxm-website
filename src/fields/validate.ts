@@ -49,6 +49,22 @@ export const validateWebUrl: TextFieldSingleValidation = (value, args) => {
   return /^https?:\/\/\S+$/i.test(value.trim()) || say(args.req, 'Enter a full link starting with https://', 'اكتب رابطًا كاملًا يبدأ بـ https://')
 }
 
+/**
+ * The code in the tag that a search engine gives to prove whose site this is, for example
+ * <meta name="google-site-verification" content="…" />, whether the whole tag or only the code was pasted.
+ */
+export const formatVerification: FieldHook = ({ value }) =>
+  typeof value === 'string' ? (/content\s*=\s*["'“”]?([^"'“”\s>]+)/i.exec(value)?.[1] ?? value).trim() : value
+
+export const validateVerification: TextFieldSingleValidation = (value, args) => {
+  const base = text(value, args)
+  if (base !== true || !value) return base
+  return (
+    /^[\w-]{20,100}=*$/.test(value) ||
+    say(args.req, 'Paste the whole tag, or only the code in it.', 'الصق العلامة كاملة، أو الرمز الذي بداخلها فقط.')
+  )
+}
+
 /** The company's phone and WhatsApp numbers: with the country code, or a Saudi number as it is dialled in the country. */
 export const validatePhone: TextFieldSingleValidation = (value, args) => {
   const base = text(value, args)

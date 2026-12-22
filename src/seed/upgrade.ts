@@ -36,8 +36,14 @@
  *     approach names the criteria of success, and the Arabic name of the service area is clearer;
  *   version 10 (the owner's request, December 2026; src/seed/v10.ts):
  *   - puts the company's number in Phone number and WhatsApp number, only where they are empty;
- *   every upgrade redraws the temporary placeholder pictures (never real uploads). A redrawn
- *   file always gets a new name (Payload never overwrites one), so no cache keeps the old picture.
+ *   version 11 (December 2026; src/seed/v11.ts):
+ *   - rewords two texts of the privacy page, only where they are still exactly as seeded;
+ *   version 12 (the owner's request, December 2026; src/seed/v12.ts):
+ *   - titles and descriptions made for search engines: rewords those of the homepage, Site settings and
+ *     About where they are still exactly as seeded, and fills the empty ones of the services and Privacy.
+ *   An upgrade from before version 5 also redraws the temporary placeholder pictures (never real
+ *   uploads). A redrawn file always gets a new name (Payload never overwrites one), so no cache keeps
+ *   the old picture.
  * It runs on every deploy (scripts/vercel-build.mjs) and does nothing once
  * Site settings > contentVersion has reached CONTENT_VERSION.
  *
@@ -86,6 +92,7 @@ import {
 } from './v4'
 import { upgradeV10 } from './v10'
 import { upgradeV11 } from './v11'
+import { upgradeV12 } from './v12'
 import { upgradeV8 } from './v8'
 import { upgradeV9 } from './v9'
 
@@ -585,7 +592,11 @@ const run = async () => {
   if (version < 9) await upgradeV9(payload)
   if (version < 10) await upgradeV10(payload)
   if (version < 11) await upgradeV11(payload)
-  const redrawn = await redrawPlaceholders(payload, fresh)
+  if (version < 12) await upgradeV12(payload)
+  // The drawings last changed for the light design (version 5), so a site that has it keeps its files: a
+  // redraw deletes the old ones, and the pages the live site keeps go on asking for them for a while. After
+  // a change in placeholders.ts, raise this number to the version that brings the new drawings.
+  const redrawn = version < 5 ? await redrawPlaceholders(payload, fresh) : 0
   await payload.updateGlobal({ slug: 'site-settings', data: { contentVersion: CONTENT_VERSION }, depth: 0 })
   payload.logger.info(`Done: ${redrawn} placeholder pictures redrawn.`)
   process.exit(0)

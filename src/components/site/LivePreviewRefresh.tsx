@@ -15,6 +15,11 @@ const framedOrigin = () => (window.parent !== window ? window.location.origin : 
 export const LivePreviewRefresh = () => {
   const router = useRouter()
   const origin = useSyncExternalStore(subscribe, framedOrigin, () => null)
-  const refresh = useCallback(() => router.refresh(), [router])
+  const refresh = useCallback(() => {
+    router.refresh()
+    // The page kept from before the save is cleared just after the dashboard is told it saved, so the first
+    // look may still find it. The second one finds the new page.
+    window.setTimeout(() => router.refresh(), 1500)
+  }, [router])
   return origin ? <RefreshRouteOnSave refresh={refresh} serverURL={origin} /> : null
 }

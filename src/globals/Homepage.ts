@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { loggedIn } from '../access'
 import { homepageBlocks } from '../blocks'
+import { searchTexts } from '../fields/seo'
 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
@@ -28,9 +29,14 @@ export const Homepage: GlobalConfig = {
             {
               name: 'seo',
               type: 'group',
+              admin: {
+                description: {
+                  en: 'Empty fields use the ones in Site settings › Search engines.',
+                  ar: 'الحقول الفارغة تستخدم ما في إعدادات الموقع › محركات البحث.',
+                },
+              },
               fields: [
-                { name: 'metaTitle', type: 'text', localized: true },
-                { name: 'metaDescription', type: 'textarea', localized: true },
+                ...searchTexts({ nameAdded: false }),
                 { name: 'ogImage', type: 'upload', relationTo: 'media' },
               ],
             },

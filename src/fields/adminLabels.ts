@@ -138,6 +138,8 @@ const fieldLabels: Record<string, AdminText> = {
   showPagesInFooter: { en: 'List pages in the footer', ar: 'عرض الصفحات في التذييل' },
   pagesColumnTitle: { en: 'Pages column title', ar: 'عنوان عمود الصفحات' },
   contactColumnTitle: { en: 'Contact column title', ar: 'عنوان عمود التواصل' },
+  googleVerification: { en: 'Google verification code', ar: 'رمز التحقق من Google' },
+  bingVerification: { en: 'Bing verification code', ar: 'رمز التحقق من Bing' },
   bottomLinks: { en: 'Bottom line links', ar: 'روابط السطر الأخير' },
   copyright: { en: 'Copyright line', ar: 'سطر حقوق النشر' },
   contentVersion: { en: 'Content version', ar: 'إصدار المحتوى' },
