@@ -4,7 +4,7 @@ import { headers } from 'next/headers'
 
 import { defaultLocale, isLocale } from '@/lib/i18n'
 import { getPayloadClient, getUi } from '@/lib/payload'
-import { rateLimit } from '@/lib/rateLimit'
+import { clientIp, rateLimit } from '@/lib/rateLimit'
 
 export type LeadField = 'name' | 'company' | 'email' | 'phone' | 'service' | 'message'
 
@@ -32,12 +32,6 @@ const WINDOW_MS = 10 * 60 * 1000
 
 const clean = (v: FormDataEntryValue | null, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
-/** The visitor's IP as the hosting proxy reports it (Vercel sets x-forwarded-for), or null when unknown. */
-const clientIp = async () => {
-  const h = await headers()
-  return h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip')?.trim() || null
-}
-
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   const localeRaw = clean(formData.get('locale'), 5)
   const locale = isLocale(localeRaw) ? localeRaw : defaultLocale
@@ -59,7 +53,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
 
   // Only valid submissions count, so a visitor fixing typos is never blocked.
   // Without an IP every visitor would share one counter, so the limit is skipped rather than block real leads.
-  const ip = await clientIp()
+  const ip = clientIp(await headers())
   if (ip && !rateLimit(`lead:${ip}`, MAX_LEADS, WINDOW_MS)) {
     return { status: 'error', values, message: t.formTooMany }
   }

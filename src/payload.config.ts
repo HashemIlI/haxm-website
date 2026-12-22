@@ -23,6 +23,7 @@ import { adminLabels } from './fields/adminLabels'
 import { Homepage } from './globals/Homepage'
 import { SiteSettings } from './globals/SiteSettings'
 import { freeClientUploadNames } from './lib/clientUploads'
+import { emailAdapter } from './lib/email'
 import { revalidateSite } from './lib/revalidate'
 
 const filename = fileURLToPath(import.meta.url)
@@ -57,6 +58,8 @@ export default buildConfig({
     meta: {
       titleSuffix: ' · HAXM.AI',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+      // Payload draws its own share picture at /api/og: anyone could have it write any words beside our icon.
+      defaultOGImageType: 'off',
     },
     components: {
       graphics: {
@@ -65,6 +68,8 @@ export default buildConfig({
       },
       // Big links to the places editors use most, at the top of the dashboard.
       beforeDashboard: ['/components/admin/Welcome#Welcome'],
+      // Payload's own page says "Email sent" even when nothing could be sent.
+      views: { forgot: { Component: '/components/admin/ForgotPassword#ForgotPassword' } },
     },
     // The site beside the form while editing; it refreshes on every save (LivePreviewRefresh on the site).
     livePreview: {
@@ -122,6 +127,8 @@ export default buildConfig({
       defaultFeatures.map((feature) => (feature.key === 'link' ? LinkFeature({ enabledCollections: ['pages'] }) : feature)),
   }),
   secret: secret || 'dev-only-secret-change-me',
+  // Sends the "forgot password" link.
+  email: emailAdapter,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: isPostgres
     ? postgresAdapter({
