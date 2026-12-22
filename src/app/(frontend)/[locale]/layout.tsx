@@ -10,7 +10,7 @@ import { withoutLinksTo } from '@/lib/hiddenSections'
 import { defaultLocale, dirFor, isLocale, locales } from '@/lib/i18n'
 import { whatsappHref } from '@/lib/links'
 import { getFooterPages, getHiddenAnchors, getSettings, getUi } from '@/lib/payload'
-import { openGraphFor, siteUrl } from '@/lib/seo'
+import { siteUrl } from '@/lib/seo'
 
 import '../styles.css'
 
@@ -39,8 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       apple: '/apple-touch-icon.png',
     },
     manifest: '/site.webmanifest',
-    openGraph: openGraphFor(locale, s),
-    // Canonical and hreflang links are set by each page, which knows its own path.
+    // Each page sets its canonical and hreflang links and what social apps show, because it knows its own path.
   }
 }
 

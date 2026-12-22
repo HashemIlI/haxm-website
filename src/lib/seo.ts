@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 
-import type { SiteSetting } from '@/payload-types'
+import type { Media, SiteSetting } from '@/payload-types'
 
 import { defaultLocale, type Locale, locales, otherLocale } from './i18n'
 import { asMedia } from './media'
+import { shareImagePath, shareImageSize } from './shareImage'
 
 const ogLocale: Record<Locale, string> = { ar: 'ar_SA', en: 'en_US' }
 
@@ -33,13 +34,23 @@ export const alternatesFor = (locale: Locale, path = ''): NonNullable<Metadata['
 })
 
 /**
- * Open Graph fields every page shares. Next.js replaces a parent's `openGraph`
- * instead of merging it, so a page that sets its own image spreads this in.
+ * What social apps show with a link to a page: its address and its picture (its own, else the site's), as
+ * the light copy they can use. Next.js adds the page's title and description. It replaces a parent's
+ * `openGraph` instead of merging it, so every page sets all of it.
  */
-export const openGraphFor = (locale: Locale, settings: SiteSetting, image?: string | null): NonNullable<Metadata['openGraph']> => ({
-  type: 'website',
-  siteName: settings.siteName || 'HAXM.AI',
-  locale: ogLocale[locale],
-  alternateLocale: [ogLocale[otherLocale(locale)]],
-  images: [image || asMedia(settings.ogImage)?.url || '/og-image.png'],
-})
+export const openGraphFor = (locale: Locale, settings: SiteSetting, path: string, picture?: Media | null): NonNullable<Metadata['openGraph']> => {
+  const siteName = settings.siteName || 'HAXM.AI'
+  const media = picture ?? asMedia(settings.ogImage)
+  return {
+    type: 'website',
+    siteName,
+    url: `/${locale}${path}`,
+    locale: ogLocale[locale],
+    alternateLocale: [ogLocale[otherLocale(locale)]],
+    images: [
+      media
+        ? { url: shareImagePath(media), ...shareImageSize, type: 'image/jpeg', alt: media.alt }
+        : { url: '/og-image.png', ...shareImageSize, type: 'image/png', alt: siteName },
+    ],
+  }
+}

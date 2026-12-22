@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isLocale(locale)) return {}
   const [page, settings] = await Promise.all([getPage(slug, locale), getSettings(locale)])
   if (!page) return {}
-  const image = asMedia(page.seo?.ogImage)?.url || asMedia(page.heroImage)?.url
+  const path = `/${page.slug}`
   return {
     title: page.seo?.metaTitle || page.title,
     // Left out when empty, so the site description from Site settings is used.
     ...(page.seo?.metaDescription ? { description: page.seo.metaDescription } : page.intro ? { description: page.intro } : {}),
-    alternates: alternatesFor(locale, `/${page.slug}`),
-    ...(image ? { openGraph: openGraphFor(locale, settings, image) } : {}),
+    alternates: alternatesFor(locale, path),
+    openGraph: openGraphFor(locale, settings, path, asMedia(page.seo?.ogImage) ?? asMedia(page.heroImage)),
   }
 }
 
