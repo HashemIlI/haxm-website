@@ -58,6 +58,8 @@ export default buildConfig({
     meta: {
       titleSuffix: ' · HAXM.AI',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+      // Payload draws its own share picture at /api/og: anyone could have it write any words beside our icon.
+      defaultOGImageType: 'off',
     },
     components: {
       graphics: {
