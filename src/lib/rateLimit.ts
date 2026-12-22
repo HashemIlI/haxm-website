@@ -1,5 +1,5 @@
 /**
- * Small in-memory, fixed-window rate limiter (used by the contact form).
+ * Small in-memory, fixed-window rate limiter (used by the contact form and the "forgot password" email).
  *
  * The count lives in the memory of one server instance, so on serverless hosting each
  * instance counts on its own and a cold start resets it. It slows down floods and
@@ -27,3 +27,7 @@ export const rateLimit = (key: string, limit: number, windowMs: number): boolean
   entry.count += 1
   return entry.count <= limit
 }
+
+/** The visitor's IP as the hosting proxy reports it (Vercel sets x-forwarded-for itself), or null when unknown. */
+export const clientIp = (headers: Pick<Headers, 'get'>) =>
+  headers.get('x-forwarded-for')?.split(',')[0]?.trim() || headers.get('x-real-ip')?.trim() || null

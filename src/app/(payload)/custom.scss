@@ -119,6 +119,17 @@ html[data-theme='dark'] {
     color: var(--theme-elevation-700);
   }
 }
+.haxm-welcome__notice {
+  margin-block-end: 22px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--haxm-mint) 45%, transparent);
+  p {
+    margin: 6px 0 0;
+    max-width: 90ch;
+    color: var(--theme-elevation-700);
+  }
+}
 .haxm-welcome__cards {
   list-style: none;
   margin: 0;

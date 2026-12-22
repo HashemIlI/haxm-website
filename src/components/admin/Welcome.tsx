@@ -4,12 +4,15 @@ import type { Payload } from 'payload'
 import React from 'react'
 
 import { adminTexts, pick } from '@/fields/adminTexts'
+import { emailIsSetUp } from '@/lib/email'
 
 type Props = { payload: Payload; i18n: I18nClient }
 
 /**
  * The first thing on the dashboard: big links to the places editors use most,
  * how many temporary pictures are left and how many client messages are new.
+ * Until the site can send email, it also says what "Forgot password" still needs: without it, a
+ * forgotten password would lock the owner out.
  */
 export const Welcome = async ({ payload, i18n }: Props) => {
   const t = (key: keyof typeof adminTexts) => pick(adminTexts[key], i18n.language)
@@ -53,6 +56,12 @@ export const Welcome = async ({ payload, i18n }: Props) => {
           <SquareArrowOutUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>
+      {emailIsSetUp ? null : (
+        <div className="haxm-welcome__notice">
+          <strong>{t('emailOffTitle')}</strong>
+          <p>{t('emailOff')}</p>
+        </div>
+      )}
       <ul className="haxm-welcome__cards">
         {cards.map(({ href, icon: Icon, title, hint, badge, main }) => (
           <li key={href}>
