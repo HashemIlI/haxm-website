@@ -1236,10 +1236,11 @@ export interface ContactBlock {
   title: string;
   intro?: string | null;
   /**
-   * Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.
+   * Labels beside your email, phone, WhatsApp and service area (set in Site settings > Contact). Empty uses the interface texts.
    */
   infoLabels?: {
     email?: string | null;
+    phone?: string | null;
     whatsapp?: string | null;
     location?: string | null;
   };
@@ -2208,6 +2209,7 @@ export interface ContactBlockSelect<T extends boolean = true> {
     | T
     | {
         email?: T;
+        phone?: T;
         whatsapp?: T;
         location?: T;
       };
@@ -2578,9 +2580,16 @@ export interface SiteSetting {
      */
     href?: string | null;
   };
+  /**
+   * Shown beside the contact forms and in the footer. Leave it empty until the company has one.
+   */
   email?: string | null;
   /**
-   * International format, digits only, e.g. 9665XXXXXXXX. Leave empty to hide WhatsApp.
+   * Shown beside the contact forms and in the footer; pressing it starts a call. Type it as 05XXXXXXXX, and the site shows it as +966 5X XXX XXXX.
+   */
+  phone?: string | null;
+  /**
+   * The number that receives WhatsApp messages, e.g. 05XXXXXXXX. Leave it empty to hide WhatsApp.
    */
   whatsappNumber?: string | null;
   /**
@@ -2592,9 +2601,12 @@ export interface SiteSetting {
    * The cities you serve, or your office address. Shown beside the contact forms and in the footer.
    */
   location?: string | null;
+  /**
+   * Shown in the footer. Once an account is open, add a row for it: choose the network and paste the link of the account.
+   */
   socialLinks?:
     | {
-        platform: 'linkedin' | 'x' | 'github' | 'instagram' | 'youtube' | 'facebook';
+        platform: 'linkedin' | 'x' | 'github' | 'instagram' | 'tiktok' | 'youtube' | 'facebook';
         url: string;
         id?: string | null;
       }[]
@@ -2690,6 +2702,7 @@ export interface SiteSetting {
     scrollCue?: string | null;
     learnMore?: string | null;
     emailLabel?: string | null;
+    phoneLabel?: string | null;
     whatsappLabel?: string | null;
     locationLabel?: string | null;
     contactColumn?: string | null;
@@ -2791,6 +2804,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         href?: T;
       };
   email?: T;
+  phone?: T;
   whatsappNumber?: T;
   whatsappMessage?: T;
   showFloatingWhatsApp?: T;
@@ -2868,6 +2882,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         scrollCue?: T;
         learnMore?: T;
         emailLabel?: T;
+        phoneLabel?: T;
         whatsappLabel?: T;
         locationLabel?: T;
         contactColumn?: T;

@@ -6,6 +6,7 @@ import * as migration_20261219_223453_service_pages from './20261219_223453_serv
 import * as migration_20261221_143312_english_first from './20261221_143312_english_first';
 import * as migration_20261221_154624_service_videos from './20261221_154624_service_videos';
 import * as migration_20261221_192220_video_service_language from './20261221_192220_video_service_language';
+import * as migration_20261222_000403_contact_phone from './20261222_000403_contact_phone';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261221_192220_video_service_language.up,
     down: migration_20261221_192220_video_service_language.down,
-    name: '20261221_192220_video_service_language'
+    name: '20261221_192220_video_service_language',
+  },
+  {
+    up: migration_20261222_000403_contact_phone.up,
+    down: migration_20261222_000403_contact_phone.down,
+    name: '20261222_000403_contact_phone'
   },
 ];

@@ -7,6 +7,7 @@ import type {
 } from 'payload'
 import { radio, relationship, text } from 'payload/shared'
 
+import { isPhoneNumber } from '../lib/phone'
 import { adminTexts } from './adminTexts'
 
 /** A validation message in the language the dashboard is shown in. */
@@ -48,14 +49,17 @@ export const validateWebUrl: TextFieldSingleValidation = (value, args) => {
   return /^https?:\/\/\S+$/i.test(value.trim()) || say(args.req, 'Enter a full link starting with https://', 'اكتب رابطًا كاملًا يبدأ بـ https://')
 }
 
-/** WhatsApp numbers in international format: 8 to 15 digits (spaces, dashes and + are ignored). */
-export const validateWhatsApp: TextFieldSingleValidation = (value, args) => {
+/** The company's phone and WhatsApp numbers: with the country code, or a Saudi number as it is dialled in the country. */
+export const validatePhone: TextFieldSingleValidation = (value, args) => {
   const base = text(value, args)
   if (base !== true || !value) return base
-  const digits = value.replace(/[\s()+-]/g, '')
   return (
-    /^\d{8,15}$/.test(digits) ||
-    say(args.req, 'Use the international format, digits only, e.g. 9665XXXXXXXX.', 'استخدم الصيغة الدولية بالأرقام فقط، مثل 9665XXXXXXXX.')
+    isPhoneNumber(value) ||
+    say(
+      args.req,
+      'Write a Saudi number as 05XXXXXXXX, or any number with its country code, e.g. +966 5X XXX XXXX.',
+      'اكتب الرقم السعودي بصيغة 05XXXXXXXX، أو أي رقم مع رمز دولته، مثل \u200E+966 5X XXX XXXX\u200E.',
+    )
   )
 }
 

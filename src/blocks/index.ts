@@ -583,17 +583,18 @@ export const ContactBlock = section({
           type: 'group',
           admin: {
             description: {
-              en: 'Labels beside your email, WhatsApp and location (set in Site settings > Contact). Empty uses the interface texts.',
-              ar: 'العناوين بجانب بريدك وواتساب والمكان (تُضبط في إعدادات الموقع > التواصل). إذا تُركت فارغة تُستخدم نصوص الواجهة.',
+              en: 'Labels beside your email, phone, WhatsApp and service area (set in Site settings > Contact). Empty uses the interface texts.',
+              ar: 'العناوين بجانب بريدك ورقم جوالك وواتساب ومناطق الخدمة (تُضبط في إعدادات الموقع > التواصل). إذا تُركت فارغة تُستخدم نصوص الواجهة.',
             },
           },
           fields: [
             {
               type: 'row',
               fields: [
-                { name: 'email', type: 'text', localized: true, admin: { width: '33%' } },
-                { name: 'whatsapp', type: 'text', localized: true, admin: { width: '33%' } },
-                { name: 'location', type: 'text', localized: true, admin: { width: '33%' } },
+                { name: 'email', type: 'text', localized: true, admin: { width: '25%' } },
+                { name: 'phone', type: 'text', localized: true, admin: { width: '25%' } },
+                { name: 'whatsapp', type: 'text', localized: true, admin: { width: '25%' } },
+                { name: 'location', type: 'text', localized: true, admin: { width: '25%' } },
               ],
             },
           ],

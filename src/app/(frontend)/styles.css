@@ -2680,6 +2680,10 @@ a.lang-switch__option:hover {
   font-size: 0.85rem;
   color: var(--muted);
 }
+/* The email and the phone number are left-to-right on Arabic pages too: keep them beside their label. */
+.contact__info a {
+  justify-self: start;
+}
 .contact__info a:hover {
   color: var(--accent-ink);
 }

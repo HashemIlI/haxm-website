@@ -7,7 +7,7 @@
  *   pnpm seed:force   -> deletes ALL services, sectors, use cases and FAQs, the
  *                        about/privacy/services pages and the placeholder images, seeds them
  *                        again and rewrites the homepage and site settings text.
- *                        Email, WhatsApp number and social links are kept.
+ *                        Email, phone and WhatsApp numbers and social links are kept.
  *
  * It never touches users or leads, and never creates a user: open /admin and create the first admin yourself.
  */

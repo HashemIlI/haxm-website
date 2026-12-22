@@ -2,6 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 
 import type { Locale, UiStrings } from '@/lib/i18n'
+import { phoneText, telHref } from '@/lib/phone'
 import { socialLabel } from '@/lib/social'
 import type { Page, SiteSetting } from '@/payload-types'
 
@@ -13,7 +14,8 @@ export const Footer = ({ locale, t, settings, pages }: { locale: Locale; t: UiSt
   // A column whose links all point at hidden sections has nothing left to show.
   const columns = (settings.footerColumns ?? []).filter((col) => col.links?.length)
   const showPages = settings.showPagesInFooter !== false && pages.length > 0
-  const hasContact = Boolean(settings.email || settings.location || settings.socialLinks?.length)
+  const tel = telHref(settings.phone)
+  const hasContact = Boolean(settings.email || tel || settings.location || settings.socialLinks?.length)
   return (
     <footer className="site-footer">
       <div className="container">
@@ -59,6 +61,13 @@ export const Footer = ({ locale, t, settings, pages }: { locale: Locale; t: UiSt
                     <li>
                       <a href={`mailto:${settings.email}`} dir="ltr">
                         {settings.email}
+                      </a>
+                    </li>
+                  ) : null}
+                  {settings.phone && tel ? (
+                    <li>
+                      <a href={tel} dir="ltr">
+                        {phoneText(settings.phone)}
                       </a>
                     </li>
                   ) : null}

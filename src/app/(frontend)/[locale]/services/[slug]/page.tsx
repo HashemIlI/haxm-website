@@ -1,10 +1,11 @@
-import { ArrowRight, Check, Languages, MapPin } from 'lucide-react'
+import { ArrowRight, Check, Languages } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import React from 'react'
 
 import { ContactForm } from '@/components/sections/ContactForm'
+import { ContactInfo } from '@/components/sections/ContactInfo'
 import { FlowLines } from '@/components/sections/FlowLines'
 import { Eyebrow, Highlight, nextTheme, plain, Section, SectionHead, type Theme } from '@/components/sections/Section'
 import { pad, ServiceCard } from '@/components/services/ServiceCard'
@@ -346,15 +347,7 @@ export default async function ServicePage({ params }: Params) {
               <Highlight text={t.serviceCtaTitle} />
             </h2>
             <p className="lead">{t.serviceCtaText}</p>
-            {settings.location ? (
-              <ul className="contact__info">
-                <li>
-                  <MapPin size={18} aria-hidden="true" />
-                  <span className="contact__label">{t.locationLabel}</span>
-                  <span>{settings.location}</span>
-                </li>
-              </ul>
-            ) : null}
+            <ContactInfo settings={settings} t={t} />
             {whatsapp ? (
               <div className="actions">
                 <a href={whatsapp} className="btn btn--line" target="_blank" rel="noopener noreferrer">

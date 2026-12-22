@@ -2,7 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { loggedIn } from '../access'
 import type { AdminText } from '../fields/adminLabels'
-import { validateHref, validateWebUrl, validateWhatsApp } from '../fields/validate'
+import { validateHref, validatePhone, validateWebUrl } from '../fields/validate'
 import { ui, type UiStrings } from '../lib/i18n'
 import { socialPlatforms } from '../lib/social'
 
@@ -56,6 +56,7 @@ const uiLabels: Record<keyof UiStrings, AdminText> = {
   scrollCue: { en: 'Hero: scroll arrow', ar: 'الواجهة: سهم التمرير' },
   learnMore: { en: 'Card link with no text', ar: 'رابط البطاقة بدون نص' },
   emailLabel: { en: 'Contact: email label', ar: 'التواصل: عنوان البريد' },
+  phoneLabel: { en: 'Contact: phone label', ar: 'التواصل: عنوان رقم الجوال' },
   whatsappLabel: { en: 'Contact: WhatsApp label', ar: 'التواصل: عنوان واتساب' },
   locationLabel: { en: 'Contact: service area label', ar: 'التواصل: عنوان مناطق الخدمة' },
   contactColumn: { en: 'Footer: contact column title', ar: 'التذييل: عنوان عمود التواصل' },
@@ -200,15 +201,35 @@ export const SiteSettings: GlobalConfig = {
         {
           label: { en: 'Contact', ar: 'التواصل' },
           fields: [
-            { name: 'email', type: 'email' },
+            {
+              name: 'email',
+              type: 'email',
+              admin: {
+                description: {
+                  en: 'Shown beside the contact forms and in the footer. Leave it empty until the company has one.',
+                  ar: 'يظهر بجانب نماذج التواصل وفي أسفل الموقع. اتركه فارغًا إلى أن يكون للشركة بريد.',
+                },
+              },
+            },
+            {
+              name: 'phone',
+              type: 'text',
+              validate: validatePhone,
+              admin: {
+                description: {
+                  en: 'Shown beside the contact forms and in the footer; pressing it starts a call. Type it as 05XXXXXXXX, and the site shows it as +966 5X XXX XXXX.',
+                  ar: 'يظهر بجانب نماذج التواصل وفي أسفل الموقع، والضغط عليه يبدأ الاتصال. اكتبه بصيغة 05XXXXXXXX، وسيظهر في الموقع بالصيغة الدولية \u200E+966 5X XXX XXXX\u200E.',
+                },
+              },
+            },
             {
               name: 'whatsappNumber',
               type: 'text',
-              validate: validateWhatsApp,
+              validate: validatePhone,
               admin: {
                 description: {
-                  en: 'International format, digits only, e.g. 9665XXXXXXXX. Leave empty to hide WhatsApp.',
-                  ar: 'بالصيغة الدولية وأرقام فقط، مثل 9665XXXXXXXX. اتركه فارغًا لإخفاء واتساب.',
+                  en: 'The number that receives WhatsApp messages, e.g. 05XXXXXXXX. Leave it empty to hide WhatsApp.',
+                  ar: 'الرقم الذي يستقبل رسائل واتساب، مثل 05XXXXXXXX. اتركه فارغًا لإخفاء واتساب.',
                 },
               },
             },
@@ -233,6 +254,12 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'socialLinks',
               type: 'array',
+              admin: {
+                description: {
+                  en: 'Shown in the footer. Once an account is open, add a row for it: choose the network and paste the link of the account.',
+                  ar: 'تظهر في أسفل الموقع. بعد فتح أي حساب أضف له صفًا: اختر المنصة، والصق رابط الحساب.',
+                },
+              },
               fields: [
                 {
                   type: 'row',

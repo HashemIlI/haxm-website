@@ -38,7 +38,7 @@ const fieldLabels: Record<string, AdminText> = {
   quote: { en: 'Quote', ar: 'الاقتباس' },
   company: { en: 'Company', ar: 'الشركة' },
   email: { en: 'Email', ar: 'البريد الإلكتروني' },
-  phone: { en: 'Phone', ar: 'الهاتف' },
+  phone: { en: 'Phone number', ar: 'رقم الجوال' },
   message: { en: 'Message', ar: 'الرسالة' },
   service: { en: 'Service', ar: 'الخدمة' },
   location: { en: 'Service area', ar: 'مناطق الخدمة' },

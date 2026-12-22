@@ -1,4 +1,5 @@
 import { defaultLocale, type Locale, locales } from './i18n'
+import { dialNumber } from './phone'
 
 const SCHEME = /^([a-z][a-z0-9+.-]*):/i
 const UNSAFE_SCHEMES = new Set(['javascript', 'data', 'vbscript'])
@@ -51,7 +52,7 @@ export const servicesPath = '/services'
 export const servicePath = (slug?: string | null) => (slug ? `${servicesPath}/${encodeURIComponent(slug)}` : null)
 
 export const whatsappHref = (number?: string | null, message?: string | null) => {
-  const digits = (number ?? '').replace(/\D/g, '')
+  const digits = number ? dialNumber(number).replace('+', '') : ''
   if (!digits) return null
   const text = message ? `?text=${encodeURIComponent(message)}` : ''
   return `https://wa.me/${digits}${text}`

@@ -4,6 +4,7 @@ export const socialPlatforms = {
   x: 'X',
   github: 'GitHub',
   instagram: 'Instagram',
+  tiktok: 'TikTok',
   youtube: 'YouTube',
   facebook: 'Facebook',
 } as const

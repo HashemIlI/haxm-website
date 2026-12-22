@@ -19,8 +19,8 @@ export const adminTexts = {
   },
   settings: { en: 'Site settings', ar: 'إعدادات الموقع' },
   settingsHint: {
-    en: 'Menu, header button, email, WhatsApp, social links, footer and the small interface texts.',
-    ar: 'القائمة وزر الرأس والبريد وواتساب وروابط التواصل والتذييل ونصوص الواجهة الصغيرة.',
+    en: 'Menu, header button, phone, email, WhatsApp, social links, footer and the small interface texts.',
+    ar: 'القائمة وزر الرأس ورقم الجوال والبريد وواتساب وروابط التواصل والتذييل ونصوص الواجهة الصغيرة.',
   },
   pages: { en: 'Pages', ar: 'الصفحات' },
   pagesHint: { en: 'About, privacy policy and any other page.', ar: 'من نحن وسياسة الخصوصية وأي صفحة أخرى.' },
